@@ -170,7 +170,7 @@ export function AlethiaLanding() {
               style={{ transform: `translate(${view.x}%,${view.y}%) scale(${view.zoom})` }}
             >
               <img
-                src={getAssetUrl('/assets/motionsites/floren_hd_landscape.jpg')}
+                src={getAssetUrl('/assets/motionsites/floren_hd_landscape.webp')}
                 alt="Illustrated valley with cultivated fields, wooded ridges, and a hilltop village"
                 draggable={false}
               />

@@ -275,7 +275,7 @@
 .eyebrow {
   font: 9px monospace;
   letter-spacing: 0.13em;
-  color: #64705e;
+  color: #566251;
 }
 .afterword h2 {
   font:
@@ -335,14 +335,14 @@
   content: '+';
   margin-left: auto;
   font: 18px monospace;
-  color: #64705e;
+  color: #566251;
 }
 .making details[open] summary:after {
   content: '−';
 }
 .making summary > span {
   font: 9px monospace;
-  color: #64705e;
+  color: #566251;
 }
 .making details > p {
   font-size: 12px;
@@ -357,7 +357,7 @@
   gap: 18px;
   padding-top: 24px;
   font: 8px monospace;
-  color: #64705e;
+  color: #566251;
 }
 .bottom {
   display: flex;

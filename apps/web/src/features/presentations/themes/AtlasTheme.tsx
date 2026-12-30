@@ -62,7 +62,7 @@ export const AtlasSlides = [
     </div>
     <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
       <RisographImage
-        src={getAssetUrl('/assets/aeterna_hero.png')}
+        src={getAssetUrl('/assets/aeterna_hero.webp')}
         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
       />
     </div>
@@ -134,7 +134,7 @@ export const AtlasSlides = [
         }}
       />
       <RisographImage
-        src={getAssetUrl('/assets/aeterna_hero.png')}
+        src={getAssetUrl('/assets/aeterna_hero.webp')}
         style={{
           width: '80%',
           height: '80%',
@@ -203,7 +203,7 @@ export const AtlasSlides = [
         }}
       />
       <RisographImage
-        src={getAssetUrl('/assets/aeterna_hero.png')}
+        src={getAssetUrl('/assets/aeterna_hero.webp')}
         style={{
           width: '100%',
           height: '100%',

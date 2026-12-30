@@ -1,0 +1,133 @@
+.track {
+  height: 390vh;
+  --ink: #e7ffff;
+  --paper: #061e30;
+  background: #021524;
+  color: var(--ink);
+}
+.dive {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  --tools: 74px;
+  --edge: 5vw;
+  font:
+    12px 'JetBrains Mono',
+    monospace;
+}
+.dive header,
+.dive section,
+.dive nav,
+.next {
+  position: absolute;
+  z-index: 1;
+  left: 5vw;
+}
+.dive header {
+  top: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  right: 5vw;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+.dive button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: inherit;
+  padding: 12px 0;
+  pointer-events: auto;
+}
+.dive header button {
+  border: 1px solid #ffffff75;
+  padding: 11px 18px;
+  border-radius: 50px;
+  background: #00233f88;
+}
+.dive header button[aria-pressed='true'] {
+  color: #05223e;
+  background: #baf8ff;
+}
+.dive section {
+  top: 43%;
+  transform: translateY(-32%);
+  pointer-events: none;
+  text-shadow: 0 2px 16px #01213155;
+}
+.dive small,
+.dive p {
+  font:
+    15px/1.58 Inter,
+    sans-serif;
+  max-width: 265px;
+  text-wrap: balance;
+}
+.dive h1 {
+  font:
+    400 12vw/1 Georgia,
+    serif;
+  letter-spacing: -0.068em;
+  margin: 8px 0 22px;
+}
+.dive nav {
+  left: auto;
+  right: 5vw;
+  top: 40%;
+  display: grid;
+  gap: 22px;
+  border-right: 1px solid #94f8ff75;
+}
+.dive nav button {
+  justify-content: end;
+  padding-right: 13px;
+  border-right: 2px solid transparent;
+}
+.dive nav button[aria-pressed='true'] {
+  border-color: white;
+  font-weight: bold;
+}
+.next {
+  bottom: 74px;
+}
+.next:hover {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .dive {
+    font-size: 10px;
+  }
+  .dive header {
+    letter-spacing: 0;
+  }
+  .dive header button {
+    padding: 10px;
+  }
+  .dive section {
+    top: 13%;
+    transform: none;
+  }
+  .dive h1 {
+    font-size: 21vw;
+    margin: 4px 0 10px;
+  }
+  .dive p,
+  .dive small {
+    font-size: 13px;
+    max-width: 195px;
+  }
+  .dive nav {
+    top: 50%;
+    right: 12px;
+  }
+  .dive nav button {
+    padding-right: 4px;
+  }
+  .dive [data-viewer] {
+    --edge: 12px;
+  }
+}

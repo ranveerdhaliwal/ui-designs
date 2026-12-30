@@ -18,7 +18,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #122b2030, #102c2010 30%, #13251cd9);
+  background: linear-gradient(180deg, #10251c96, transparent 22%, #10251c82 54%, #0f2119ed);
   z-index: -1;
 }
 .nav {
@@ -204,6 +204,16 @@
     min-height: 700px;
     padding: 0 24px;
   }
+  .hero:before {
+    background: linear-gradient(
+      180deg,
+      #10251cb5,
+      transparent 19%,
+      #10251c90 35%,
+      #10251c88 57%,
+      #0f2119ed
+    );
+  }
   .nav nav {
     display: none;
   }
@@ -214,7 +224,7 @@
     padding: 12px;
   }
   .heroCopy {
-    padding-top: 80px;
+    padding-top: 40px;
   }
   .heroBottom {
     display: block;
@@ -278,7 +288,7 @@
 .nodeInspector article > span,
 .nodeInspector small {
   font: 10px monospace;
-  color: #607566;
+  color: #506958;
 }
 .nodeInspector h3 {
   font-size: 25px;
@@ -288,7 +298,7 @@
 .nodeInspector p {
   font-size: 13px;
   line-height: 1.7;
-  color: #65796c;
+  color: #506958;
   max-width: 420px;
 }
 @media (max-width: 600px) {

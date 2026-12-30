@@ -1,0 +1,109 @@
+.page {
+  --paper: #d9e3df;
+  --ink: #173b32;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 30% 70%;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  min-height: calc(100svh - 48px);
+  padding: 0 4.5vw;
+}
+.page header,
+.page footer {
+  display: flex;
+  grid-column: 1/-1;
+  align-items: center;
+  gap: 28px;
+  font:
+    12px 'JetBrains Mono',
+    monospace;
+  z-index: 1;
+}
+.page header {
+  justify-content: space-between;
+  border-bottom: 1px solid #173b3277;
+  padding: 24px 0;
+}
+.page strong {
+  font:
+    600 24px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.page section {
+  display: grid;
+  gap: 25px;
+  max-width: 310px;
+  z-index: 1;
+}
+.page h1 {
+  font:
+    400 clamp(75px, 9.6vw, 185px)/0.92 Georgia,
+    serif;
+  letter-spacing: -0.073em;
+}
+.page p {
+  font:
+    16px/1.6 Inter,
+    sans-serif;
+  text-wrap: balance;
+}
+.stage {
+  height: clamp(570px, calc(100svh - 211px), 1030px);
+}
+.page footer {
+  border-top: 1px solid #173b3277;
+  height: 82px;
+}
+.page footer i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+@media (max-width: 850px) {
+  .page {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page header {
+    padding: 16px 0;
+  }
+  .page section {
+    padding-top: 18px;
+    gap: 12px;
+    max-width: none;
+    grid-template-columns: 1fr 1fr;
+  }
+  .page h1 {
+    font-size: 14vw;
+  }
+  .page section > div {
+    grid-column: 1/-1;
+  }
+  .page p {
+    font-size: 12px;
+  }
+  .stage {
+    height: 51svh;
+    min-height: 370px;
+    --tools: 4px;
+  }
+  .page footer {
+    gap: 12px;
+    font-size: 10px;
+    height: 64px;
+    border: 0;
+    flex-wrap: wrap;
+  }
+  .page footer i {
+    margin-right: 4px;
+    width: 9px;
+    height: 9px;
+  }
+}

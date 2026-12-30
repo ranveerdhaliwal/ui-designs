@@ -15,6 +15,24 @@ const rootRoute = createRootRoute({
 });
 const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: HomePage });
 const components = {
+  'the-apartment': lazyRouteComponent(() => import('@/features/exhibits/Apartment'), 'Apartment'),
+  shadowplay: lazyRouteComponent(() => import('@/features/exhibits/Shadowplay'), 'Shadowplay'),
+  abyss: lazyRouteComponent(() => import('@/features/exhibits/Abyss'), 'Abyss'),
+  'chroma-glass': lazyRouteComponent(() => import('@/features/exhibits/Glass'), 'Glass'),
+  fold: lazyRouteComponent(() => import('@/features/exhibits/Fold'), 'Fold'),
+  'gravity-department': lazyRouteComponent(async () => {
+    const page = await import('@/features/exhibits/Gravity');
+    await page.prepare();
+    return page;
+  }, 'Gravity'),
+  strata: lazyRouteComponent(() => import('@/features/exhibits/Strata'), 'Strata'),
+  'after-hours': lazyRouteComponent(() => import('@/features/exhibits/City'), 'City'),
+  soundprint: lazyRouteComponent(() => import('@/features/soundprint/Soundprint'), 'Soundprint'),
+  'transit-desk': lazyRouteComponent(() => import('@/features/transit/TransitDesk'), 'TransitDesk'),
+  'loom-room': lazyRouteComponent(() => import('@/features/loom/LoomRoom'), 'LoomRoom'),
+  'luma-objects': lazyRouteComponent(() => import('@/features/spatial/LumaObjects'), 'LumaObjects'),
+  archipelago: lazyRouteComponent(() => import('@/features/spatial/Archipelago'), 'Archipelago'),
+  resonance: lazyRouteComponent(() => import('@/features/spatial/Resonance'), 'Resonance'),
   'paper-worlds': lazyRouteComponent(
     () => import('@/features/motion-exhibits/PaperWorlds'),
     'PaperWorlds',

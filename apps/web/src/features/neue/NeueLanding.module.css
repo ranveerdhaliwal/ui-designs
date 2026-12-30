@@ -65,7 +65,7 @@
   justify-content: space-between;
   font-size: 11px;
   margin-bottom: 26px;
-  color: #777c6d;
+  color: #555b4c;
 }
 .grid {
   display: grid;
@@ -115,7 +115,7 @@
 }
 .projectTitle > span {
   font-size: 11px;
-  color: #727766;
+  color: #555b4c;
 }
 .about {
   padding: 64px 4%;
@@ -133,7 +133,7 @@
   font-size: 18px;
   line-height: 1.6;
   max-width: 350px;
-  color: #737969;
+  color: #555b4c;
 }
 .contact {
   border: 0;
@@ -154,7 +154,7 @@
   font-size: 12px;
 }
 .footer span {
-  color: #797e70;
+  color: #555b4c;
   font-size: 10px;
 }
 @media (hover: hover) {

@@ -61,7 +61,7 @@ export function ShopifyLanding() {
       <main className={styles.main}>
         {/* Massive Hero Section */}
         <section hidden={!!query} className={styles.hero} ref={heroRef}>
-          <img className={styles.heroArt} src={getAssetUrl('/assets/agentic.png')} alt="" />
+          <img className={styles.heroArt} src={getAssetUrl('/assets/agentic.webp')} alt="" />
           <div
             className={`${styles.heroSvgWrapper} ${heroInView ? styles.animateScaleUp : styles.invisible}`}
           >
@@ -124,7 +124,7 @@ export function ShopifyLanding() {
               </div>
               <div className={styles.cardVisual}>
                 <img
-                  src={getAssetUrl('/assets/agentic.png')}
+                  src={getAssetUrl('/assets/agentic.webp')}
                   alt="Agentic AI Core"
                   className={styles.cardImage}
                 />
@@ -139,7 +139,7 @@ export function ShopifyLanding() {
             >
               <div className={styles.cardImageBgWrapper}>
                 <img
-                  src={getAssetUrl('/assets/sidekick.png')}
+                  src={getAssetUrl('/assets/sidekick.webp')}
                   alt="Sidekick Interface"
                   className={styles.cardImageBg}
                 />
@@ -158,7 +158,7 @@ export function ShopifyLanding() {
             >
               <div className={styles.cardImageBgWrapper}>
                 <img
-                  src={getAssetUrl('/assets/retail.png')}
+                  src={getAssetUrl('/assets/retail.webp')}
                   alt="Retail Blocks"
                   className={styles.cardImageBg}
                 />

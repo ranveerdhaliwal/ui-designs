@@ -34,6 +34,8 @@ export function EragonLanding() {
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState('');
   const current = answers[active]!;
+  const term = query.trim().toLowerCase();
+  const documents = current.items.filter((title) => title.toLowerCase().includes(term));
   const [document, setDocument] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -118,50 +120,47 @@ export function EragonLanding() {
               <span>⌘ K</span>
             </label>
             <div className={styles.documents}>
-              {current.items
-                .filter((t) => t.toLowerCase().includes(query.toLowerCase()))
-                .map((t) => (
-                  <article key={t}>
-                    <FileText size={19} />
-                    <h3>
-                      <button className={styles.documentLink} onClick={() => setDocument(t)}>
-                        {t}
-                        <ArrowUpRight size={14} />
-                      </button>
-                    </h3>
-                    <p>{current.text}</p>
-                  </article>
-                ))}
-              {!current.items.some((t) => t.toLowerCase().includes(query.toLowerCase())) && (
-                <p>No documents match “{query}”.</p>
-              )}
+              {documents.map((t) => (
+                <article key={t}>
+                  <FileText size={19} />
+                  <h3>
+                    <button className={styles.documentLink} onClick={() => setDocument(t)}>
+                      {t}
+                      <ArrowUpRight size={14} />
+                    </button>
+                  </h3>
+                  <p>{current.text}</p>
+                </article>
+              ))}
+              {!documents.length && <p>No documents match “{query}”.</p>}
             </div>
           </div>
         </section>
         <section id="eragon-principles" className={styles.principles}>
-          {[
+          {(
             [
-              Network,
-              'Context that connects',
-              'A shared foundation for documents, projects, and the decisions between them.',
-            ],
-            [
-              Search,
-              'Answers with a source',
-              'Keep the original context visible, so every answer can be understood.',
-            ],
-            [
-              Shield,
-              'A space of your own',
-              'Thoughtful boundaries between personal work and shared team knowledge.',
-            ],
-          ].map(([Icon, t, d]) => {
-            const Glyph = Icon as typeof Network;
+              [
+                Network,
+                'Context that connects',
+                'A shared foundation for documents, projects, and the decisions between them.',
+              ],
+              [
+                Search,
+                'Answers with a source',
+                'Keep the original context visible, so every answer can be understood.',
+              ],
+              [
+                Shield,
+                'A space of your own',
+                'Thoughtful boundaries between personal work and shared team knowledge.',
+              ],
+            ] as const
+          ).map(([Glyph, t, d]) => {
             return (
-              <article key={t as string}>
+              <article key={t}>
                 <Glyph size={24} />
-                <h3>{t as string}</h3>
-                <p>{d as string}</p>
+                <h3>{t}</h3>
+                <p>{d}</p>
               </article>
             );
           })}

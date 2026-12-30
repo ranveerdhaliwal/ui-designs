@@ -4,11 +4,14 @@
   font-family: Arial, sans-serif;
 }
 .scene {
-  height: 110dvh;
+  height: 100svh;
   min-height: 680px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
+}
+.scene:first-of-type {
+  height: calc(100svh - 48px);
 }
 .scene > img {
   position: absolute;
@@ -22,7 +25,7 @@
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #11251dbb, transparent 85%);
+  background: linear-gradient(0deg, #0d1a16db, #10231b9c 38%, transparent 73%, #0d1a1699);
   z-index: -1;
 }
 .sceneTop {
@@ -36,7 +39,7 @@
 .copy {
   position: absolute;
   left: 8%;
-  bottom: 14%;
+  bottom: max(15%, 104px);
   right: 5%;
 }
 .copy h1 {
@@ -61,7 +64,6 @@
 }
 @media (max-width: 640px) {
   .scene {
-    height: 100dvh;
     min-height: 650px;
   }
   .sceneTop {
@@ -71,10 +73,9 @@
   .copy {
     left: 24px;
     right: 24px;
-    bottom: 14%;
   }
   .copy h1 {
-    font-size: 49px;
+    font-size: clamp(38px, 12vw, 49px);
   }
   .copy p {
     max-width: 250px;
@@ -113,7 +114,7 @@
   color: #fff;
 }
 .chapterNav span {
-  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 620px) {
   .chapterNav a {

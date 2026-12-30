@@ -29,7 +29,7 @@ export function CinematicFilmAuth({
   loginPrompt = "Don't have an account?",
   signupPrompt = 'Already have an account?',
   defaultMode = 'login',
-  mediaSrc = '/assets/motionsites/cinema_hd_night.jpg',
+  mediaSrc = '/assets/motionsites/cinema_hd_night.webp',
   showGrainOverlay = true,
   showBokehAnimation = true,
   badgeText = 'ISO 800 • 35mm Tri-X',

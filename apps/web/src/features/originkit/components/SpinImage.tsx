@@ -13,7 +13,7 @@ export function SpinImage() {
       }}
     >
       <motion.img
-        src={getAssetUrl('/assets/oasis_bg.png')}
+        src={getAssetUrl('/assets/oasis_bg.webp')}
         alt="Spinning Art"
         whileHover={{ rotate: 180, scale: 1.1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 20 }}

@@ -32,7 +32,7 @@ export function PixelUnfold() {
             style={{
               width: '100%',
               height: '100%',
-              backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.png')})`,
+              backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.webp')})`,
               backgroundSize: '200px 200px',
               backgroundPosition: `${x}% ${y}%`,
               transformOrigin: 'top center',

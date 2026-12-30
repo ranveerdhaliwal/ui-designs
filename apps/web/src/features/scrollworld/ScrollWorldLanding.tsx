@@ -16,7 +16,7 @@ const scenes = [
       </>
     ),
     text: 'Leave a little room for the unexpected.',
-    image: '/assets/oasis_bg.png',
+    image: '/assets/oasis_bg.webp',
   },
   {
     id: 'passage',
@@ -29,7 +29,7 @@ const scenes = [
       </>
     ),
     text: 'The best part of a journey is what you didn’t plan.',
-    image: '/assets/haven_bg.png',
+    image: '/assets/haven_bg.webp',
   },
   {
     id: 'beyond',
@@ -42,7 +42,7 @@ const scenes = [
       </>
     ),
     text: 'Take something of this place with you.',
-    image: '/assets/motionsites/floren_hd_landscape.jpg',
+    image: '/assets/motionsites/floren_hd_landscape.webp',
   },
 ];
 function Scene({ scene, index }: { scene: (typeof scenes)[number]; index: number }) {
@@ -55,7 +55,8 @@ function Scene({ scene, index }: { scene: (typeof scenes)[number]; index: number
     <section id={`world-${scene.id}`} ref={ref} className={styles.scene}>
       <motion.img
         src={getAssetUrl(scene.image)}
-        alt="An imagined landscape"
+        alt=""
+        loading={index === 0 ? 'eager' : 'lazy'}
         style={reduced ? {} : { y, scale }}
       />
       <div className={styles.shade} />
@@ -68,7 +69,7 @@ function Scene({ scene, index }: { scene: (typeof scenes)[number]; index: number
       <div className={styles.copy}>
         <h1>{scene.title}</h1>
         <p>{scene.text}</p>
-        {index < 2 ? (
+        {index < scenes.length - 1 ? (
           <SectionLink target={`world-${scenes[index + 1]!.id}`} className={styles.next}>
             Continue the journey <ArrowDown size={17} />
           </SectionLink>
@@ -84,15 +85,31 @@ function Scene({ scene, index }: { scene: (typeof scenes)[number]; index: number
 export function ScrollWorldLanding() {
   const [chapter, setChapter] = useState('arrival');
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries)
-          if (e.isIntersecting) setChapter(e.target.id.replace('world-', ''));
-      },
-      { rootMargin: '-40% 0px -40% 0px' },
-    );
-    document.querySelectorAll('[id^="world-"]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // IntersectionObserver resolves percentage margins against width. Use a narrow
+    // band at the viewport midpoint so even very short landscape screens work.
+    let observer: IntersectionObserver;
+    function observeCenter() {
+      observer?.disconnect();
+      const inset = Math.max(0, Math.floor(window.innerHeight / 2) - 1);
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setChapter(entry.target.id.slice('world-'.length));
+          }
+        },
+        { rootMargin: `-${inset}px 0px` },
+      );
+      for (const { id } of scenes) {
+        const scene = document.getElementById('world-' + id);
+        if (scene) observer.observe(scene);
+      }
+    }
+    observeCenter();
+    window.addEventListener('resize', observeCenter);
+    return () => {
+      window.removeEventListener('resize', observeCenter);
+      observer.disconnect();
+    };
   }, []);
   return (
     <main className={styles.container}>

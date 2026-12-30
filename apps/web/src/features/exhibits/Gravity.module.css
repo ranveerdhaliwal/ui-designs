@@ -1,0 +1,101 @@
+.page {
+  --ink: #171717;
+  --paper: #f4efd9;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    14px Inter,
+    sans-serif;
+  padding: 0 3vw;
+  min-height: calc(100svh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+.page header,
+.page footer,
+.page footer > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page header,
+.page footer {
+  padding: 28px 0;
+  justify-content: space-between;
+}
+.page h1 {
+  font: 900 clamp(38px, 5vw, 88px)/1 Inter;
+  letter-spacing: -0.085em;
+  margin-right: auto;
+}
+.page header button,
+.page a,
+.page select {
+  font: 600 14px Inter;
+  color: inherit;
+  background: var(--paper);
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 12px 20px;
+  box-shadow: 0 4px var(--ink);
+  cursor: pointer;
+}
+.page header button:first-of-type {
+  background: #ff5425;
+}
+.page button:active,
+.page a:active {
+  box-shadow: none;
+  transform: translateY(3px);
+}
+.page footer > div {
+  gap: 6px;
+}
+.page footer label {
+  width: 20%;
+}
+.page a {
+  background: #fcc10b;
+  text-decoration: none;
+}
+.stage {
+  position: relative;
+  flex: auto;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 2px solid;
+}
+.stage > [data-viewer] {
+  position: absolute;
+}
+.stage canvas {
+  touch-action: none;
+}
+@media (max-width: 960px) {
+  .page header span {
+    display: none;
+  }
+  .stage {
+    height: 55vh;
+  }
+  .page header,
+  .page footer {
+    padding: 18px 0;
+    gap: 12px;
+  }
+  .page footer label {
+    width: 100%;
+  }
+  .page h1 {
+    font-size: 8vw;
+  }
+  .page header button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .page footer > div {
+    gap: 4px;
+  }
+}

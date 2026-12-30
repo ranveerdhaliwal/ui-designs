@@ -22,7 +22,7 @@ export function LiquidDistortion() {
         style={{
           width: '100%',
           height: '100%',
-          backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.png')})`,
+          backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.webp')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           filter: 'url(#liquid)',

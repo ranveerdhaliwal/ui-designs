@@ -31,7 +31,7 @@ export function VitraWaitlist({
   buttonText = 'Join Waitlist',
   socialProofCount = 'A quieter kind of launch',
   avatars = [],
-  illustrationSrc = '/assets/motionsites/vitra_hd_art.jpg',
+  illustrationSrc = '/assets/motionsites/vitra_hd_art.webp',
   illustrationAlt = 'Sunlit Mediterranean courtyard with lush greenery and relaxed figure',
   illustrationBadge = 'MotionSites Vitra',
   enableParallax = true,

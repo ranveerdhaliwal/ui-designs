@@ -9,7 +9,7 @@ const objects = [
   {
     title: 'An enduring idea',
     type: 'Sculpture',
-    image: '/assets/aeterna_hero.png',
+    image: '/assets/aeterna_hero.webp',
     text: 'Classical figures in dialogue with an unexpected modern form. A reflection on the ideas we inherit, and the things we choose to make.',
   },
   {
@@ -21,7 +21,7 @@ const objects = [
   {
     title: 'A place imagined',
     type: 'Landscape',
-    image: '/assets/motionsites/floren_hd_landscape.jpg',
+    image: '/assets/motionsites/floren_hd_landscape.webp',
     text: 'A pastoral world assembled from memory and imagination. The landscape becomes a story of the people who might live within it.',
   },
 ];
@@ -56,7 +56,7 @@ export function AeternaLanding() {
           </div>
           <figure className={styles.heroImage}>
             <img
-              src={getAssetUrl('/assets/aeterna_hero.png')}
+              src={getAssetUrl('/assets/aeterna_hero.webp')}
               alt="Classical sculptural figures surrounding a giant lightbulb"
             />
             <figcaption>Sculpture, reimagined.</figcaption>

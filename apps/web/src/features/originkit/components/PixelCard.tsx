@@ -45,7 +45,7 @@ export function PixelCard() {
           ))}
         </div>
         <img
-          src={getAssetUrl('/assets/oasis_bg.png')}
+          src={getAssetUrl('/assets/oasis_bg.webp')}
           alt="Revealed"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />

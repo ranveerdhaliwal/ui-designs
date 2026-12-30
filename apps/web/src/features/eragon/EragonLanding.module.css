@@ -45,7 +45,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #77816b;
+  color: #596550;
   margin-bottom: 24px;
 }
 .hero h1 {
@@ -63,12 +63,12 @@
   margin: 24px auto;
   font-size: 16px;
   line-height: 1.7;
-  color: #6b7362;
+  color: #596550;
 }
 .workspace {
   scroll-margin-top: 24px;
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   max-width: 1120px;
   margin: 0 auto;
   background: #fffefa;
@@ -100,7 +100,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #65705c;
+  color: #596550;
   font-size: 12px;
 }
 .workspace aside button[aria-pressed='true'] {
@@ -111,7 +111,7 @@
   font-size: 9px;
   letter-spacing: 0.1em;
   margin: auto 12px 0;
-  color: #7f8977;
+  color: #596550;
   padding-top: 40px;
 }
 .workspaceMain {
@@ -121,7 +121,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: #8a9181;
+  color: #596550;
 }
 .workspaceMain h2 {
   font-size: 36px;
@@ -137,12 +137,12 @@
   border: 1px solid #d7dace;
   padding: 14px;
   border-radius: 7px;
-  color: #87937a;
+  color: #596550;
 }
 .search input {
   width: 100%;
   border: 0;
-  outline: 0;
+  min-width: 0;
   background: none;
   color: #293a29;
   font-size: 12px;
@@ -171,7 +171,7 @@
 }
 .documents p {
   font-size: 11px;
-  color: #838b79;
+  color: #596550;
   line-height: 1.7;
 }
 .principles {
@@ -193,7 +193,7 @@
 .principles p {
   font-size: 13px;
   line-height: 1.8;
-  color: #78806d;
+  color: #596550;
 }
 .footer {
   margin: 0 6%;
@@ -205,7 +205,7 @@
 }
 .footer span {
   font-size: 12px;
-  color: #78806d;
+  color: #596550;
 }
 @media (max-width: 760px) {
   .nav nav {
@@ -220,7 +220,7 @@
   }
   .workspace aside {
     flex-direction: row;
-    overflow: auto;
+    flex-wrap: wrap;
     border-right: 0;
     padding: 12px;
   }
@@ -229,7 +229,8 @@
     display: none;
   }
   .workspace aside button {
-    white-space: nowrap;
+    flex: auto;
+    justify-content: center;
   }
   .workspaceMain {
     padding: 24px;
@@ -243,9 +244,6 @@
   }
   .documents {
     grid-template-columns: 1fr;
-  }
-  .documents article:nth-child(n + 2) {
-    display: none;
   }
   .principles {
     margin: 40px 24px;
@@ -296,5 +294,5 @@
 .documentBody small {
   display: block;
   margin-top: 24px;
-  color: #798a80;
+  color: #596550;
 }

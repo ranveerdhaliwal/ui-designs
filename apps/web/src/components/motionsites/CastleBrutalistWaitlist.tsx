@@ -27,7 +27,7 @@ export function CastleBrutalistWaitlist({
   subtitle = 'Be the first to know when we launch',
   placeholder = 'Enter your email',
   buttonText = 'Join Waitlist',
-  monumentSrc = '/assets/motionsites/castle_hd_monument.jpg',
+  monumentSrc = '/assets/motionsites/castle_hd_monument.webp',
   enableCanvasDither = true,
   editionBadge = '1-Bit Dithered Edition',
   onJoinWaitlist,

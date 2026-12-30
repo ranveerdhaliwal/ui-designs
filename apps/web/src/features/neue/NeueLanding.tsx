@@ -8,21 +8,21 @@ const projects = [
   {
     name: 'Form / Matter',
     kind: 'Art direction',
-    image: '/assets/aeterna_hero.png',
+    image: '/assets/aeterna_hero.webp',
     description:
       'A study in the meeting of old forms and new ideas. Sculptural imagery, quiet typography, and a deliberately restrained palette.',
   },
   {
     name: 'A new atmosphere',
     kind: 'Digital experience',
-    image: '/assets/oasis_bg.png',
+    image: '/assets/oasis_bg.webp',
     description:
       'An imagined landscape becomes an interface. Soft materials and expansive space create a calmer way to navigate.',
   },
   {
     name: 'Objects in motion',
     kind: 'Visual identity',
-    image: '/assets/agentic.png',
+    image: '/assets/agentic.webp',
     description:
       'A system built around tension, balance, and the unexpected. Designed to move seamlessly between physical and digital surfaces.',
   },

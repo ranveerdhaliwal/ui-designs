@@ -12,12 +12,15 @@
     "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\"",
     "format:check": "prettier --check \"apps/web/src/**/*.{ts,tsx,css}\"",
     "verify:demos": "node scripts/verify-demos.mjs",
+    "verify:gallery": "node scripts/verify-gallery.mjs",
     "verify:interactions": "node scripts/verify-interactions.mjs",
     "previews": "CAPTURE_PREVIEWS=1 node scripts/verify-demos.mjs",
     "browser:check": "node scripts/verify-production.mjs",
     "verify:refinements": "node scripts/verify-refinements.mjs",
     "verify:orrery": "node scripts/verify-orrery.mjs",
-    "verify:motion": "node scripts/verify-motion-exhibits.mjs"
+    "verify:motion": "node scripts/verify-motion-exhibits.mjs",
+    "verify:spatial": "node scripts/verify-spatial.mjs",
+    "verify:exhibits": "node scripts/verify-exhibits.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

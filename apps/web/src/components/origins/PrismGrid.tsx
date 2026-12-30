@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, type PointerEvent } from 'react';
 
 export interface PrismGridProps {
   rows?: number;
@@ -7,77 +7,47 @@ export interface PrismGridProps {
   gridColor?: string;
 }
 
-export const PrismGrid: React.FC<PrismGridProps> = ({
+export function PrismGrid({
   rows = 10,
   cols = 10,
   className = '',
   gridColor = 'rgba(255,255,255,0.05)',
-}) => {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!gridRef.current) return;
-    const rect = gridRef.current.getBoundingClientRect();
-    setMouse({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
+}: PrismGridProps) {
+  const lens = useRef<HTMLDivElement>(null);
+  function move(event: PointerEvent<HTMLDivElement>) {
+    if (!lens.current || !event.isPrimary) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    lens.current.style.transform = `translate(${event.clientX - rect.left}px,${event.clientY - rect.top}px) translate(-50%, -50%)`;
+  }
   return (
     <div
-      ref={gridRef}
       className={className}
-      onMouseMove={handleMouseMove}
+      onPointerDown={move}
+      onPointerMove={move}
       style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        gridTemplateRows: `repeat(${rows}, 1fr)`,
+        position: 'relative',
+        containerType: 'size',
         width: '100%',
         height: '100%',
-        background: '#000',
-        position: 'relative',
         overflow: 'hidden',
+        backgroundColor: '#06090e',
+        backgroundImage: `linear-gradient(to right, ${gridColor} 1px, transparent 1px), linear-gradient(to bottom, ${gridColor} 1px, transparent 1px)`,
+        backgroundSize: `${100 / cols}% ${100 / rows}%`,
       }}
     >
-      {Array.from({ length: rows * cols }).map((_, i) => (
-        <div
-          key={i}
-          style={{
-            borderRight: `1px solid ${gridColor}`,
-            borderBottom: `1px solid ${gridColor}`,
-            boxSizing: 'border-box',
-          }}
-        />
-      ))}
-
-      {/* Prism Hover Spotlight */}
       <div
+        ref={lens}
         style={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
+          width: 560,
+          height: 560,
           pointerEvents: 'none',
-          background: `radial-gradient(400px circle at ${mouse.x}px ${mouse.y}px, rgba(255, 255, 255, 0.1), transparent 40%)`,
-          mixBlendMode: 'screen',
-        }}
-      />
-      {/* Refraction layer */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          backdropFilter: 'hue-rotate(90deg) blur(2px)',
-          WebkitMaskImage: `radial-gradient(300px circle at ${mouse.x}px ${mouse.y}px, black, transparent)`,
+          transform: 'translate(calc(50cqw - 50%),calc(42cqh - 50%))',
+          background: 'conic-gradient(#55dcfc99, #8773ff99, #ff7ab899, #f9dc7599, #55dcfc99)',
+          maskImage: 'radial-gradient(circle, black 0%, #0009 30%, transparent 70%)',
+          backdropFilter: 'hue-rotate(90deg) blur(1px)',
         }}
       />
     </div>
   );
-};
+}

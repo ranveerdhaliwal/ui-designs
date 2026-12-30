@@ -23,7 +23,7 @@ export function OriginsLabLanding() {
   > = {
     'reactive-lines': {
       name: 'Reactive Lines',
-      description: 'Curved lines that bend toward your cursor in real time.',
+      description: 'Move across the grid or touch a point to bend the lines.',
       component: <ReactiveLines color={color} lineCount={density} />,
     },
     'wave-arcs': {
@@ -33,9 +33,9 @@ export function OriginsLabLanding() {
     },
     'liquid-distortion': {
       name: 'Liquid Distortion',
-      description: 'Hover to reveal a fluid, watery displacement effect.',
+      description: 'Hover or press the image to ripple the portrait.',
       component: (
-        <LiquidDistortion intensity={intensity} className={styles.componentWrapper || ''}>
+        <LiquidDistortion intensity={intensity} className={styles.componentWrapper}>
           <img
             src={getAssetUrl('/assets/david.jpg')}
             alt="Liquid"
@@ -46,7 +46,7 @@ export function OriginsLabLanding() {
     },
     'prism-grid': {
       name: 'Prism Grid',
-      description: 'Refractive grid lines that illuminate under your mouse.',
+      description: 'Move or tap to refract light across the grid.',
       component: (
         <PrismGrid
           rows={Math.round(density / 4)}
@@ -71,16 +71,18 @@ export function OriginsLabLanding() {
       <div className={styles.layout}>
         <aside className={styles.sidebar}>
           <h2 className={styles.sidebarTitle}>Components</h2>
-          {(Object.keys(components) as ComponentKey[]).map((key) => (
-            <button
-              key={key}
-              className={`${styles.navBtn} ${activeComponent === key ? styles.active : ''}`}
-              aria-pressed={activeComponent === key}
-              onClick={() => setActiveComponent(key)}
-            >
-              {components[key].name}
-            </button>
-          ))}
+          <div className={styles.choices} role="group" aria-label="Field study">
+            {(Object.keys(components) as ComponentKey[]).map((key) => (
+              <button
+                key={key}
+                className={styles.navBtn}
+                aria-pressed={activeComponent === key}
+                onClick={() => setActiveComponent(key)}
+              >
+                {components[key].name}
+              </button>
+            ))}
+          </div>
           <div className={styles.parameters}>
             {['reactive-lines', 'wave-arcs', 'prism-grid'].includes(activeComponent) ? (
               <>

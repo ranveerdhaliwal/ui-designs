@@ -1,11 +1,12 @@
 export interface AnimationOptions {
   element?: Element | null | undefined;
   respectReducedMotion?: boolean;
+  shouldContinue?: () => boolean;
 }
 /** A single lifecycle for decorative loops, including offscreen and background suspension. */
 export function startAnimationLoop(
   draw: (delta: number, elapsed: number) => void,
-  { element, respectReducedMotion = true }: AnimationOptions = {},
+  { element, respectReducedMotion = true, shouldContinue }: AnimationOptions = {},
 ) {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = true,
@@ -22,7 +23,7 @@ export function startAnimationLoop(
     last = now;
     elapsed += delta;
     draw(delta, elapsed);
-    if (running()) frame = requestAnimationFrame(tick);
+    if (running() && (shouldContinue?.() ?? true)) frame = requestAnimationFrame(tick);
   };
   const sync = () => {
     if (frame) cancelAnimationFrame(frame);
@@ -45,6 +46,9 @@ export function startAnimationLoop(
   draw(0, 0);
   sync();
   return {
+    wake: () => {
+      if (!frame) sync();
+    },
     invalidate: () => {
       if (!disposed && visible && !document.hidden) draw(0, elapsed);
     },

@@ -1,14 +1,171 @@
 /** The gallery and router share this catalogue. Every entry has a real route. */
 export const demos = [
   {
+    id: 'the-apartment',
+    title: 'The Apartment',
+    description: 'Walk through a miniature home. Switch on the lamps and open a project drawer.',
+    category: 'Templates',
+    intent: 'Explore a world',
+    medium: 'Three.js / Architecture',
+    path: '/the-apartment',
+    preview: '/previews/the-apartment.webp',
+  },
+  {
+    id: 'shadowplay',
+    title: 'Shadowplay',
+    description:
+      'Steer a beam through scattered brass to draw a bird, a butterfly or your own word.',
+    category: 'Tools',
+    intent: 'Make something',
+    medium: 'Three.js / Projection',
+    path: '/shadowplay',
+    preview: '/previews/shadowplay.webp',
+  },
+  {
+    id: 'abyss',
+    title: 'Abyss',
+    description: 'Descend through a drifting bloom of jellyfish and shine a light into the deep.',
+    category: 'Effects',
+    intent: 'Explore a world',
+    medium: 'Three.js / Ocean',
+    path: '/abyss',
+    preview: '/previews/abyss.webp',
+  },
+  {
+    id: 'chroma-glass',
+    title: 'Chroma Glass',
+    description: 'Compose a still life in tinted glass and tune the way it bends light.',
+    category: 'Tools',
+    intent: 'Make something',
+    medium: 'Three.js / Optics',
+    path: '/chroma-glass',
+    preview: '/previews/chroma-glass.webp',
+  },
+  {
+    id: 'fold',
+    title: 'Fold',
+    description: 'Fold a printed sheet into a bird and seal a note in a paper envelope.',
+    category: 'Templates',
+    intent: 'Explore a world',
+    medium: 'Three.js / Paper',
+    path: '/fold',
+    preview: '/previews/fold.webp',
+  },
+  {
+    id: 'gravity-department',
+    title: 'Gravity Department',
+    description: 'Toss type and project parcels around a studio with adjustable gravity.',
+    category: 'Effects',
+    intent: 'Explore a world',
+    medium: 'Three.js / Physics',
+    path: '/gravity-department',
+    preview: '/previews/gravity-department.webp',
+  },
+  {
+    id: 'strata',
+    title: 'Strata',
+    description: 'Slice through a living mountain to expose its buried layers and rewind erosion.',
+    category: 'Effects',
+    intent: 'Explore a world',
+    medium: 'Three.js / Geology',
+    path: '/strata',
+    preview: '/previews/strata.webp',
+  },
+  {
+    id: 'after-hours',
+    title: 'After Hours',
+    description:
+      'Ride the last train through a neon city where each building holds a collection of designs.',
+    category: 'Templates',
+    intent: 'Explore a world',
+    medium: 'Three.js / City',
+    path: '/after-hours',
+    preview: '/previews/after-hours.webp',
+  },
+  {
     id: 'paper-worlds',
     title: 'Paper Worlds',
     description:
       'A paper-cut expedition. Travel through layered mountains, a winding river, and nightfall.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'SVG / Depth',
     path: '/paper-worlds',
     preview: '/previews/paper-worlds.webp',
+  },
+  {
+    id: 'soundprint',
+    title: 'Soundprint',
+    description: 'Play a phrase, freeze its harmonics, and pull a two-ink spectrum print.',
+    category: 'Tools',
+    intent: 'Make something',
+    medium: 'Web Audio / Canvas',
+    path: '/soundprint',
+    preview: '/previews/soundprint.webp',
+  },
+  {
+    id: 'neue',
+    title: 'Neue Montreal',
+    description: 'A graphic design studio with a bold editorial point of view.',
+    category: 'Templates',
+    intent: 'Explore a world',
+    medium: 'Editorial',
+    path: '/neue',
+    preview: '/previews/neue.webp',
+  },
+  {
+    id: 'luma-objects',
+    title: 'Luma Objects',
+    description:
+      'A sculptural lamp showroom. Turn the object, change its finish, and find your light.',
+    category: 'Templates',
+    intent: 'Explore a world',
+    medium: 'Three.js / Product',
+    path: '/luma-objects',
+    preview: '/previews/luma-objects.webp',
+  },
+  {
+    id: 'archipelago',
+    title: 'Archipelago',
+    description:
+      'A tiny procedural island. Discover new terrain, change the tide, and stay a while.',
+    category: 'Effects',
+    intent: 'Explore a world',
+    medium: 'Three.js / World',
+    path: '/archipelago',
+    preview: '/previews/archipelago.webp',
+  },
+  {
+    id: 'resonance',
+    title: 'Resonance',
+    description:
+      '625 metallic columns form a living surface. Shape its waves, ripples, and spirals.',
+    category: 'Effects',
+    intent: 'Explore a world',
+    medium: 'Three.js / Instancing',
+    path: '/resonance',
+    preview: '/previews/resonance.webp',
+  },
+  {
+    id: 'transit-desk',
+    title: 'Transit Desk',
+    description:
+      'Plan a fictional observing night. Track targets across the sky and reserve telescope time.',
+    category: 'Tools',
+    intent: 'Get organized',
+    medium: 'SVG / Scheduling',
+    path: '/transit-desk',
+    preview: '/previews/transit-desk.webp',
+  },
+  {
+    id: 'loom-room',
+    title: 'Loom Room',
+    description: 'Weave a textile sample. Edit the draft, pair dyed yarns, and download the cloth.',
+    category: 'Tools',
+    intent: 'Make something',
+    medium: 'Canvas / Textiles',
+    path: '/loom-room',
+    preview: '/previews/loom-room.webp',
   },
   {
     id: 'precision',
@@ -16,6 +173,7 @@ export const demos = [
     description:
       'An imagined timepiece. Lift the dial, follow the gears, and explore its exploded anatomy.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'SVG / Mechanics',
     path: '/precision',
     preview: '/previews/precision.webp',
@@ -25,6 +183,7 @@ export const demos = [
     title: 'Chromatic',
     description: 'An optical daydream. Bend light through a prism and open a luminous spectrum.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'SVG / Light',
     path: '/chromatic',
     preview: '/previews/chromatic.webp',
@@ -35,17 +194,18 @@ export const demos = [
     description:
       'Three thousand particles. Type becomes fabric, then a twisting architectural sculpture.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'Canvas / Particles',
     path: '/metamorphosis',
     preview: '/previews/metamorphosis.webp',
   },
-
   {
     id: 'orrery',
     title: 'Orrery',
     description:
       'An imaginary observatory. Scroll through an unfolding SVG instrument and a constellation reveal.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'SVG / Scroll',
     path: '/orrery',
     preview: '/previews/orrery.webp',
@@ -55,6 +215,7 @@ export const demos = [
     title: 'Relay Operations',
     description: 'A working operations desk. Triage, assign, filter, and move work forward.',
     category: 'Tools',
+    intent: 'Get organized',
     medium: 'Workspace',
     path: '/operations',
     preview: '/previews/operations.webp',
@@ -64,6 +225,7 @@ export const demos = [
     title: 'Motion Studies',
     description: 'Four illustrated worlds. Waitlists, landscapes, and a cinematic sign-in.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Illustration',
     path: '/motionsites',
     preview: '/previews/motionsites.webp',
@@ -73,6 +235,7 @@ export const demos = [
     title: 'Dreamscapes',
     description: 'Seven expressive identities, built around immersive art.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Art direction',
     path: '/big-bold-hero',
     preview: '/previews/big-bold-hero.webp',
@@ -82,24 +245,17 @@ export const demos = [
     title: 'Wet Paint',
     description: 'Turn an image into a living field of painterly brushstrokes.',
     category: 'Tools',
+    intent: 'Make something',
     medium: 'WebGL',
     path: '/wet-paint-flow',
     preview: '/previews/wet-paint-flow.webp',
-  },
-  {
-    id: 'neue',
-    title: 'Neue Montreal',
-    description: 'A graphic design studio with a bold editorial point of view.',
-    category: 'Templates',
-    medium: 'Editorial',
-    path: '/neue',
-    preview: '/previews/neue.webp',
   },
   {
     id: 'alethia',
     title: 'Alethia Earth',
     description: 'An interactive atlas of landscapes and ecological layers.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Spatial',
     path: '/alethia',
     preview: '/previews/alethia.webp',
@@ -109,6 +265,7 @@ export const demos = [
     title: 'Eragon',
     description: 'A focused workspace for intelligence and connected knowledge.',
     category: 'Templates',
+    intent: 'Get organized',
     medium: 'Product',
     path: '/eragon',
     preview: '/previews/eragon.webp',
@@ -118,6 +275,7 @@ export const demos = [
     title: 'Connected Work',
     description: 'A warm, tactile take on workflow automation.',
     category: 'Templates',
+    intent: 'Get organized',
     medium: 'Product',
     path: '/zapier',
     preview: '/previews/zapier.webp',
@@ -127,6 +285,7 @@ export const demos = [
     title: 'Commerce Editions',
     description: 'An oversized editorial canvas for a new era of commerce.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Editorial',
     path: '/shopify',
     preview: '/previews/shopify.webp',
@@ -136,6 +295,7 @@ export const demos = [
     title: 'Conversion',
     description: 'Compose a campaign from a palette of purposeful actions.',
     category: 'Templates',
+    intent: 'Get organized',
     medium: 'Product',
     path: '/conversion',
     preview: '/previews/conversion.webp',
@@ -145,6 +305,7 @@ export const demos = [
     title: 'Aeterna',
     description: 'A collection of art, material, and objects with a history.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Editorial',
     path: '/aeterna',
     preview: '/previews/aeterna.webp',
@@ -154,6 +315,7 @@ export const demos = [
     title: 'Veloscope',
     description: 'A landscape-led exploration of connected infrastructure.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Illustration',
     path: '/veloscope',
     preview: '/previews/veloscope.webp',
@@ -163,6 +325,7 @@ export const demos = [
     title: 'Content Architecture',
     description: 'A typographic system for structured, expressive content.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Typography',
     path: '/content-architecture',
     preview: '/previews/content-architecture.webp',
@@ -172,6 +335,7 @@ export const demos = [
     title: 'Flying Papers',
     description: 'Expressive type, tactile packaging, and a playful sample shop.',
     category: 'Templates',
+    intent: 'Explore a world',
     medium: 'Typography',
     path: '/flying-papers',
     preview: '/previews/flying-papers.webp',
@@ -181,6 +345,7 @@ export const demos = [
     title: 'Quasar',
     description: 'A study in color, light, and translucent surfaces.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'Color',
     path: '/quasar',
     preview: '/previews/quasar.webp',
@@ -190,6 +355,7 @@ export const demos = [
     title: 'Motion Library',
     description: 'Twenty-three experiments in movement and interaction.',
     category: 'Components',
+    intent: 'Explore a world',
     medium: 'Motion',
     path: '/originkit',
     preview: '/previews/originkit.webp',
@@ -199,6 +365,7 @@ export const demos = [
     title: 'Field Studies',
     description: 'Reactive lines, chromatic waves, and liquid distortion.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'Canvas',
     path: '/origins-lab',
     preview: '/previews/origins-lab.webp',
@@ -208,6 +375,7 @@ export const demos = [
     title: 'Type Laboratory',
     description: 'Compose, tune, and replay a decoding text animation.',
     category: 'Effects',
+    intent: 'Make something',
     medium: 'Typography',
     path: '/effects-lab',
     preview: '/previews/effects-lab.webp',
@@ -217,6 +385,7 @@ export const demos = [
     title: 'Elsewhere',
     description: 'An immersive journey through three imagined landscapes.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'Scroll',
     path: '/scroll-world',
     preview: '/previews/scroll-world.webp',
@@ -226,6 +395,7 @@ export const demos = [
     title: 'Pixel Dreams',
     description: 'Four small worlds, rendered in a nostalgic pixel palette.',
     category: 'Effects',
+    intent: 'Explore a world',
     medium: 'Image',
     path: '/pixel-dreams',
     preview: '/previews/pixel-dreams.webp',
@@ -235,6 +405,7 @@ export const demos = [
     title: 'Editorial Decks',
     description: 'Three visual languages for presenting ideas beautifully.',
     category: 'Components',
+    intent: 'Explore a world',
     medium: 'Editorial',
     path: '/presentations',
     preview: '/previews/presentations.webp',
@@ -244,6 +415,7 @@ export const demos = [
     title: 'Time, Well Spent',
     description: 'An illustrated onboarding flow with a small daily planner.',
     category: 'Components',
+    intent: 'Get organized',
     medium: 'Mobile',
     path: '/responsive-showcase',
     preview: '/previews/responsive-showcase.webp',
@@ -253,6 +425,7 @@ export const demos = [
     title: 'A Little Reset',
     description: 'A quiet space to begin a routine and record your progress.',
     category: 'Tools',
+    intent: 'Get organized',
     medium: 'Mobile',
     path: '/wellness-app',
     preview: '/previews/wellness-app.webp',
@@ -262,6 +435,7 @@ export const demos = [
     title: 'Print Studio',
     description: 'Explore halftone, risograph, and retro dithering.',
     category: 'Tools',
+    intent: 'Make something',
     medium: 'Image',
     path: '/image-studio',
     preview: '/previews/image-studio.webp',
@@ -271,6 +445,7 @@ export const demos = [
     title: 'Contour Studio',
     description: 'Shape a sculptural portrait with light, ink, and perspective.',
     category: 'Tools',
+    intent: 'Make something',
     medium: 'WebGL',
     path: '/kyc',
     preview: '/previews/kyc.webp',
@@ -280,6 +455,7 @@ export const demos = [
     title: 'BotLab',
     description: 'Build a pixel companion, animate it, and export your creation.',
     category: 'Tools',
+    intent: 'Make something',
     medium: 'Pixel art',
     path: '/botlab',
     preview: '/previews/botlab.webp',
@@ -289,13 +465,43 @@ export type Demo = (typeof demos)[number];
 export type DemoPath = Demo['path'];
 export const categories = ['All', 'Templates', 'Components', 'Effects', 'Tools'] as const;
 export type Category = (typeof categories)[number];
-export function filterDemos(query: string, category: Category = 'All') {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return demos.filter(
-    (demo) =>
-      (category === 'All' || demo.category === category) &&
-      words.every((word) =>
-        `${demo.title} ${demo.description} ${demo.medium}`.toLowerCase().includes(word),
-      ),
+
+export const intents = [
+  'All experiences',
+  'Make something',
+  'Get organized',
+  'Explore a world',
+] as const;
+export type Intent = (typeof intents)[number];
+export type DemoId = Demo['id'];
+
+const demoIds = new Set<string>(demos.map((d) => d.id));
+export function isSavedList(value: unknown): value is DemoId[] {
+  return (
+    Array.isArray(value) &&
+    value.length <= demos.length &&
+    new Set(value).size === value.length &&
+    value.every((id) => demoIds.has(id))
   );
+}
+
+const catalogue = demos.map((demo) => ({
+  demo,
+  text: [demo.title, demo.description, demo.medium, demo.category].join(' ').toLowerCase(),
+}));
+
+export function filterDemos(
+  query: string,
+  category: Category = 'All',
+  intent: Intent = 'All experiences',
+) {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return catalogue
+    .filter(
+      ({ demo, text }) =>
+        (category === 'All' || demo.category === category) &&
+        (intent === 'All experiences' || demo.intent === intent) &&
+        words.every((word) => text.includes(word)),
+    )
+    .map(({ demo }) => demo);
 }

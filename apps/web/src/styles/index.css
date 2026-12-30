@@ -1,3 +1,4 @@
+@import './fonts/faces.css';
 @import './tokens.css';
 :root {
   /* Core Colors */
@@ -91,6 +92,7 @@ select:focus-visible {
   border: 0;
 }
 .skip-link {
+  font-family: system-ui, sans-serif;
   position: fixed;
   top: 8px;
   left: 8px;

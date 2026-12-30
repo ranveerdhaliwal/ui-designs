@@ -1,5 +1,5 @@
 .container {
-  background: #7772a3;
+  background: #60598e;
   color: #f9f0d0;
   font-family: Arial, sans-serif;
   overflow: clip;
@@ -246,7 +246,7 @@
   opacity: 0.7;
 }
 .statement {
-  background: #d75d43;
+  background: #b6422c;
   padding: 95px 6%;
   position: relative;
 }

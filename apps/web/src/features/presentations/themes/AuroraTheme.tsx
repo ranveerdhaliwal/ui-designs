@@ -62,7 +62,7 @@ export const AuroraSlides = [
       >
         {/* Using one of our vintage risograph images to simulate the eye collage */}
         <RisographImage
-          src={getAssetUrl('/assets/aeterna_hero.png')}
+          src={getAssetUrl('/assets/aeterna_hero.webp')}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       </TornEdgeContainer>
@@ -204,7 +204,7 @@ export const AuroraSlides = [
           }}
         />
         <RisographImage
-          src={getAssetUrl('/assets/aeterna_hero.png')}
+          src={getAssetUrl('/assets/aeterna_hero.webp')}
           style={{
             width: '200px',
             height: '200px',

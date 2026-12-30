@@ -7,7 +7,7 @@
   padding: 24px 28px;
   font-size: 9px;
   letter-spacing: 0.1em;
-  color: #7f9270;
+  color: #546947;
 }
 .heroImage {
   display: block;
@@ -23,7 +23,7 @@
 }
 .date {
   font-size: 10px;
-  color: #8c9b7d;
+  color: #546947;
   margin-bottom: 16px;
 }
 .content h1 {
@@ -36,7 +36,7 @@
 .subtitle {
   font-size: 12px;
   line-height: 1.8;
-  color: #839473;
+  color: #546947;
   margin: 18px 0 24px;
 }
 .start {
@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 10px;
-  color: #7f9270;
+  color: #546947;
   gap: 12px;
   padding: 16px 0;
   border-top: 1px solid #dce4d1;
@@ -53,7 +53,7 @@
   padding: 8px;
   border: 1px solid #d1dbc4;
   background: #fff;
-  color: #617c4d;
+  color: #546947;
   border-radius: 4px;
   font-size: 11px;
   min-width: 0;
@@ -79,7 +79,7 @@
 .status {
   font-size: 10px;
   line-height: 1.7;
-  color: #8d9d7f;
+  color: #546947;
   text-align: center;
   margin-top: 14px;
 }

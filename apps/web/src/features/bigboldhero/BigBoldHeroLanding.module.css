@@ -15,7 +15,7 @@
   font-size: 11px;
 }
 .themeBar > span:last-child {
-  color: #8c9480;
+  color: #59644c;
 }
 .themeBar > div {
   display: flex;
@@ -28,7 +28,7 @@
   padding: 8px 14px;
   border-radius: 4px;
   font-size: 11px;
-  color: #737c65;
+  color: #59644c;
   white-space: nowrap;
 }
 .themeBar button[aria-pressed='true'] {
@@ -54,13 +54,13 @@
   z-index: -1;
 }
 .world[data-light='true'] .scrim {
-  background: linear-gradient(90deg, rgba(244, 241, 221, 0.75), rgba(244, 241, 221, 0.05));
+  background: linear-gradient(90deg, #f4f1dde6, #f4f1dd99 32%, transparent 85%);
 }
 .world[data-align='center'] .scrim {
-  background: linear-gradient(0deg, rgba(9, 15, 24, 0.1), rgba(9, 15, 24, 0.5));
+  background: linear-gradient(0deg, #090f1866, #090f18aa);
 }
 .world[data-align='center'][data-light='true'] .scrim {
-  background: linear-gradient(0deg, rgba(247, 245, 224, 0.05), rgba(247, 245, 224, 0.7));
+  background: linear-gradient(0deg, #f7f5e042, #f7f5e0c7 60%, #f7f5e0a8);
 }
 .nav {
   display: flex;
@@ -170,21 +170,27 @@
   }
   .themeBar > div {
     gap: 4px;
+    flex-wrap: wrap;
   }
   .themeBar button {
-    padding: 9px 12px;
+    flex: 1;
+    padding: 9px 7px;
   }
   .nav {
     padding: 24px;
+  }
+  .world[data-light='true'] .scrim,
+  .world[data-align='center'][data-light='true'] .scrim {
+    background: linear-gradient(110deg, #f7f5e0ed, #f7f5e099 54%, #f7f5e044);
   }
   .navLabel {
     display: none;
   }
   .hero {
-    padding: 54px 24px 80px;
+    padding: 40px 24px 64px;
   }
   .hero h1 {
-    font-size: 57px;
+    font-size: clamp(42px, 12vw, 57px);
   }
   .world[data-align='center'] .hero {
     text-align: left;
@@ -216,7 +222,7 @@
 .identityNotes span {
   font: 10px monospace;
   letter-spacing: 0.1em;
-  color: #7e897f;
+  color: #566356;
 }
 .identityNotes h2 {
   font-size: 42px;
@@ -233,7 +239,7 @@
   font-size: 14px;
   line-height: 1.8;
   max-width: 350px;
-  color: #7a847a;
+  color: #566356;
 }
 .specimens blockquote {
   font-size: 25px;
@@ -259,7 +265,7 @@
   display: block;
   margin-top: 14px;
   font-size: 10px;
-  color: #79847b;
+  color: #566356;
 }
 @media (max-width: 700px) {
   .identityNotes {

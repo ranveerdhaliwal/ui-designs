@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 interface ScrambleTextProps {
   text: string;
   className?: string;
@@ -15,24 +15,27 @@ export function ScrambleText({
   scrambleCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
 }: ScrambleTextProps) {
   const [display, setDisplay] = useState(text);
-  const previous = useRef(text);
   const reduced = useReducedMotion();
   useEffect(() => {
     if (reduced) {
       setDisplay(text);
-      previous.current = text;
       return;
     }
     let tick = 0;
     const chars = scrambleCharacters || '01';
-    const max = Math.max(12, text.length + 8);
+    const letters = Array.from(text);
+    const max = letters.length + 5;
     const timer = window.setInterval(
       () => {
         tick++;
         const resolved = Math.max(0, tick - 5);
+        if (tick >= max) {
+          setDisplay(text);
+          clearInterval(timer);
+          return;
+        }
         setDisplay(
-          text
-            .split('')
+          letters
             .map((char, i) =>
               char === ' '
                 ? ' '
@@ -42,18 +45,14 @@ export function ScrambleText({
             )
             .join(''),
         );
-        if (tick >= max) {
-          setDisplay(text);
-          clearInterval(timer);
-        }
       },
       Math.max(10, speed),
     );
-    previous.current = text;
     return () => clearInterval(timer);
   }, [text, speed, scrambleCharacters, reduced]);
   return (
-    <span className={className} style={style} aria-label={text}>
+    <span className={className} style={style}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );

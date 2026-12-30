@@ -2,6 +2,7 @@ import { demos } from '@/data/demos';
 import { Link, Outlet, useLocation } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, Grid2X2 } from 'lucide-react';
 import { useEffect } from 'react';
+import { GalleryProvider } from './GalleryState';
 import styles from './Gallery.module.css';
 export function DemoShell() {
   const { pathname } = useLocation();
@@ -47,7 +48,9 @@ export function DemoShell() {
         </header>
       )}
       <div id="demo-content" tabIndex={-1} className={demo ? styles.demoContent : undefined}>
-        <Outlet />
+        <GalleryProvider>
+          <Outlet />
+        </GalleryProvider>
       </div>
     </>
   );

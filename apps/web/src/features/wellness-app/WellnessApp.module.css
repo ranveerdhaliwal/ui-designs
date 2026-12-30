@@ -15,7 +15,7 @@
 .intro > span:first-child {
   font-size: 10px;
   letter-spacing: 0.15em;
-  color: #7d8b6e;
+  color: #546947;
 }
 .intro h1 {
   font-family: Georgia, serif;
@@ -28,14 +28,14 @@
 .intro p {
   font-size: 14px;
   line-height: 1.9;
-  color: #809071;
+  color: #546947;
   max-width: 300px;
 }
 .localNote {
   display: block;
   margin: 28px 0;
   font-size: 11px;
-  color: #788b68;
+  color: #546947;
 }
 .deviceFrame {
   width: 400px;
@@ -69,7 +69,7 @@
   flex-direction: column;
   background: none;
   border: 0;
-  color: #9aa68b;
+  color: #546947;
   font-size: 9px;
   min-width: 56px;
   padding: 4px;
@@ -91,7 +91,7 @@
 .profile p {
   font-size: 12px;
   line-height: 1.8;
-  color: #809071;
+  color: #546947;
 }
 .profile label {
   display: flex;

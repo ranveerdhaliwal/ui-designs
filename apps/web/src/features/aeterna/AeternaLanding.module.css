@@ -24,7 +24,7 @@
 }
 .nav > span:last-child {
   font-size: 11px;
-  color: #8a8172;
+  color: #685e50;
 }
 .hero {
   padding: 60px 5%;
@@ -37,7 +37,7 @@
 }
 .copy > p:first-child {
   font-size: 11px;
-  color: #8c7c64;
+  color: #685e50;
   margin-bottom: 28px;
 }
 .copy h1 {
@@ -52,7 +52,7 @@
   line-height: 1.9;
   max-width: 300px;
   margin: 28px 0;
-  color: #8a8172;
+  color: #685e50;
 }
 .cta {
   display: inline-flex;
@@ -77,7 +77,7 @@
 .heroImage figcaption {
   font-size: 10px;
   padding: 14px 0 0;
-  color: #8e7d64;
+  color: #685e50;
 }
 .collection {
   padding: 36px 5% 70px;
@@ -106,7 +106,7 @@
   border-bottom: 1px solid transparent;
   padding: 8px 0;
   font-size: 11px;
-  color: #8e8372;
+  color: #685e50;
 }
 .collectionHeader button[aria-pressed='true'] {
   color: #4f4536;
@@ -137,7 +137,7 @@
 }
 .grid p {
   font-size: 11px;
-  color: #998c78;
+  color: #685e50;
 }
 .note {
   text-align: center;
@@ -146,7 +146,7 @@
 }
 .note > span {
   font-size: 10px;
-  color: #998c78;
+  color: #685e50;
   letter-spacing: 0.1em;
 }
 .note > p {
@@ -169,7 +169,7 @@
   font:
     11px Arial,
     sans-serif;
-  color: #998c78;
+  color: #685e50;
 }
 @media (hover: hover) {
   .grid button:hover img {

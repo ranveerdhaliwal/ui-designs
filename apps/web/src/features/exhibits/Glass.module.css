@@ -1,0 +1,104 @@
+.lab {
+  --paper: #fffcf6;
+  --ink: #251d42;
+  display: grid;
+  grid-template-columns: 1fr clamp(370px, 31vw, 540px);
+  color: var(--ink);
+  background: var(--paper);
+  min-height: calc(100svh - 48px);
+}
+.studio {
+  position: relative;
+  background: #efe8f4;
+}
+.studio > [data-viewer] {
+  position: absolute;
+}
+.studio small {
+  position: absolute;
+  left: 30px;
+  bottom: 37px;
+  font: 12px Inter;
+  pointer-events: none;
+}
+.lab section {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 36px clamp(26px, 3.5vw, 72px);
+}
+.lab h1 {
+  font:
+    500 clamp(62px, 5.6vw, 100px)/0.91 Inter,
+    sans-serif;
+  letter-spacing: -0.085em;
+  margin-bottom: 14px;
+}
+.lab i {
+  font: italic 1.1em/0.88 Georgia;
+  letter-spacing: -0.06em;
+}
+.swatches {
+  display: flex;
+  gap: 22px;
+  border-block: 1px solid #251d4225;
+  padding-block: 16px;
+}
+.lab .swatches button,
+.reset {
+  font:
+    500 12px Inter,
+    sans-serif;
+  color: inherit;
+  background: transparent;
+  padding: 4px;
+  border: 0;
+}
+.swatches span {
+  display: flex;
+  padding: 5px 4px 5px 10px;
+  border-radius: 45px;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+}
+.swatches button[aria-pressed='true'] span {
+  border-color: currentColor;
+}
+.swatches b {
+  height: 21px;
+  width: 21px;
+  border-radius: 100%;
+  margin-left: -6px;
+}
+.reset {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  justify-self: start;
+}
+@media (max-width: 840px) {
+  .lab {
+    display: flex;
+    flex-direction: column;
+  }
+  .studio {
+    height: 56svh;
+    min-height: 360px;
+  }
+  .studio small {
+    left: 14px;
+    font-size: 11px;
+  }
+  .lab h1 br {
+    display: none;
+  }
+  .lab i {
+    margin-left: 0.12em;
+  }
+  .lab h1 {
+    font-size: 12vw;
+  }
+  .lab section {
+    padding: 26px;
+    gap: 14px;
+  }
+}

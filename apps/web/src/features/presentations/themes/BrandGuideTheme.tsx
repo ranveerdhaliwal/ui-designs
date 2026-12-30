@@ -25,7 +25,14 @@ export const BrandGuideSlides = [
         position: 'relative',
       }}
     >
-      <AgenticSans style={{ fontSize: '1rem', textTransform: 'uppercase', marginBottom: '4rem' }}>
+      <AgenticSans
+        style={{
+          color: '#151515',
+          fontSize: '1rem',
+          textTransform: 'uppercase',
+          marginBottom: '4rem',
+        }}
+      >
         01 Brand Guidelines
       </AgenticSans>
       <h1

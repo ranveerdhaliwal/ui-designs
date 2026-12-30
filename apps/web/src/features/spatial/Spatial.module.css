@@ -1,0 +1,525 @@
+.page {
+  --bg: #eae3d7;
+  --ink: #302f2a;
+  --muted: #666358;
+  --line: #302f2a35;
+  --ui-bg: transparent;
+  --ui-panel: #ffffff80;
+  --ui-ink: var(--ink);
+  --ui-muted: var(--muted);
+  --ui-line: var(--line);
+  --ui-focus: var(--ink);
+  --control-text: var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+.header {
+  height: 86px;
+  margin: 0 4%;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font:
+    600 24px Georgia,
+    serif;
+  letter-spacing: -1px;
+  display: flex;
+  gap: 6px;
+}
+.brand span {
+  font: 9px monospace;
+  margin-top: 3px;
+}
+.edition,
+.headerTag {
+  font: 9px monospace;
+  letter-spacing: 0.13em;
+}
+.header > a:last-child:not(:first-child) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 11px;
+}
+.productHero,
+.resonanceHero,
+.islandHero {
+  display: grid;
+  grid-template-columns: 0.85fr 1.6fr;
+  max-width: 1700px;
+  margin: auto;
+  padding: 24px 4% 0;
+  gap: 2%;
+}
+.productCopy,
+.resonanceCopy {
+  padding: 42px 0 0 3%;
+}
+.eyebrow {
+  font: 9px/1.6 monospace;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+.page h1 {
+  font:
+    400 clamp(58px, 5.6vw, 92px)/1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 25px 0;
+}
+.page h1 em {
+  font-weight: 400;
+}
+.intro {
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 300px;
+  color: var(--muted);
+}
+.configuration {
+  max-width: 315px;
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.controlTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 9px monospace;
+  letter-spacing: 0.1em;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 15px 18px;
+  font-size: 12px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.primary:hover {
+  opacity: 0.88;
+}
+.small {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.inlineStatus {
+  font-size: 11px;
+  min-height: 16px;
+}
+.viewer {
+  position: relative;
+  min-width: 0;
+  height: clamp(570px, 77svh, 800px);
+}
+.canvasHost {
+  position: absolute;
+  inset: 0 0 112px;
+  touch-action: pan-y;
+}
+.canvasHost canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.canvasHost canvas:active {
+  cursor: grabbing;
+}
+.viewCaption {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 94px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 8px monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  pointer-events: none;
+}
+.viewTools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.viewTools button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  min-width: 38px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 10px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+.viewTools button:hover:not(:disabled) {
+  background: var(--ui-panel);
+}
+.viewTools button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.status {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+}
+.fallback {
+  position: absolute;
+  inset: 0 0 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+  background: var(--bg);
+}
+.fallback svg {
+  width: 160px;
+  opacity: 0.6;
+}
+.fallback p {
+  font:
+    20px Georgia,
+    serif;
+}
+.fallback span {
+  font-size: 12px;
+}
+.fallback button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+}
+.specStrip {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 20px 4% 0;
+  padding: 24px 0;
+  font: 9px monospace;
+  letter-spacing: 0.12em;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 15%;
+  padding: 90px 8%;
+  border-top: 1px solid var(--line);
+}
+.notes h2 {
+  font:
+    400 clamp(32px, 4vw, 58px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 25px 0;
+}
+.notes > div > p:last-child {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 460px;
+}
+.noteDetails dl {
+  margin: 0 0 28px;
+}
+.noteDetails dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.noteDetails dt {
+  color: var(--muted);
+}
+.noteDetails dd {
+  margin: 0;
+  text-align: right;
+}
+.noteDetails a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+  font-size: 12px;
+}
+.slider {
+  margin: 6px 0;
+}
+.slider output {
+  color: var(--muted);
+}
+.slider input {
+  background: var(--line);
+}
+.slider input::-webkit-slider-thumb {
+  background: var(--ink);
+}
+.slider input::-moz-range-thumb {
+  background: var(--ink);
+}
+.page :is(button, a, input):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.island {
+  --bg: #e3ece5;
+  --ink: #24453e;
+  --muted: #536d62;
+  --line: #24453e35;
+}
+.island .brand {
+  font-style: italic;
+  font-size: 28px;
+}
+.islandHero {
+  grid-template-columns: 0.65fr 1.6fr;
+  padding-top: 24px;
+}
+.islandCopy {
+  padding: 55px 0 0 6%;
+}
+.island h1 {
+  font-size: clamp(70px, 7.7vw, 120px);
+}
+.coordinates {
+  display: block;
+  font: 8px/1.8 monospace;
+  letter-spacing: 0.1em;
+  margin-top: 50px;
+  color: var(--muted);
+}
+.island .viewer {
+  height: clamp(560px, 73svh, 760px);
+}
+.islandControls {
+  margin: 0 6%;
+  padding: 28px 0 35px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.islandControls .primary {
+  margin: 16px 0 12px;
+  justify-content: center;
+}
+.islandControls > div > p[role='status'] {
+  font-size: 10px;
+  color: var(--muted);
+}
+.islandControls .controlTitle {
+  margin-bottom: 14px;
+}
+.resonance {
+  --bg: #101c20;
+  --ink: #e1efdc;
+  --muted: #a5bab1;
+  --line: #d7ead630;
+  --ui-panel: #29413f;
+}
+.resonance .brand {
+  font:
+    bold 18px Arial,
+    sans-serif;
+  letter-spacing: -0.5px;
+}
+.resonanceHero {
+  grid-template-columns: 0.8fr 1.6fr;
+}
+.resonance h1 {
+  font:
+    700 clamp(62px, 6.9vw, 108px)/0.92 Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.resonance .configuration {
+  margin-top: 34px;
+}
+.resonance .viewer {
+  height: clamp(590px, 79svh, 840px);
+}
+.resonance .specStrip {
+  color: var(--muted);
+}
+.resonance .notes h2 {
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+@media (min-width: 1700px) {
+  .viewer {
+    height: 850px;
+  }
+}
+@media (max-width: 1050px) {
+  .edition {
+    display: none;
+  }
+  .productHero,
+  .resonanceHero,
+  .islandHero {
+    grid-template-columns: 0.9fr 1.3fr;
+  }
+  .page h1 {
+    font-size: 60px;
+  }
+  .resonance h1 {
+    font-size: 65px;
+  }
+  .island h1 {
+    font-size: 80px;
+  }
+  .viewer,
+  .island .viewer,
+  .resonance .viewer {
+    height: 620px;
+  }
+  .islandControls {
+    gap: 4%;
+  }
+  .notes {
+    gap: 8%;
+    padding: 70px 6%;
+  }
+}
+@media (max-width: 700px) {
+  .header {
+    height: 72px;
+    margin: 0 22px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .headerTag {
+    font-size: 7px;
+    max-width: 110px;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .productHero,
+  .resonanceHero,
+  .islandHero {
+    display: flex;
+    flex-direction: column;
+    padding: 0 22px;
+    gap: 0;
+  }
+  .productCopy,
+  .resonanceCopy,
+  .islandCopy {
+    display: contents;
+  }
+  .productCopy > .eyebrow,
+  .resonanceCopy > .eyebrow,
+  .islandCopy > .eyebrow {
+    order: 0;
+    margin-top: 30px;
+  }
+  .page h1,
+  .resonance h1 {
+    order: 1;
+    font-size: 59px;
+    margin: 18px 0;
+  }
+  .island h1 {
+    font-size: 76px;
+    line-height: 0.9;
+  }
+  .intro {
+    order: 2;
+    font-size: 12px;
+    max-width: 320px;
+  }
+  .viewer,
+  .island .viewer,
+  .resonance .viewer {
+    order: 3;
+    height: 470px;
+    margin: 0 -22px;
+  }
+  .configuration {
+    order: 4;
+    max-width: none;
+    margin: 5px 0 20px;
+    gap: 15px;
+  }
+  .coordinates {
+    display: none;
+  }
+  .viewCaption {
+    left: 24px;
+    right: 24px;
+    font-size: 7px;
+  }
+  .viewTools {
+    gap: 5px;
+  }
+  .viewTools button {
+    font-size: 9px;
+  }
+  .islandControls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin: 0 24px;
+  }
+  .specStrip {
+    margin: 16px 24px 0;
+    font-size: 8px;
+    gap: 12px;
+    line-height: 1.7;
+  }
+  .specStrip span:nth-child(2) {
+    display: none;
+  }
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 55px 24px;
+  }
+  .notes h2 {
+    font-size: 40px;
+  }
+}

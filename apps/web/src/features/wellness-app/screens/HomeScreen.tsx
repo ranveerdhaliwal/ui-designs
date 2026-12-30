@@ -19,7 +19,7 @@ export function HomeScreen({
         <Leaf size={16} />
       </header>
       <img
-        src={getAssetUrl('/assets/wellness1.png')}
+        src={getAssetUrl('/assets/wellness1.webp')}
         alt="Quiet stones beside still water"
         className={styles.heroImage}
       />

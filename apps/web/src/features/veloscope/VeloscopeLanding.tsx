@@ -29,7 +29,7 @@ export function VeloscopeLanding() {
     <div className={styles.container}>
       <section
         className={styles.hero}
-        style={{ backgroundImage: `url(${getAssetUrl('/assets/veloscope_hero_bg.png')})` }}
+        style={{ backgroundImage: `url(${getAssetUrl('/assets/veloscope_hero_bg.webp')})` }}
       >
         <header className={styles.nav}>
           <strong>
@@ -182,7 +182,7 @@ export function VeloscopeLanding() {
       </section>
       <footer
         className={styles.footer}
-        style={{ backgroundImage: `url(${getAssetUrl('/assets/veloscope_footer_bg.png')})` }}
+        style={{ backgroundImage: `url(${getAssetUrl('/assets/veloscope_footer_bg.webp')})` }}
       >
         <h2>
           The next horizon

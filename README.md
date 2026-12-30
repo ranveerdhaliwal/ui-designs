@@ -1,8 +1,12 @@
 # Browser Designs
 
-An independent collection of 31 interactive interface studies: editorial websites, illustrated forms, motion experiments, mobile flows, and creative tools. Each study has its own visual identity; navigation, accessibility primitives, state handling, and quality checks are shared.
+An independent collection of 45 interactive interface studies: editorial websites, illustrated forms, motion experiments, mobile flows, and creative tools. Each study has its own visual identity; navigation, accessibility primitives, state handling, and quality checks are shared.
 
 These are frontend demos. Authentication, mailing lists, orders, and marketing workflows run as local previews unless an explicit integration callback is supplied. The planner, wellness journal, robot projects, field notes, print recipes, sample bag, speaker notes, and operations workspace use validated browser storage. Image processing and exports happen locally; Print Studio uses a cancellable worker where OffscreenCanvas is available.
+
+The design index offers grid and list views, search, category and activity filters, and a saved shortlist. Bookmarks stay in local storage. Filters and layout survive navigation within the app and reset on reload. **Surprise me** opens a random matching study.
+
+See the [design review](docs/DESIGN_REVIEW.md) for before-and-after captures, measurements and five proposed directions. [Ink Route](docs/ink-route.html) is an offline color and poster prototype. Open the HTML file directly in a browser. It remains separate from the 45 gallery routes.
 
 ## Development
 
@@ -29,15 +33,17 @@ Start the dev server, then:
 
 ```sh
 pnpm exec playwright install chromium
-pnpm verify:demos         # 31 demos + homepage at desktop and phone widths
+pnpm verify:exhibits      # eight Three.js studies, controls, pixels and downloads
+pnpm verify:demos         # 45 demos + homepage at desktop and phone widths
+pnpm verify:gallery       # Layouts, bookmarks, touch, field controls, original artwork
 pnpm verify:interactions  # Forms, variants, storage, downloads, dialogs, navigation
 pnpm verify:refinements   # Editor project round trips, operations workflows, WCAG checks
 pnpm verify:orrery        # SVG scroll choreography, still mode, export, accessibility
-pnpm previews            # Regenerate committed WebP gallery previews
+pnpm previews             # Regenerate 480 px and 960 px WebP previews
 pnpm browser:check       # Start a preview server and test the production build
 ```
 
-`BASE_URL` overrides the server URL. `CHROMIUM_PATH` can select an existing browser binary. `REPORT_PATH` overrides the route report location (default `/tmp/browser-designs-verification.json`). `FULL_MATRIX=1` adds a tablet viewport. `NORMAL_MOTION=1` enables animation. `BROWSER=firefox` selects Firefox after `pnpm exec playwright install firefox`. The route suite checks uncaught errors, missing images, error fallbacks, and horizontal page overflow. The interaction suite checks meaningful flows and nonempty downloaded files. It uses temporary browser storage and sample form data.
+`BASE_URL` overrides the server URL. `CHROMIUM_PATH` can select an existing browser binary. `REPORT_PATH` overrides the route report location (default `/tmp/browser-designs-verification.json`). `FULL_MATRIX=1` adds a tablet viewport. `NORMAL_MOTION=1` enables animation. `BROWSER=firefox` selects Firefox after `pnpm exec playwright install firefox`. The route suite checks uncaught errors, missing images, error fallbacks, and horizontal page overflow. Set `AUDIT_A11Y=1 FULL_MATRIX=1 pnpm verify:demos` for axe checks across desktop, tablet and phone layouts. The interaction suite checks meaningful flows and nonempty downloaded files. It uses temporary browser storage and sample form data.
 
 ## Structure
 
@@ -81,3 +87,30 @@ See [REFERENCES.md](REFERENCES.md) for preserved inspiration sources and their v
 - **Metamorphosis** (`#/metamorphosis`): 3,000 canvas particles moving continuously between typography, fabric, and architecture.
 
 All artwork is generated in code. No new dependencies, downloaded artwork, or remote assets are required by these studies. The exhibits share native scroll navigation, chapter snapshots for reduced motion, pause/resume, and the existing animation lifecycle for offscreen and hidden-tab suspension. Each renderer and its geometry remain separate. `pnpm verify:motion` checks all four across desktop, mobile, short-screen, normal/reduced-motion, keyboard, and accessibility scenarios. Set `BROWSER=firefox` for Firefox, or `CAPTURE_SHOTS=1` to save chapter screenshots under `/tmp`.
+
+### Three.js website experiments
+
+- **Luma Objects** (`#/luma-objects`) is a procedural product showroom with three finishes, adjustable lighting, saved design specifications, and PNG views.
+- **Archipelago** (`#/archipelago`) generates a miniature island with moving water/clouds, reproducible terrain seeds, tide controls, and daylight/evening lighting.
+- **Resonance** (`#/resonance`) animates 625 instanced metallic columns through Wave, Ripple, and Helix patterns.
+
+These routes use the existing Three.js 0.185.1 dependency. Models, materials, terrain, water shaders, and lighting are authored in code; no downloaded models, HDRs, or textures are required. `RoomEnvironment` is imported from the existing MIT-licensed Three.js package. GitHub research, exact revisions, licenses, and adoption decisions are in `REFERENCES.md`.
+
+The shared viewer caps pixel ratio, suspends rendering offscreen/in hidden tabs, respects reduced motion, supports horizontal drag plus keyboard-accessible rotation buttons, exports PNGs, disposes owned GPU resources, and offers recovery after context loss. Vertical touch scrolling remains available. WebGL 2 is required for live 3D; an explicit fallback leaves the page and design details usable when unavailable. Browser emulation verifies responsive layouts and interaction, not physical mobile GPU performance.
+
+Run `pnpm verify:spatial` for pixel-level rendering, control effects, exports, lifecycle, recovery, fallback, and accessibility checks. Set `BROWSER=firefox` to use Firefox and `CAPTURE_SHOTS=1` for review screenshots. The existing production browser check includes this suite.
+
+### Eight more interactive worlds
+
+Start with [The Apartment](apps/web/src/features/exhibits/Apartment.tsx) or use After Hours to enter any of the other 44 designs. See the [illustrated field guide](docs/THREE_STUDIES.md) for routes, interaction checks and implementation notes. These studies extend the same viewer as Luma Objects, Archipelago and Resonance. Gravity Department loads the Rapier physics engine when its route is requested.
+
+### Loom Room
+
+Open `#/loom-room` to design a four-shaft weaving sample. Choose a weave and yarn palette, then change individual crossings in the tie-up to see their effect across the cloth. Download the result as a 960 × 768 PNG. The Canvas 2D renderer redraws when the draft changes. The interaction suite checks keyboard edits, reversibility, weave selection, and export.
+
+### Soundprint and Transit Desk
+
+- **Soundprint** (`#/soundprint`) turns a phrase of up to 16 notes into a two-ink harmonic poster. Play the phrase, freeze it during playback to keep the passage so far, choose inks, and download the print.
+- **Transit Desk** (`#/transit-desk`) runs a fictional observing shift from 20:00 to 04:00. Scrub the sky, pick a target and exposure, and reserve telescope time. The horizon, existing bookings, and end of shift constrain reservations. The plan is saved in the browser.
+
+The gallery uses system fonts. Inter, Manrope and JetBrains Mono are self-hosted Latin variable fonts loaded when matching text needs them. Font source versions and hashes are in `REFERENCES.md`. The production browser suite checks font requests and exercises both demos with keyboard and emulated touch input.

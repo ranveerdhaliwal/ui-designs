@@ -3,10 +3,9 @@ import { motion } from 'framer-motion';
 
 export function InfiniteGallery() {
   const images = [
-    getAssetUrl('/assets/oasis_bg.png'),
-    getAssetUrl('/assets/haven_bg.png'),
-    getAssetUrl('/assets/lumen_bg.png'),
-    getAssetUrl('/assets/oasis_bg.png'),
+    getAssetUrl('/assets/oasis_bg.webp'),
+    getAssetUrl('/assets/haven_bg.webp'),
+    getAssetUrl('/assets/lumen_bg.webp'),
   ];
 
   return (
@@ -16,7 +15,13 @@ export function InfiniteGallery() {
       <motion.div
         animate={{ x: ['0%', '-50%'] }}
         transition={{ duration: 10, ease: 'linear', repeat: Infinity }}
-        style={{ display: 'flex', gap: '1rem', width: '200%' }}
+        style={{
+          display: 'flex',
+          gap: '1rem',
+          width: 'max-content',
+          paddingRight: '1rem',
+          flexShrink: 0,
+        }}
       >
         {[...images, ...images].map((src, i) => (
           <div

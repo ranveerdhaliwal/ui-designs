@@ -1,0 +1,128 @@
+.night {
+  --paper: #0a0b20;
+  --ink: #fff7f7;
+  color: var(--ink);
+  background: var(--paper);
+  height: calc(100svh - 48px);
+  min-height: 600px;
+  position: relative;
+  isolation: isolate;
+  --tools: 38px;
+  --edge: 4vw;
+}
+.night [data-canvas-host]:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(#05051bc9, transparent 32%, transparent 56%, #04021bf0);
+}
+.night > [data-viewer] {
+  position: absolute;
+  z-index: 0;
+}
+.night header,
+.stops {
+  position: absolute;
+  left: 4vw;
+  pointer-events: none;
+}
+.night header {
+  top: 5%;
+  right: 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.night h1 {
+  font:
+    600 7vw/0.96 Inter,
+    sans-serif;
+  letter-spacing: -0.075em;
+  text-shadow: 0 4px 30px #110529;
+}
+.night i {
+  font: italic 1.13em/0.85 Georgia;
+  letter-spacing: -0.08em;
+  color: #ffadd2;
+}
+.night button {
+  pointer-events: auto;
+}
+.night button[aria-pressed='false'] {
+  background: #0a0b20c2;
+}
+.stops {
+  bottom: 38px;
+}
+.stops p {
+  font:
+    14px Inter,
+    sans-serif;
+}
+.stops nav {
+  display: flex;
+  gap: 20px;
+  padding: 16px 0 24px;
+  flex-wrap: wrap;
+}
+.stops nav button {
+  padding: 7px 0;
+  background: none;
+  border: 0;
+  font: 500 14px Inter;
+  color: inherit;
+}
+.stops nav button:hover {
+  text-decoration: underline;
+}
+.stops b {
+  display: inline-block;
+  margin-right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.list {
+  display: grid;
+  gap: 8px;
+  padding-top: 18px;
+}
+.list a {
+  padding: 8px;
+  border-bottom: 1px solid #8887;
+}
+@media (max-width: 720px) {
+  .night {
+    --tools: 12px;
+  }
+  .night header {
+    display: grid;
+    gap: 20px;
+    top: 24px;
+  }
+  .night h1 {
+    font-size: 13vw;
+  }
+  .stops {
+    bottom: 68px;
+  }
+  .stops nav {
+    gap: 10px;
+    padding: 10px 0 16px;
+  }
+  .stops nav button {
+    font-size: 12px;
+  }
+  .stops b {
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+  }
+  .stops > div button {
+    padding: 10px;
+  }
+  .stops p {
+    font-size: 12px;
+  }
+}

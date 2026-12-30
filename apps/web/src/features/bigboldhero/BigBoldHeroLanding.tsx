@@ -153,7 +153,7 @@ export function BigBoldHeroLanding() {
           {
             '--world-ink': theme.color,
             '--world-font': theme.serif ? 'Georgia, serif' : 'Arial, sans-serif',
-            backgroundImage: `url(${getAssetUrl(`/assets/${theme.id}_bg.png`)})`,
+            backgroundImage: `url(${getAssetUrl(`/assets/${theme.id}_bg.webp`)})`,
           } as CSSProperties
         }
       >

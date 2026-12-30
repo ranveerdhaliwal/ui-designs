@@ -46,7 +46,7 @@ export function LearnScreen() {
         />
       </label>
       <img
-        src={getAssetUrl('/assets/wellness2.png')}
+        src={getAssetUrl('/assets/wellness2.webp')}
         alt="A quiet moment with a book"
         className={styles.image}
       />

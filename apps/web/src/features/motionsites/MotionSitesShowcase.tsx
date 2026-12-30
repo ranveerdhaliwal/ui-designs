@@ -9,6 +9,7 @@ import {
   Code,
   Copy,
   ExternalLink,
+  Film,
   Layers,
   Maximize2,
   Shield,
@@ -18,7 +19,14 @@ import {
 import { useState } from 'react';
 import styles from './MotionSitesShowcase.module.css';
 
-type ShowcaseTab = 'grid' | 'vitra' | 'floren' | 'castle' | 'cinema';
+const studies = [
+  { id: 'vitra', name: 'Vitra', icon: Sun, caption: 'Sunny editorial waitlist' },
+  { id: 'floren', name: 'Floren', icon: Sparkles, caption: 'Tuscan horizon and directory' },
+  { id: 'castle', name: 'Castle', icon: Shield, caption: 'Dithered waitlist' },
+  { id: 'cinema', name: 'Cinema', icon: Film, caption: 'Film noir sign-in' },
+] as const;
+const tabs = [{ id: 'grid', name: 'All studies', icon: Layers }, ...studies] as const;
+type ShowcaseTab = (typeof tabs)[number]['id'];
 
 export function MotionSitesShowcase() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('vitra');
@@ -29,22 +37,46 @@ export function MotionSitesShowcase() {
   // Asset paths based on assetMode
   const vitraAsset =
     assetMode === 'hd'
-      ? '/assets/motionsites/vitra_hd_art.jpg'
+      ? '/assets/motionsites/vitra_hd_art.webp'
       : '/assets/motionsites/vitra_illustration.png';
 
   const castleAsset =
     assetMode === 'hd'
-      ? '/assets/motionsites/castle_hd_monument.jpg'
+      ? '/assets/motionsites/castle_hd_monument.webp'
       : '/assets/motionsites/castle_monument.png';
 
-  const florenVillageAsset = '/assets/motionsites/floren_village.png';
+  const florenVillageAsset =
+    assetMode === 'hd'
+      ? '/assets/motionsites/floren_hd_landscape.webp'
+      : '/assets/motionsites/floren_village.png';
   const florenCharacterAsset = '/assets/motionsites/floren_character.png';
 
   const cinemaAsset =
     assetMode === 'hd'
-      ? '/assets/motionsites/cinema_hd_night.jpg'
+      ? '/assets/motionsites/cinema_hd_night.webp'
       : '/assets/motionsites/cinema_night_figure.png';
 
+  const [copyError, setCopyError] = useState('');
+  function clearFeedback() {
+    setCopiedCode(false);
+    setCopyError('');
+  }
+  function selectTab(tab: ShowcaseTab) {
+    clearFeedback();
+    setActiveTab(tab);
+  }
+
+  const content = {
+    vitra: <VitraWaitlist illustrationSrc={vitraAsset} />,
+    floren: (
+      <FlorenHorizon
+        villageImageSrc={florenVillageAsset}
+        characterImageSrc={florenCharacterAsset}
+      />
+    ),
+    castle: <CastleBrutalistWaitlist monumentSrc={castleAsset} />,
+    cinema: <CinematicFilmAuth mediaSrc={cinemaAsset} />,
+  };
   const getCodeSnippet = () => {
     switch (activeTab) {
       case 'vitra':
@@ -58,9 +90,6 @@ export function MyLandingHero() {
       description="We're building something meaningful. Join the waitlist and be the first to know when we launch."
       illustrationSrc="${vitraAsset}"
       enableParallax={true}
-      onJoinWaitlist={async (email) => {
-        console.log("Joined waitlist:", email);
-      }}
     />
   );
 }`;
@@ -76,9 +105,6 @@ export function MyFooterSection() {
       newsletterSubtitle="Get the latest updates, tips, and news delivered to your inbox."
       villageImageSrc="${florenVillageAsset}"
       characterImageSrc="${florenCharacterAsset}"
-      onSubmitNewsletter={async (email) => {
-        console.log("Subscribed:", email);
-      }}
     />
   );
 }`;
@@ -93,9 +119,6 @@ export function MyEditorialWaitlist() {
       subtitle="Be the first to know when we launch"
       monumentSrc="${castleAsset}"
       enableCanvasDither={true}
-      onJoinWaitlist={async (email) => {
-        console.log("Waitlist entry:", email);
-      }}
     />
   );
 }`;
@@ -105,16 +128,10 @@ export function MyEditorialWaitlist() {
 export function MyLoginPage() {
   return (
     <CinematicFilmAuth
-      title="Welcome Back !"
+      title="Welcome back"
       mediaSrc="${cinemaAsset}"
       showGrainOverlay={true}
       showBokehAnimation={true}
-      onAuthenticate={async ({ mode, email, password }) => {
-        console.log("Auth attempt:", mode, email);
-      }}
-      onSocialAuth={(provider) => {
-        console.log("Social login:", provider);
-      }}
     />
   );
 }`;
@@ -127,28 +144,27 @@ import {
   CinematicFilmAuth 
 } from '@/components/motionsites';
 
-// Copy each component with its CSS module, local artwork, and assetUrl helper.
+// Copy each component with its CSS module, local artwork, and getAssetUrl helper.
 // React and lucide-react are required. Connect the typed callbacks to your API.
 // Without callbacks, forms run locally and never submit data.`;
     }
   };
 
-  const [copyError, setCopyError] = useState('');
   const handleCopyCode = async () => {
     try {
       await navigator.clipboard.writeText(getCodeSnippet());
       setCopiedCode(true);
       setCopyError('');
     } catch {
+      setCopiedCode(false);
       setCopyError('Copy unavailable. Select the code below to copy it.');
     }
   };
 
   return (
-    <div className={styles.container}>
-      {/* 1. Header */}
+    <main className={styles.container}>
       <header className={styles.header}>
-        <div className={styles.titleArea}>
+        <div>
           <h1 className={styles.title}>Small moments. Richer worlds.</h1>
           <p className={styles.subtitle}>
             Four illustrated interfaces. Explore the art, try the forms, and inspect the reusable
@@ -167,95 +183,46 @@ import {
         </a>
       </header>
 
-      {/* 2. Tabs Bar */}
-      <div className={styles.tabsBar}>
-        <button
-          className={`${styles.tabBtn} ${activeTab === 'grid' ? styles.tabBtnActive : ''}`}
-          aria-pressed={activeTab === 'grid'}
-          onClick={() => {
-            setActiveTab('grid');
-            setCopiedCode(false);
-          }}
-        >
-          <Layers size={16} /> All studies
-        </button>
-
-        <button
-          className={`${styles.tabBtn} ${activeTab === 'vitra' ? styles.tabBtnActive : ''}`}
-          aria-pressed={activeTab === 'vitra'}
-          onClick={() => {
-            setActiveTab('vitra');
-            setCopiedCode(false);
-          }}
-        >
-          <Sun size={16} /> Vitra
-        </button>
-
-        <button
-          className={`${styles.tabBtn} ${activeTab === 'floren' ? styles.tabBtnActive : ''}`}
-          aria-pressed={activeTab === 'floren'}
-          onClick={() => {
-            setActiveTab('floren');
-            setCopiedCode(false);
-          }}
-        >
-          <Sparkles size={16} /> Floren
-        </button>
-
-        <button
-          className={`${styles.tabBtn} ${activeTab === 'castle' ? styles.tabBtnActive : ''}`}
-          aria-pressed={activeTab === 'castle'}
-          onClick={() => {
-            setActiveTab('castle');
-            setCopiedCode(false);
-          }}
-        >
-          <Shield size={16} /> Castle
-        </button>
-
-        <button
-          className={`${styles.tabBtn} ${activeTab === 'cinema' ? styles.tabBtnActive : ''}`}
-          aria-pressed={activeTab === 'cinema'}
-          onClick={() => {
-            setActiveTab('cinema');
-            setCopiedCode(false);
-          }}
-        >
-          <Sparkles size={16} /> Cinema
-        </button>
+      <div className={styles.tabsBar} role="group" aria-label="Illustrated studies">
+        {tabs.map(({ id, name, icon: Icon }) => (
+          <button
+            key={id}
+            className={styles.tabBtn}
+            aria-pressed={activeTab === id}
+            onClick={() => selectTab(id)}
+          >
+            <Icon size={16} />
+            {name}
+          </button>
+        ))}
       </div>
-
-      {/* 3. Controls & Code Inspector Bar */}
       <div className={styles.mainCanvas}>
         <div className={styles.controlsBar}>
-          <div className={styles.controlsLeft}>
-            <div className={styles.controlGroup}>
-              <span>Art Assets:</span>
+          <div className={styles.controlGroup} role="group" aria-label="Artwork">
+            <span>Artwork</span>
+            {(['hd', 'ref'] as const).map((mode) => (
               <button
-                className={`${styles.toggleBtn} ${assetMode === 'hd' ? styles.toggleBtnActive : ''}`}
-                onClick={() => setAssetMode('hd')}
+                key={mode}
+                className={styles.toggleBtn}
+                aria-pressed={assetMode === mode}
+                onClick={() => {
+                  clearFeedback();
+                  setAssetMode(mode);
+                }}
               >
-                Painted
+                {mode === 'hd' ? 'Painted' : 'Original crop'}
               </button>
-              <button
-                className={`${styles.toggleBtn} ${assetMode === 'ref' ? styles.toggleBtnActive : ''}`}
-                onClick={() => setAssetMode('ref')}
-              >
-                Original crop
-              </button>
-            </div>
+            ))}
           </div>
-
           <button
             className={styles.codeToggleBtn}
             onClick={() => setShowCodeDrawer(!showCodeDrawer)}
+            aria-expanded={showCodeDrawer}
           >
             <Code size={15} />
             {showCodeDrawer ? 'Hide React Code' : 'View Reusable Code'}
           </button>
         </div>
-
-        {/* Reusable Code Drawer */}
         {showCodeDrawer && (
           <div className={styles.codeDrawer}>
             <div className={styles.codeHeader}>
@@ -272,110 +239,27 @@ import {
           </div>
         )}
 
-        {/* 4. Display Content */}
-        {activeTab === 'grid' && (
+        {activeTab === 'grid' ? (
           <div className={styles.galleryGrid}>
-            {/* 1. Vitra Card */}
-            <div className={styles.galleryCardWrapper}>
-              <div className={styles.cardHeader}>
-                <span className={styles.cardLabel}>Vitra • Sunny Editorial Waitlist</span>
-                <button
-                  className={styles.cardExpandBtn}
-                  onClick={() => {
-                    setActiveTab('vitra');
-                    setCopiedCode(false);
-                  }}
-                >
-                  <Maximize2 size={13} /> Expand
-                </button>
-              </div>
-              <VitraWaitlist illustrationSrc={vitraAsset} />
-            </div>
-
-            {/* 2. Floren Card */}
-            <div className={styles.galleryCardWrapper}>
-              <div className={styles.cardHeader}>
-                <span className={styles.cardLabel}>Floren • Tuscan Horizon & Directory Footer</span>
-                <button
-                  className={styles.cardExpandBtn}
-                  onClick={() => {
-                    setActiveTab('floren');
-                    setCopiedCode(false);
-                  }}
-                >
-                  <Maximize2 size={13} /> Expand
-                </button>
-              </div>
-              <FlorenHorizon
-                villageImageSrc={florenVillageAsset}
-                characterImageSrc={florenCharacterAsset}
-              />
-            </div>
-
-            {/* 3. Castle Card */}
-            <div className={styles.galleryCardWrapper}>
-              <div className={styles.cardHeader}>
-                <span className={styles.cardLabel}>Castle • 1-Bit Dithered Brutalist Waitlist</span>
-                <button
-                  className={styles.cardExpandBtn}
-                  onClick={() => {
-                    setActiveTab('castle');
-                    setCopiedCode(false);
-                  }}
-                >
-                  <Maximize2 size={13} /> Expand
-                </button>
-              </div>
-              <CastleBrutalistWaitlist monumentSrc={castleAsset} />
-            </div>
-
-            {/* 4. Cinema Auth Card */}
-            <div className={styles.galleryCardWrapper}>
-              <div className={styles.cardHeader}>
-                <span className={styles.cardLabel}>Cinema • 35mm Grain Noir Auth Card</span>
-                <button
-                  className={styles.cardExpandBtn}
-                  onClick={() => {
-                    setActiveTab('cinema');
-                    setCopiedCode(false);
-                  }}
-                >
-                  <Maximize2 size={13} /> Expand
-                </button>
-              </div>
-              <CinematicFilmAuth mediaSrc={cinemaAsset} />
-            </div>
+            {studies.map(({ id, name, caption }) => (
+              <section className={styles.galleryCardWrapper} key={id}>
+                <div className={styles.cardHeader}>
+                  <h2>
+                    {name} · {caption}
+                  </h2>
+                  <button onClick={() => selectTab(id)} aria-label={`Expand ${name}`}>
+                    <Maximize2 size={13} />
+                    Expand
+                  </button>
+                </div>
+                {content[id]}
+              </section>
+            ))}
           </div>
-        )}
-
-        {activeTab === 'vitra' && (
-          <div className={styles.deepDiveView}>
-            <VitraWaitlist illustrationSrc={vitraAsset} style={{ minHeight: '640px' }} />
-          </div>
-        )}
-
-        {activeTab === 'floren' && (
-          <div className={styles.deepDiveView}>
-            <FlorenHorizon
-              villageImageSrc={florenVillageAsset}
-              characterImageSrc={florenCharacterAsset}
-              style={{ minHeight: '680px' }}
-            />
-          </div>
-        )}
-
-        {activeTab === 'castle' && (
-          <div className={styles.deepDiveView}>
-            <CastleBrutalistWaitlist monumentSrc={castleAsset} style={{ minHeight: '640px' }} />
-          </div>
-        )}
-
-        {activeTab === 'cinema' && (
-          <div className={styles.deepDiveView}>
-            <CinematicFilmAuth mediaSrc={cinemaAsset} style={{ minHeight: '640px' }} />
-          </div>
+        ) : (
+          <div className={styles.deepDiveView}>{content[activeTab]}</div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

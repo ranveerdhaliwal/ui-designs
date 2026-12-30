@@ -8,6 +8,22 @@ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors
 async function open(id){await page.goto(`${base}?flow=${id}#/${id}`,{waitUntil:'domcontentloaded'});if(id==='not-a-study'){await page.getByRole('heading',{name:'That study isn’t in the collection.'}).waitFor();return;}await page.locator('#demo-content > :not(.route-message)').first().waitFor();await page.waitForTimeout(350);}
 async function download(button,extension){const promise=page.waitForEvent('download');await button.click();const file=await promise;assert.ok(file.suggestedFilename().endsWith(extension));assert.ok((await fs.stat(await file.path())).size>100);}
 try{
+ await open('loom-room');
+ const fabric = page.getByRole('img', { name: 'Madder yarn woven in a diamond draft' });
+ await fabric.waitFor();
+ const pixels = () => page.locator('canvas').evaluate(canvas => canvas.toDataURL());
+ const original = await pixels();
+ const crossing = page.getByRole('button', { name: 'Treadle A, shaft 1' });
+ await crossing.press('Space');
+ assert.equal(await crossing.getAttribute('aria-pressed'), 'false');
+ assert.notEqual(await pixels(), original);
+ await crossing.press('Space');
+ assert.equal(await pixels(), original);
+ await page.getByRole('button', { name: 'Twill', exact: true }).click();
+ assert.notEqual(await pixels(), original);
+ await page.getByRole('button', { name: 'Indigo', exact: true }).click();
+ await download(page.getByRole('button', { name: 'Download swatch' }), 'twill-indigo.png');
+ console.log('PASS weaving edits, reversible pixel changes, presets and PNG export');
  await open('motionsites');
  for(const name of ['Vitra','Floren','Castle','Cinema']){await page.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(150);const email=page.getByRole('textbox',{name:'Email address'});await email.fill('preview@example.com');if(name==='Cinema')await page.getByLabel('Password',{exact:true}).fill('sample-password');await email.press('Enter');await page.getByText(/Preview complete\./).waitFor();assert.ok(!await page.locator('img').evaluateAll(imgs=>imgs.some(i=>i.complete&&!i.naturalWidth)));}
  await page.getByRole('button',{name:'View Reusable Code'}).click();assert.ok(await page.locator('pre').isVisible());console.log('PASS illustrated forms: four local submissions and code drawer');
@@ -23,7 +39,7 @@ try{
  await open('kyc');await page.locator('canvas').waitFor();await page.waitForTimeout(300);const before=await page.locator('canvas').evaluate(c=>c.toDataURL());await page.getByRole('button',{name:'Deep etching'}).click();await page.waitForTimeout(200);assert.notEqual(await page.locator('canvas').evaluate(c=>c.toDataURL()),before);await download(page.getByRole('button',{name:'DOWNLOAD PNG'}),'.png');console.log('PASS sculpture preset changes and PNG export');
  await open('botlab');await page.getByRole('button',{name:'♡ save',exact:true}).click();await page.getByRole('button',{name:'Load saved robot 1'}).waitFor();await page.reload();await page.getByRole('button',{name:'Load saved robot 1'}).waitFor();await page.getByRole('button',{name:'export ▾'}).click();await download(page.getByRole('button',{name:'PNG sprite'}),'.png');await page.getByRole('button',{name:'export ▾'}).click();await download(page.getByRole('button',{name:'animated GIF'}),'.gif');await page.getByRole('button',{name:'hologram sticker'}).click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');assert.equal(await page.getByRole('dialog').count(),0);await page.getByRole('button',{name:'✎ sprite maker studio'}).click();console.log('PASS robot exports, native sticker dialog, and sprite editor');
  await open('wet-paint-flow');const frame=page.frameLocator('iframe');await frame.locator('#export-button').waitFor();await page.waitForTimeout(2500);await frame.locator('[data-default-geometry="cube"]').click();await page.waitForTimeout(500);await download(frame.locator('#export-button'),'.png');await page.getByRole('link',{name:'Browser Designs',exact:true}).click();await page.getByRole('searchbox',{name:'Search designs'}).waitFor();assert.notEqual(await page.evaluate(()=>getComputedStyle(document.body).overflow),'hidden');console.log('PASS isolated paint engine, PNG export, and clean navigation home');
- await page.getByRole('searchbox',{name:'Search designs'}).fill('pixel companion');assert.equal(await page.locator('h3').count(),1);await page.getByRole('button',{name:'Clear search'}).click();await page.getByRole('button',{name:/^Tools/}).click();assert.equal(await page.locator('h3').count(),6);console.log('PASS gallery search and category counts');
+ await page.getByRole('searchbox',{name:'Search designs'}).fill('pixel companion');assert.equal(await page.locator('h3').count(),1);await page.getByRole('button',{name:'Clear search'}).click();await page.getByRole('button',{name:/^Tools/}).click();assert.equal(await page.locator('h3').count(),11);console.log('PASS gallery search and category counts');
  await open('not-a-study');await page.getByRole('heading',{name:'That study isn’t in the collection.'}).waitFor();console.log('PASS unknown route fallback');
  assert.deepEqual(errors,[]);console.log('PASS interaction suite: no uncaught browser errors.');
 }finally{await browser.close();}

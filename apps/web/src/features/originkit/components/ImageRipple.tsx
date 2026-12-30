@@ -9,8 +9,8 @@ export function ImageRipple() {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const handleImageClick = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = e.detail ? e.clientX - rect.left : rect.width / 2;
+    const y = e.detail ? e.clientY - rect.top : rect.height / 2;
 
     const id = performance.now();
     setRipples((prev) => [...prev.slice(-8), { id, x, y }]);
@@ -32,7 +32,7 @@ export function ImageRipple() {
         display: 'block',
         width: '100%',
         height: '100%',
-        backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.png')})`,
+        backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.webp')})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         position: 'relative',

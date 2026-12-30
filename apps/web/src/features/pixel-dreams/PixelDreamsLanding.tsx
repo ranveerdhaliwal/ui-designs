@@ -51,7 +51,12 @@ export function PixelDreamsLanding() {
               trigger={
                 <>
                   <div className={styles.imageWrapper}>
-                    <img src={img.src} alt={img.title} />
+                    <img
+                      src={img.src.replace(/\.png$/, '.webp')}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <span>
                       <ArrowUpRight size={20} />
                     </span>
