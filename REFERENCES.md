@@ -165,3 +165,142 @@ Local baseline `13e8fc43d72dd4748fedb888246b7f17db5e32bc` with working-tree chan
 
 - Three.js integrity `sha512-5aojFCXKwnjBRZvUnt3WFfEcvUJgkN5LlijRFN95hMy8WVkG4I0QNcJE+OuWvuJ0bOdStrbfXn0pkd6/QyiAlg==`
 - Rapier integrity `sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==`
+
+## Kingdom Pathway public-site review · 2026-12-30 UTC
+
+| Source | Received | Intended use | Verification and local result | Decision |
+| --- | --- | --- | --- | --- |
+| https://www.kingdompathway.org | 2026-12-30 | Client-supplied published nonprofit site. Assess the first visit, faith identity and paths to support. | Reviewed and tested. HTTP 200. First fresh desktop load transferred about 3.42 MB including 2.24 MB of images. Mobile transferred about 2.37 MB including 1.19 MB of images. Mobile menu reached Programs and Contact. Footer email was plain text. | Candidate for three separate lightweight previews. Render, publication and Squarespace edits deferred. |
+| https://www.kingdompathway.org/home | 2026-12-30 | Footer home link | Tested. HTTP 200. Same visible home content at a second path. | Prefer the root URL in new navigation. |
+| https://www.kingdompathway.org/about | 2026-12-30 | Mission, Christian foundation and audience | Reviewed and tested. HTTP 200. Matthew 6:33 is central. Singular and plural spellings coexist. | Retain the faith foundation and standardize the name with the client. |
+| https://www.kingdompathway.org/new-page | 2026-12-30 | Program offerings and next step | Reviewed and tested. HTTP 200. Eight services. At 320 CSS pixels, the Life Skills heading overlaps Employment copy. At 390 and 430 the text is cramped. Heading gold #EDCC64 on white measured 1.56:1. | Group services, use natural document flow and add a direct contact action. |
+| https://www.kingdompathway.org/donations-1-1 | 2026-12-30 | Giving defaults and FAQ | Reviewed and tested. HTTP 200. Initial $10 monthly plus a checked fee option totaled $10.30 per month. Changing locally to one-time and unchecking coverage displayed $10. FAQ describes pending status. No payment attempted. | Confirm current status and approved wording. Use detached demonstration controls. |
+| https://www.kingdompathway.org/contact | 2026-12-30 | Inquiry and referral experience | Reviewed and tested. HTTP 200. Form and labels inspected. Tab reached Skip to Content. No submission. | Offer direct email and clear next steps with minimal information. |
+| https://www.kingdompathway.org/privacy-policy | 2026-12-30 | Privacy and contact constraints | Reviewed public text. HTTP 200. No backend verification. | Retain accessible footer link. |
+| https://www.kingdompathway.org/terms | 2026-12-30 | Service limits and availability | Reviewed public text. HTTP 200. No verification of program capacity. | Avoid promises of placement. Keep emergency limitations visible near inquiries. |
+| https://www.irs.gov/charities-non-profits/charitable-organizations/contributions-to-organization-with-irs-application-pending | 2026-12-30 | Context for donation wording | Reviewed IRS guidance. No local test applicable. The ministry's status was not independently verified. | Defer tax claims to client-confirmed documentation. |
+| https://developers.cloudflare.com/pages/configuration/preview-deployments/ | 2026-12-30 | Separate design review site | Reviewed official guidance. No deployment tested. Previews are public by default. | Candidate with Access enabled on the preview and no client material on the production hostname. |
+| https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/ | 2026-12-30 | Email-based client access | Reviewed official guidance via https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin/ . No configuration or email sent. | Candidate for a restricted client preview. |
+
+Checked public pages in isolated Chromium 149.0.7827.55 contexts using Playwright 1.61.1 and Node 22.22.2. Transfer samples sum completed DevTools encoded network bytes after initial load, before scrolling. They describe these runs only. The five primary pages were checked at 1360 and 390 CSS pixels. Axe 4.10.3 reported no violations for the selected WCAG A/AA rules on those five phone views. Manual layout and color checks still found issues. No credentials, editor, new designs, deployment or form submissions were involved.
+
+Local visual comparisons used the working-tree previews in `apps/web/public/previews/small/` for Aeterna, Neue Montreal, Paper Worlds, Motion Studies, Content Architecture and Dreamscapes. All are reviewed references only. No gallery code was changed. Git baseline `13e8fc43d72dd4748fedb888246b7f17db5e32bc`.
+
+Public HTML response SHA-256 samples on 2026-12-30, relative to the supplied origin
+
+```text
+cf5fae642ac64ef176a3d8a875e1326b58d56edc97d99db515a7ebdb964f2870  /
+18f940ca092182ab0c96e5a3225d5afe6c0149f4ecf04d7bc9e046f3bc89f154  /home
+51c512d5a31bf6dff521405b6823f9e62685f0fc8bd57b93561ceb592ac7c38c  /about
+50633448734720d837406278e9a385946d2fa1589d1fdbf0a6912743edcc875f  /new-page
+d01b9cb11dec7a6bbc106b0d8c621ba2d11394a6b721e432c4026caba9443ccc  /donations-1-1
+3255f846cdc85547a1c131a2952fe657a0ecc930fbdb6c12c31551c602ee6afb  /contact
+ff60ff91cf99c55664f9d1c5a362c3964d7549350b0ef927778a5dd8effa4144  /privacy-policy
+453580b2328a9356bb7727ff26eef59f8116bfd8434637972bac7e17e300db6d  /terms
+```
+
+### Kingdom Pathway · three local review sites · 2026-12-30 UTC
+
+All sources in this subsection were received or created on 2026-12-30 UTC. The earlier public-site record remains the source for ministry content. The client selected A, B and C for local review. The draft copy and imagery remain subject to client approval. No changes to Squarespace, DNS, Cloudflare or the Fresno application.
+
+| Source | Intended use | Verification and local test | Decision |
+| --- | --- | --- | --- |
+| https://www.kingdompathway.org | Ministry branding, content, navigation feasibility | Reviewed again. Public HTML reported templateVersion 7.1, templateId `5c5a519771c10ba3470d8101`. Based on the seven audited URLs above. Tested as local concept pages only. | Adopted for local previews. Client plan, rights, program availability and tax status remain unverified. |
+| https://support.squarespace.com/hc/en-us/articles/115000253288-Ajax-loading-in-version-7-0 | Built-in navigation without reloads | Reviewed official docs. Available on select 7.0 templates. No live edits or test. | Rejected as a native 7.1 feature. |
+| https://support.squarespace.com/hc/en-us/articles/207135178-Link-to-specific-page-sections-with-anchor-links | Native 7.1 alternative | Reviewed official docs. Local program group anchors tested, editor untested. | Candidate for a one-page implementation. |
+| https://support.squarespace.com/hc/en-us/articles/205815908-Customize-parts-of-your-site-with-code-injection | Optional custom navigation | Reviewed official plan requirements. Tested only an independent static-site router. | Deferred pending plan check and tests on a duplicate, especially giving and form behavior. |
+| https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40view-transition | Compare navigation strategies | Reviewed. No test of cross-document transitions. Tested same-document transitions and reduced motion in Chromium. | Chose same-document route changes for these previews. |
+| https://developers.cloudflare.com/pages/platform/limits/ | Hosting capacity | Reviewed official Pages limits. Free 500 builds/month. Last 100 deployments per project and current production kept, other deployments age out after 30 days. No account quota query or upload. | Candidate with the Access references above, one isolated review project for all concepts. |
+
+#### Visual sources
+
+Each item below was reviewed and adopted for local previews only. The original source response SHA-256 identifies the file before resizing. WebP derivatives are in `apps/kingdom-pathway/assets/`. Chromium rendered the pages with local assets. The favicon uses the mark. Confirm external reuse rights before sharing.
+
+| Asset | Exact source | SHA-256 |
+| --- | --- | --- |
+| mark | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/884933c0-f3ca-4af1-92e7-01d10736e453/KPF.png?format=1500w | `05c901feeca3a154dd7a638cf9a05c229f44a02f17e5111120125c015877d4d1` |
+| mentor | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/49530159-d6fa-4f4b-84a3-82b947dcb207/kingdom-pathway-faith-based-mentorship-fresno.png?format=1500w | `78c9c8cd98e757375c8d039f0ceb0906130016234a00aed7d4a27119d4e6bdf4` |
+| bible | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/c75b7fb7-baa8-4db8-a52a-0288081b38ad/Screenshot+%2821%29.png?format=1500w | `1797d3ea6408d1cf9c51e69ee4d5e1254568be8afb3c6f4649e3c9fcebcbd7be` |
+| study | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/bc25ba7d-4946-4f47-8dd6-3cfb0b8a7bc0/kingdom-pathway-woman-black-branded-shirt-church-table-bible.png?format=1500w | `0f83b956eda393615c51899dbb23ec04cfb922521a103aa2f88e7d82610f9e8f` |
+| cross | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/2ca0a6f7-1f41-4a9d-b7c4-2c32ae99872d/kingdom-pathway-illuminated-wooden-cross-church-wall.png?format=1500w | `4f5ec2280ec889ffbaa697ec1821643fd957e7756faf740f3d90395c64db79cf` |
+| table | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/dfa5f370-ec6f-4e05-99b5-2ac73a3d91b8/kingdom-pathway-man-black-branded-shirt-gesturing-consultation.png?format=1500w | `719450d48d07ba7b6ad8517c29485ba1a302e2a96bfc90d3cabdc2be7091abac` |
+| brand | https://images.squarespace-cdn.com/content/v1/6a8a56247364fe0c424e116f/dd19f723-e071-4b3d-8ba7-df1b242e9650/4E0D0807-C36C-4B1C-AACA-9DEC86BA4367.png?format=1500w | `f79603c98f987a4ab1a7d6a97e019753283bde4d837918478a783417d839b133` |
+
+Generated concept artwork from imagegen, stored under `C:\Users\ranve\.codex\generated_images\01a2c459-11f5-76d2-8028-1d9ffb7f5aa0\`. Reviewed and tested as local WebP images. The portrait is fictional and must not be presented as a participant. No endorsement or testimony is implied.
+
+| Use | Source filename | PNG SHA-256 |
+| --- | --- | --- |
+| B landscape, desktop and mobile | exec-cbf1a603-e319-43b3-9f16-4ec92b1e3658.png | `67f80a2d9d323f9c3ff88bf66bb2ffe82168a4af6121a6c6e2efc25cc1751adb` |
+| B walking illustration | exec-a3b28aa3-9a9b-48e7-86b0-f90a0fc2fe45.png | `a4ab99f777b7c8f33028e7e73d78230f977f28749c73da6ae3cc24b1e4ca90b1` |
+| C portrait, desktop and mobile | exec-0c22b2b1-19dc-44e6-9f20-0ec1ff1d1a30.png | `e1f9ae1b2e4ceee2bbf16d6d236aed90be8b80e3e875e118ac43e421367a131c` |
+
+Fonts reviewed and adopted locally. WOFF2 assets tested in Chromium. SIL OFL copies included with the build.
+
+| Source | Use | SHA-256 |
+| --- | --- | --- |
+| `apps/web/src/styles/fonts/inter-latin-wght-normal.woff2` | All three designs | `3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62` |
+| `apps/kingdom-pathway/assets/inter-LICENSE.txt` | Inter license | `3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345` |
+| https://cdn.jsdelivr.net/npm/@fontsource/newsreader@6.0.2/files/newsreader-latin-400-normal.woff2 | A headings and comparison | `f66ba92c7051dd56fc4d0c874005ba05c64c7a62046fffc43b88e8322c002c07` |
+| https://cdn.jsdelivr.net/npm/@fontsource/newsreader@6.0.2/files/newsreader-latin-400-italic.woff2 | A and comparison italics | `8fdf33c9028dac54b185ab3890b5c69e1027da0aff5fb2672efebe226578eefd` |
+| https://cdn.jsdelivr.net/npm/@fontsource/newsreader@6.0.2/LICENSE | Newsreader license | `806bdd7d159dc2965b41a80078851b8a549b97103f0b64519849aa662b371297` |
+| https://cdn.jsdelivr.net/npm/@fontsource/fraunces@6.0.2/files/fraunces-latin-600-normal.woff2 | B headings | `ef3b0547a9b67bd3f56b6dd11b6ea2265182dac7925feae59a49998189e63a47` |
+| https://cdn.jsdelivr.net/npm/@fontsource/fraunces@6.0.2/LICENSE | Fraunces license | `bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b` |
+
+#### Local test record
+
+Baseline `13e8fc43d72dd4748fedb888246b7f17db5e32bc` plus working tree. FFmpeg 6.1.1-3ubuntu5, Node 22.22.2, Playwright 1.61.1, Chromium 149.0.7827.55, @axe-core/playwright 4.10.2 and axe-core 4.10.3. Run `node apps/kingdom-pathway/verify.mjs`. All 25 pages at 320, 390, 768, 1024 and 1440 CSS pixels passed width and link checks. The selected WCAG 2.0/2.1 A/AA axe checks passed at 390 and 1440 after darkening A's small gold labels. Internal navigation in each flow kept a single document, with Back/Forward, program anchors, inquiry, giving and review controls tested on desktop and phone viewports. No live transactions, real devices or editor integrations tested.
+
+Cold encoded resource body bytes including forced lazy images at 390 / 1440 CSS pixels were A 284431 / 284431, B 303668 / 468428, C 161658 / 228100. Local measurement only. For each digest below, use repository-relative paths sorted with `LC_ALL=C sort -z`, then `xargs -0 sha256sum | sha256sum`.
+
+- `apps/kingdom-pathway/` top-level JS, MJS and CSS source digest `e11aeebd53699a70c2711022061e57ce423622507bedc1813e2b9e63c6f6f456`.
+- `apps/kingdom-pathway/dist/` all files digest `0f999e636dc88d3f8b7c937bea4afb1561c79db8b37537631e1ca7badd544e76`.
+
+#### 2026-12-30 UTC · Shepherd refinement
+
+The reviewer selected A for further work and requested the generated path image. Adopted the B landscape source above (`exec-cbf1a603-e319-43b3-9f16-4ec92b1e3658.png`, same SHA-256) for A's Matthew 6:33 section as well. Retained the mentoring photograph and tested an ink blue palette in place of olive. Local preview only. Confirm the direction before sharing.
+
+Same toolchain and digest method as above. `verify.mjs` passed across 25 pages and five widths, including navigation, forms, and selected axe checks. Visually reviewed the illustrated section on desktop, tablet and phone layouts. A homepage resource bodies including lazy images measured 357132 bytes at 390px and 521892 at 1440px. Source digest `a0c14f6a0363ce88b82477626d2dbfd6ebb43a570519195fc3737dc32a0e5b5e`. Build digest `483a45ab9c87720e2545b3542a229d544ab91ed04a00b2273c7221355d03f069`.
+
+#### 2026-12-30 UTC · Shepherd dark background
+
+Received and reviewed `codex-clipboard-eb844c28-85ac-4e78-86b7-918e59488fd8.png` (SHA-256 `2b91f5b92b4b195acc4d51f6ad403f85412c4b30686512922cc451373c544103`) as a reference for the olive cast at the top of the local preview. The user confirmed a dark-mode add-on and requested an intentionally dark background. Chrome displayed #251f0b before the change. Adopted #101f31 with ivory text for A. Verified the new background in the user's Chrome tab and in isolated Chromium, including a new background regression check across all eight A routes at five widths. Same toolchain as above. Full verification passed. Source digest `bf964812f01dae27fe02c15150460ab0deefcb65a816256fa9a6840bebf384a9`. Build digest `67ef0226396a6dd8ca55146b627940f78d77a0712a23cbafd89ab03b7ff8a1a7`. Screenshot retained as reference only.
+
+#### 2026-12-30 UTC · The Grove
+
+Adopted A’s inner-page layouts and B’s home sections for a separate fourth concept at `http://127.0.0.1:4277/grove/`. Reused the valley artwork (`exec-cbf1a603-e319-43b3-9f16-4ec92b1e3658.png`) and the previously reviewed brand, mark, mentor, table and Bible sources above. No new external assets. Local review only.
+
+Tested deep green and cream (#f5ecd9) at five viewport widths. All 33 pages, 118 links, the selected axe checks and mobile and desktop interaction tests passed with the same toolchain and digest method. Verified program deep links, About, return navigation, the collapsed mobile switcher and Windows loopback access. D measured 356471 / 521231 cold resource body bytes at 390 / 1440 pixels. Source digest `6ed29a03b2311a588bbda22f8aaab97663947b9d52e17f0f422372fcfd92d93b`. Build digest `5f3d5ef8eb9ec78f58691908fd8ba4a81bc38bc6c6131e3d19c1f0c354d0c4d1`.
+
+#### 2026-12-30 UTC · Grove header and mobile illustration
+
+Received and reviewed both screenshots on 2026-12-30 UTC. Adopted for the local D layout only.
+
+- `codex-clipboard-b13b9750-67e2-4cfc-95b0-de04c83e073e.png` (SHA-256 `bee5d45b0bead7af861920b5d2fa12c543d66fcdb02964abf90f072186609721`) showed the header rule. Tested its removal and larger navigation links at 901, 1101 and 1440 CSS pixels. Donate styling unchanged.
+- `codex-clipboard-f7126e74-171a-4bee-943e-6c10ac162214.png` (SHA-256 `e43775c1670227d6cd8c1e61a4610b8f9c18c65bb07184eeddcee60d5cf345b8`) showed the narrow menu control and faded tree. Tested the 44 × 44 menu, raised landscape and adjusted gradient at 320, 390, 518 and 720 CSS pixels.
+
+Same tooling and digest method as above. Full local verification passed across 33 pages. Source digest `b5254b439014f5907cca4ec5f2f0a17766905a0b667149da4079f423b13c0d18`. Build digest `760442e2e5410acd285f00e18f64ab598643a7a25f0505a66b23d2d7b8eeb078`. Ready for local review.
+
+#### 2026-12-30 UTC · Single local version
+
+Adopted The Grove as the sole local preview. The main URL and `/grove/` serve the same home page. Verified on Windows that the previous A, B and C routes return 404. Retired the comparison UI and the unused cross, study, dawn and walk image derivatives. Earlier asset records remain for provenance. No external deployment.
+
+Same test toolchain and digest method as above. The eight distinct pages plus the home alias passed layout and link checks at five widths. Checked navigation, local forms, the selected axe rules and CSS opacity during scroll and with reduced motion. Verified the 480 ms fallback by disabling the scroll animation feature query in a Chromium test with the site script omitted. No native legacy browser test. Source digest `346970255bd214430da35a308d15a67426ae6e357aee23ee1ef8adf569aca95a`. Build digest `70ecdb38cc84bb3ed3da20610c69b4964bd2323ea1ea6f8eeca0f90409a97973`.
+
+#### 2026-12-30 UTC · CSS entrance motion
+
+Reviewed local references at baseline `13e8fc43d72dd4748fedb888246b7f17db5e32bc` for the requested gallery-style entrances. The 800 ms timing from `apps/web/src/features/shopify/ShopifyLanding.module.css` was adopted. Its upward motion and the observer in `apps/web/src/features/shopify/ShopifyLanding.tsx` were excluded. Reviewed the shorter fade in `apps/web/src/components/motionsites/FlorenHorizon.module.css` as an alternative. No changes or separate runtime checks on those gallery examples.
+
+Tested the local Grove build with the same tooling and digest method. Verified partial opacity and negative vertical offset followed by full opacity and zero offset on both the opening title and a lower section at 390 and 1440 CSS pixels. Tested CSS timed triggers, the view timeline fallback and a load-only fallback by varying feature queries in Chromium with the site script omitted. No separate legacy browser tested. Reduced motion, navigation, forms and the full responsive suite passed. Source digest `5a6601277c4f0563a5cef981c1b578fa25a6caa88e7648ce620b41a0fc810eac`. Build digest `a590d5fe5a1a189eb5cb7382c347888dd305c60b3318289c5c1a3cdf251ad1f1`.
+
+#### 2026-12-30 UTC · Homepage motion and isolated Cloudflare preview
+
+| Source | Received or accessed (UTC) | Intended use | Verification and test status | Decision |
+| --- | --- | --- | --- | --- |
+| https://developers.cloudflare.com/pages/get-started/direct-upload/ | 2026-12-30 | Deploy only the static output | Reviewed. Local build and asset manifest checked. Tested the upload via the reconnected Cloudflare connector. | Adopted Direct Upload in a new project. |
+| https://developers.cloudflare.com/pages/configuration/preview-deployments/ | 2026-12-30 | Branch alias and public preview access | Reviewed. Tested both generated URLs over HTTPS without a login. | Adopted the review branch. Indexing is discouraged, access is public. |
+| https://review.kingdom-pathway-review-mlz8tk.pages.dev/ | 2026-12-30 | Reusable preview link | Tested. HTTP 200. All 25 files matched local bytes and every HTML response included noindex. Browser suite passed. | Adopted for review. |
+| https://6b1484b0.kingdom-pathway-review-mlz8tk.pages.dev/ | 2026-12-30 | Fixed reference for this build | Tested. HTTP 200 with homepage hero and noindex. Cloudflare reported preview deployment `6b1484b0-5709-40fa-a4a6-a0192dd32531` successful on `review` with no production deployment. | Retain as the original preview for comparisons. |
+
+Source digest `a9628f76ba804df8bb0a7d75215502aabbaaa232d162e8c903b5b92906d9a42c`. Build digest `733d51ef1832eb43cc44f583c53351ec79cf9d019250d1c262a7feed74ef850d`. Same local digest method as above. Upload manifest used the file hashing convention of Wrangler 4.103.0 with blake3-wasm 2.1.5.
+
+Local and deployed branch tests used Node 22.22.2, Playwright 1.61.1, Chromium 149.0.7827.55 and axe 4.10.3. Checked eight pages plus the home alias and 32 links at 320, 390, 768, 1024 and 1440 CSS pixels. At 390 and 1440 verified home title and lower entrances, reduced motion, immediate inner pages, navigation history and simulated form flows. Cold homepage resource bodies measured 310237 and 474997 bytes on the preview respectively. No production site changes or live submissions.
