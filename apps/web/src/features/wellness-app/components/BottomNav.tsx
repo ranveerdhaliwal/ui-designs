@@ -8,8 +8,9 @@ interface BottomNavProps {
 
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
-    <nav className={styles.bottomNav}>
+    <nav data-testid="bottom-nav" className={styles.bottomNav}>
       <button
+        data-testid="bottom-nav-on-tab-change"
         className={`${styles.navItem} ${activeTab === 'home' ? styles.active : ''}`}
         onClick={() => onTabChange('home')}
       >
@@ -18,6 +19,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       </button>
 
       <button
+        data-testid="bottom-nav-on-tab-change"
         className={`${styles.navItem} ${activeTab === 'progress' ? styles.active : ''}`}
         onClick={() => onTabChange('progress')}
       >
@@ -26,6 +28,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       </button>
 
       <button
+        data-testid="bottom-nav-on-tab-change"
         className={`${styles.navItem} ${activeTab === 'learn' ? styles.active : ''}`}
         onClick={() => onTabChange('learn')}
       >
@@ -34,6 +37,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       </button>
 
       <button
+        data-testid="bottom-nav-on-tab-change"
         className={`${styles.navItem} ${activeTab === 'profile' ? styles.active : ''}`}
         onClick={() => onTabChange('profile')}
       >

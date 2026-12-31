@@ -5,6 +5,7 @@ export function DotMatrix() {
 
   return (
     <div
+      data-testid="dot-matrix"
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(20, 1fr)',

@@ -27,11 +27,17 @@ export function GraphicsBoundary({ children }: { children: ReactNode }) {
     }
   }, []);
   return supported === null ? (
-    <p role="status">Preparing the canvas…</p>
+    <p data-testid="graphics-boundary" role="status">
+      Preparing the canvas…
+    </p>
   ) : supported ? (
     <GraphicsError>{children}</GraphicsError>
   ) : (
-    <p role="status" style={{ padding: 32, fontSize: 13, color: '#839577' }}>
+    <p
+      data-testid="graphics-boundary"
+      role="status"
+      style={{ padding: 32, fontSize: 13, color: '#839577' }}
+    >
       This study needs WebGL 2. You can still browse the controls or explore another design.
     </p>
   );

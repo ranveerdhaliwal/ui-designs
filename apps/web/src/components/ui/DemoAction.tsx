@@ -18,6 +18,7 @@ export function DemoAction({
   return (
     <>
       <button
+        data-testid="demo-action"
         type="button"
         {...props}
         onClick={(e) => {
@@ -46,13 +47,14 @@ export function DemoAction({
             >
               <label htmlFor={id}>Email address</label>
               <input
+                data-testid="demo-action-input"
                 id={id}
                 type="email"
                 placeholder="you@example.com"
                 required
                 autoComplete="email"
               />
-              <button type="submit">
+              <button data-testid="demo-action-try-the-experience" type="submit">
                 Try the experience <ArrowUpRight size={17} />
               </button>
             </form>
@@ -74,7 +76,12 @@ export function DetailDialog({
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={styles.detailTrigger} onClick={() => setOpen(true)}>
+      <button
+        data-testid="detail-dialog"
+        type="button"
+        className={styles.detailTrigger}
+        onClick={() => setOpen(true)}
+      >
         {trigger}
       </button>
       <Dialog open={open} onOpenChange={setOpen} title={title}>

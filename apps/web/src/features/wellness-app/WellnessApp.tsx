@@ -22,7 +22,7 @@ export function WellnessApp() {
     isWellnessState,
   );
   return (
-    <main className={styles.appWrapper}>
+    <main data-testid="wellness-app" className={styles.appWrapper}>
       <div className={styles.intro}>
         <span>A LITTLE RESET</span>
         <h1>
@@ -72,6 +72,7 @@ export function WellnessApp() {
                 />
               </label>
               <button
+                data-testid="wellness-app-download-blob"
                 className={styles.export}
                 onClick={() =>
                   downloadBlob(
@@ -87,7 +88,12 @@ export function WellnessApp() {
               <details>
                 <summary>Reset this journal</summary>
                 <p>This removes your check-ins from this browser.</p>
-                <button onClick={() => setState({ ...initialWellness })}>Clear my check-ins</button>
+                <button
+                  data-testid="wellness-app-set-state"
+                  onClick={() => setState({ ...initialWellness })}
+                >
+                  Clear my check-ins
+                </button>
               </details>
             </section>
           )}
@@ -95,6 +101,7 @@ export function WellnessApp() {
         <nav className={styles.bottomNav} aria-label="Wellness app">
           {tabs.map(({ id, label, Icon }) => (
             <button
+              data-testid="wellness-app-set-active"
               key={id}
               aria-current={active === id ? 'page' : undefined}
               onClick={() => setActive(id)}

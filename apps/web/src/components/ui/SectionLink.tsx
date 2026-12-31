@@ -7,6 +7,7 @@ export function SectionLink({
 }: AnchorHTMLAttributes<HTMLAnchorElement> & { target: string }) {
   return (
     <a
+      data-testid="section-link"
       {...props}
       href={`#${target}`}
       onClick={(e) => {

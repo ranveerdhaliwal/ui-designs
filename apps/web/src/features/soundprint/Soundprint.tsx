@@ -102,7 +102,7 @@ export function Soundprint() {
     }
   }
   return (
-    <main className={styles.studio}>
+    <main data-testid="soundprint" className={styles.studio}>
       <header>
         <div>
           <p className={styles.label}>Harmonic print studio</p>
@@ -138,6 +138,7 @@ export function Soundprint() {
           </div>
           <div className={styles.actions}>
             <button
+              data-testid="soundprint-button"
               disabled={!phrase.length}
               onClick={() => {
                 if (cursor !== null) {
@@ -152,7 +153,7 @@ export function Soundprint() {
             >
               {cursor === null ? '▶ Play phrase' : '■ Stop'}
             </button>
-            <button disabled={!phrase.length} onClick={freeze}>
+            <button data-testid="soundprint-freeze" disabled={!phrase.length} onClick={freeze}>
               {frozen ? 'Edit passage' : 'Freeze passage'}
             </button>
           </div>
@@ -167,6 +168,7 @@ export function Soundprint() {
           <div className={styles.keys}>
             {keys.map((key, i) => (
               <button
+                data-testid="soundprint-play-key"
                 key={key.name}
                 disabled={frozen || cursor !== null || phrase.length >= maxNotes}
                 aria-label={'Play ' + key.name}
@@ -177,6 +179,7 @@ export function Soundprint() {
             ))}
           </div>
           <button
+            data-testid="soundprint-new-phrase"
             className={styles.reset}
             onClick={() => {
               stopAudio();
@@ -191,7 +194,12 @@ export function Soundprint() {
           <h2>Ink pair</h2>
           <div className={styles.inks}>
             {(Object.keys(inks) as Ink[]).map((name) => (
-              <button key={name} aria-pressed={ink === name} onClick={() => setInk(name)}>
+              <button
+                data-testid="soundprint-set-ink"
+                key={name}
+                aria-pressed={ink === name}
+                onClick={() => setInk(name)}
+              >
                 <i
                   style={{
                     background:
@@ -203,6 +211,7 @@ export function Soundprint() {
             ))}
           </div>
           <button
+            data-testid="soundprint-export-print"
             className={styles.export}
             disabled={!phrase.length || cursor !== null}
             onClick={exportPrint}

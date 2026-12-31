@@ -6,7 +6,7 @@ import { TypewriterFooter } from './TypewriterFooter';
 
 export function ContentArchitectureLanding() {
   return (
-    <div className={styles.container}>
+    <div data-testid="content-architecture-landing" className={styles.container}>
       <header className={styles.header}>
         <div className={styles.pillNav}>
           <div className={styles.navLogo}>&#9638;</div>

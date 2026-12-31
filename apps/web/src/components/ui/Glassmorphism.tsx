@@ -7,7 +7,7 @@ export const GlassCard: React.FC<{
   children?: React.ReactNode;
 }> = ({ className = '', style, children }) => {
   return (
-    <div className={`${styles.glassCard} ${className}`} style={style}>
+    <div data-testid="glass-card" className={`${styles.glassCard} ${className}`} style={style}>
       {children}
     </div>
   );
@@ -20,7 +20,12 @@ export const GlassPill: React.FC<{
   onClick?: () => void;
 }> = ({ className = '', style, children, onClick }) => {
   return (
-    <button className={`${styles.glassPill} ${className}`} style={style} onClick={onClick}>
+    <button
+      data-testid="glass-pill"
+      className={`${styles.glassPill} ${className}`}
+      style={style}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

@@ -45,7 +45,7 @@ export function ComponentCard({
     return () => observer.disconnect();
   }, []);
   return (
-    <article ref={ref} className={styles.card}>
+    <article data-testid="component-card" ref={ref} className={styles.card}>
       <header className={styles.cardHeader}>
         <h2>{title}</h2>
         <span>{tag}</span>
@@ -54,7 +54,11 @@ export function ComponentCard({
         {visible && !paused ? (
           children
         ) : (
-          <button className={styles.resume} onClick={() => setPaused(false)}>
+          <button
+            data-testid="component-card-set-paused"
+            className={styles.resume}
+            onClick={() => setPaused(false)}
+          >
             {paused ? 'Resume this experiment' : 'Experiment loads as you approach'}
           </button>
         )}
@@ -62,16 +66,22 @@ export function ComponentCard({
       <footer className={styles.cardFooter}>
         <span>Explore the interaction</span>
         <div>
-          <button aria-label={`View ${title} source`} onClick={showCode}>
+          <button
+            data-testid="component-card-show-code"
+            aria-label={`View ${title} source`}
+            onClick={showCode}
+          >
             <Code2 size={13} />
           </button>
           <button
+            data-testid="component-card-set-paused"
             aria-label={`${paused ? 'Resume' : 'Pause'} ${title}`}
             onClick={() => setPaused(!paused)}
           >
             {paused ? <Play size={13} /> : <Pause size={13} />}
           </button>
           <button
+            data-testid="component-card-button"
             aria-label={`Replay ${title}`}
             onClick={() => {
               setVersion((v) => v + 1);
@@ -90,6 +100,7 @@ export function ComponentCard({
         wide
       >
         <button
+          data-testid="component-card-copy-source"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(code);

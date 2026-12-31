@@ -79,6 +79,7 @@ function LightScene({ angle, ...props }: SceneProps & { angle: number }) {
   });
   return (
     <svg
+      data-testid="light-scene"
       ref={svg}
       viewBox="0 0 1400 900"
       role="img"
@@ -193,6 +194,7 @@ export function Chromatic() {
             {angle}°
           </span>
           <input
+            data-testid="chromatic-light-incidence-angle"
             aria-label="Light incidence angle"
             type="range"
             min="-20"

@@ -15,7 +15,11 @@ export const MeshGradient: React.FC<MeshProps> = ({
   children,
 }) => {
   return (
-    <div className={`${styles.meshContainer} ${className}`} style={style}>
+    <div
+      data-testid="mesh-gradient"
+      className={`${styles.meshContainer} ${className}`}
+      style={style}
+    >
       {colors.map((color, idx) => (
         <div
           key={idx}
@@ -48,6 +52,7 @@ export const GrainyGradient: React.FC<{
 }) => {
   return (
     <div
+      data-testid="grainy-gradient"
       className={`${styles.grainyContainer} ${className}`}
       style={{ background: gradient, ...style }}
     >
@@ -63,7 +68,7 @@ export const StaticSurge: React.FC<{
   children?: React.ReactNode;
 }> = ({ className = '', style, children }) => {
   return (
-    <div className={`${styles.staticSurge} ${className}`} style={style}>
+    <div data-testid="static-surge" className={`${styles.staticSurge} ${className}`} style={style}>
       {children}
     </div>
   );

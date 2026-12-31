@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 export function SpinImage() {
   return (
     <div
+      data-testid="spin-image"
       style={{
         width: '100%',
         height: '100%',

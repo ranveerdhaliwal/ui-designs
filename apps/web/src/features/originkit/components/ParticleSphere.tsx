@@ -45,7 +45,10 @@ function Particles() {
 export function ParticleSphere() {
   const reduced = useReducedMotion();
   return (
-    <div style={{ width: '100%', height: '100%', minHeight: '300px', background: '#050505' }}>
+    <div
+      data-testid="particle-sphere"
+      style={{ width: '100%', height: '100%', minHeight: '300px', background: '#050505' }}
+    >
       <GraphicsBoundary>
         <Canvas
           dpr={[1, 2]}

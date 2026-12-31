@@ -407,6 +407,7 @@ export function StickerOverlay({
 
   return (
     <dialog
+      data-testid="sticker-overlay"
       ref={dialogRef}
       aria-label="Holographic robot sticker"
       onCancel={onClose}
@@ -468,6 +469,7 @@ export function StickerOverlay({
             holographic sticker
           </h2>
           <button
+            data-testid="sticker-overlay-on-close"
             onClick={onClose}
             style={{
               background: 'transparent',
@@ -522,6 +524,7 @@ export function StickerOverlay({
 
         <div style={{ display: 'flex', gap: '0.75rem', width: '100%' }}>
           <button
+            data-testid="sticker-overlay-handle-download-svg"
             onClick={handleDownloadSvg}
             style={{
               flex: 1,
@@ -538,6 +541,7 @@ export function StickerOverlay({
             download svg (cutcontour)
           </button>
           <button
+            data-testid="sticker-overlay-on-close"
             onClick={onClose}
             style={{
               background: 'transparent',

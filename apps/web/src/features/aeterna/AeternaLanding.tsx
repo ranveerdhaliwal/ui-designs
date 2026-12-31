@@ -28,7 +28,7 @@ const objects = [
 export function AeternaLanding() {
   const [filter, setFilter] = useState('All');
   return (
-    <div className={styles.container}>
+    <div data-testid="aeterna-landing" className={styles.container}>
       <header className={styles.nav}>
         <span className={styles.logo}>ÆTERNA</span>
         <nav>
@@ -67,7 +67,12 @@ export function AeternaLanding() {
             <h2>A closer look.</h2>
             <div role="group" aria-label="Collection type">
               {['All', 'Sculpture', 'Landscape'].map((type) => (
-                <button key={type} onClick={() => setFilter(type)} aria-pressed={filter === type}>
+                <button
+                  data-testid="aeterna-landing-set-filter"
+                  key={type}
+                  onClick={() => setFilter(type)}
+                  aria-pressed={filter === type}
+                >
                   {type}
                 </button>
               ))}

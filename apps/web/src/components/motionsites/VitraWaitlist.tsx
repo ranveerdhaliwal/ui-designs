@@ -81,7 +81,11 @@ export function VitraWaitlist({
   };
 
   return (
-    <div className={`${styles.container} ${className || ''}`} style={style}>
+    <div
+      data-testid="vitra-waitlist"
+      className={`${styles.container} ${className || ''}`}
+      style={style}
+    >
       {/* Left Content Column */}
       <div className={styles.leftColumn}>
         <div className={styles.nav}>
@@ -114,6 +118,7 @@ export function VitraWaitlist({
                 <Mail size={18} />
               </span>
               <input
+                data-testid="vitra-waitlist-email-address"
                 type="email"
                 aria-label="Email address"
                 autoComplete="email"
@@ -124,7 +129,12 @@ export function VitraWaitlist({
                 required
                 disabled={status === 'loading'}
               />
-              <button type="submit" className={styles.submitBtn} disabled={status === 'loading'}>
+              <button
+                data-testid="vitra-waitlist-button"
+                type="submit"
+                className={styles.submitBtn}
+                disabled={status === 'loading'}
+              >
                 {status === 'loading' ? 'Joining...' : buttonText}
                 {status !== 'loading' && <ArrowRight size={15} />}
               </button>

@@ -283,7 +283,7 @@ export function City() {
     [view, travel] = useState(0),
     [district, enter] = useState(-1);
   return (
-    <main className={css.night}>
+    <main data-testid="city" className={css.night}>
       <SpatialCanvas
         kind="after-hours"
         mode="fixed"
@@ -301,7 +301,7 @@ export function City() {
         <p>Tap a building or pick a district</p>
         <nav aria-label="Gallery districts">
           {districts.map((d, i) => (
-            <button key={d} onClick={() => enter(i)}>
+            <button data-testid="city-enter" key={d} onClick={() => enter(i)}>
               <b style={{ background: signs[i] }} />
               {d} ↗
             </button>

@@ -132,12 +132,17 @@ export function BigBoldHeroLanding() {
   const [colorNotice, setColorNotice] = useState('');
   const theme = themes[selected]!;
   return (
-    <div className={styles.container}>
+    <div data-testid="big-bold-hero-landing" className={styles.container}>
       <nav className={styles.themeBar} aria-label="Choose a visual identity">
         <span>Dreamscapes</span>
         <div>
           {themes.map((t, i) => (
-            <button key={t.id} aria-pressed={selected === i} onClick={() => setSelected(i)}>
+            <button
+              data-testid="big-bold-hero-landing-set-selected"
+              key={t.id}
+              aria-pressed={selected === i}
+              onClick={() => setSelected(i)}
+            >
               {t.name}
             </button>
           ))}
@@ -175,7 +180,10 @@ export function BigBoldHeroLanding() {
         </main>
         <footer className={styles.footer}>
           <span>{theme.name} / A visual identity study</span>
-          <button onClick={() => setSelected((selected + 1) % themes.length)}>
+          <button
+            data-testid="big-bold-hero-landing-set-selected"
+            onClick={() => setSelected((selected + 1) % themes.length)}
+          >
             Next world <ArrowUpRight size={15} />
           </button>
         </footer>
@@ -209,6 +217,7 @@ export function BigBoldHeroLanding() {
               theme.light ? '#b6c3ad' : '#d6b4a0',
             ].map((c) => (
               <button
+                data-testid="big-bold-hero-landing-button"
                 key={c}
                 style={{
                   background: c,

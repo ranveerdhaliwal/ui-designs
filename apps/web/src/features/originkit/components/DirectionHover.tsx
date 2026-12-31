@@ -16,6 +16,7 @@ export function DirectionHover() {
 
   return (
     <div
+      data-testid="direction-hover"
       style={{
         width: '100%',
         height: '100%',

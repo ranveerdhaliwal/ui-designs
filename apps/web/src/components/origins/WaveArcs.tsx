@@ -47,6 +47,7 @@ export const WaveArcs: React.FC<WaveArcsProps> = ({
 
   return (
     <canvas
+      data-testid="wave-arcs"
       ref={canvasRef}
       className={className}
       style={{ width: '100%', height: '100%', display: 'block', background: 'transparent' }}

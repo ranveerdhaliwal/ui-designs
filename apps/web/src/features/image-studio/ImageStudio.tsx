@@ -107,7 +107,7 @@ export function ImageStudio() {
     />
   );
   return (
-    <main className={styles.container}>
+    <main data-testid="image-studio" className={styles.container}>
       <header className={styles.header}>
         <div>
           <ImageIcon size={18} />
@@ -115,6 +115,7 @@ export function ImageStudio() {
           <span>Digital tools. Analog feeling.</span>
         </div>
         <button
+          data-testid="image-studio-button"
           disabled={!ready || exporting}
           onClick={async () => {
             try {
@@ -146,17 +147,26 @@ export function ImageStudio() {
         <aside className={styles.sidebar}>
           <div className={styles.tabs} role="group" aria-label="Print process">
             {(['riso', 'halftone', 'dither'] as const).map((e) => (
-              <button key={e} aria-pressed={effect === e} onClick={() => setEffect(e)}>
+              <button
+                data-testid="image-studio-set-effect"
+                key={e}
+                aria-pressed={effect === e}
+                onClick={() => setEffect(e)}
+              >
                 {e === 'riso' ? 'Risograph' : e === 'dither' ? 'Dither' : 'Halftone'}
               </button>
             ))}
           </div>
           <div className={styles.source}>
             <img src={source} alt="Source image" />
-            <button onClick={() => fileInput.current?.click()}>
+            <button
+              data-testid="image-studio-choose-image"
+              onClick={() => fileInput.current?.click()}
+            >
               <Upload size={14} /> Choose image
             </button>
             <input
+              data-testid="image-studio-upload-source-image"
               ref={fileInput}
               aria-label="Upload source image"
               type="file"
@@ -187,7 +197,11 @@ export function ImageStudio() {
             />
             <label className={styles.selectLabel}>
               Export longest edge
-              <select value={exportSize} onChange={(e) => setExportSize(Number(e.target.value))}>
+              <select
+                data-testid="image-studio-export-size"
+                value={exportSize}
+                onChange={(e) => setExportSize(Number(e.target.value))}
+              >
                 <option value={900}>900 px</option>
                 <option value={1800}>1800 px</option>
                 <option value={2400}>2400 px</option>
@@ -198,6 +212,7 @@ export function ImageStudio() {
                 <label className={styles.selectLabel}>
                   Dot pattern
                   <select
+                    data-testid="image-studio-pattern"
                     value={pattern}
                     onChange={(e) => setPattern(e.target.value as DotPattern)}
                   >
@@ -209,6 +224,7 @@ export function ImageStudio() {
                 <div className={styles.presets}>
                   {presets.map((p, i) => (
                     <button
+                      data-testid="image-studio-set-colors"
                       key={i}
                       aria-label={`Ink palette ${i + 1}`}
                       aria-pressed={colors.join() === p.join()}
@@ -231,7 +247,11 @@ export function ImageStudio() {
               <>
                 <label className={styles.selectLabel}>
                   Color palette
-                  <select value={palette} onChange={(e) => setPalette(e.target.value)}>
+                  <select
+                    data-testid="image-studio-palette"
+                    value={palette}
+                    onChange={(e) => setPalette(e.target.value)}
+                  >
                     {Object.entries(PALETTES).map(([id, p]) => (
                       <option key={id} value={id}>
                         {p.name}
@@ -253,6 +273,7 @@ export function ImageStudio() {
               </>
             )}
             <button
+              data-testid="image-studio-reset-adjustments"
               className={styles.reset}
               onClick={() => {
                 history.set({ ...initialRecipe, effect });
@@ -265,7 +286,11 @@ export function ImageStudio() {
         <section className={styles.workspace}>
           <div className={styles.canvasBar}>
             <span>{effect === 'riso' ? 'RISOGRAPH' : effect.toUpperCase()} / PRINT PREVIEW</span>
-            <button aria-pressed={original} onClick={() => setOriginal(!original)}>
+            <button
+              data-testid="image-studio-set-original"
+              aria-pressed={original}
+              onClick={() => setOriginal(!original)}
+            >
               {original ? 'Show processed' : 'Compare original'}
             </button>
           </div>
@@ -289,6 +314,7 @@ export function ImageStudio() {
             <label className={styles.compareSlider}>
               Original / print comparison
               <input
+                data-testid="image-studio-split"
                 type="range"
                 min="0"
                 max="100"

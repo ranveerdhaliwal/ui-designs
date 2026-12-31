@@ -12,5 +12,5 @@ export function ScrollWorldEngine({ config }: { config: ScrollWorldConfig }) {
     };
   }, [config]);
 
-  return <div ref={containerRef} style={{ width: '100%' }} />;
+  return <div data-testid="scroll-world-engine" ref={containerRef} style={{ width: '100%' }} />;
 }

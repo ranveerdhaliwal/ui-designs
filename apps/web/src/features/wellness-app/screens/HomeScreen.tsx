@@ -13,7 +13,7 @@ export function HomeScreen({
   const today = localDate();
   const checked = state.checkIns.includes(today);
   return (
-    <section className={styles.container}>
+    <section data-testid="home-screen" className={styles.container}>
       <header className={styles.header}>
         <span>A LITTLE RESET</span>
         <Leaf size={16} />
@@ -40,6 +40,7 @@ export function HomeScreen({
         <label className={styles.start}>
           Your beginning
           <input
+            data-testid="home-screen-input"
             type="date"
             value={state.startDate}
             onChange={(e) => {
@@ -48,6 +49,7 @@ export function HomeScreen({
           />
         </label>
         <button
+          data-testid="home-screen-on-change"
           className={styles.primaryBtn}
           aria-pressed={checked}
           onClick={() =>

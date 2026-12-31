@@ -5,6 +5,7 @@ export function PixelDrift() {
 
   return (
     <div
+      data-testid="pixel-drift"
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(20, 1fr)',

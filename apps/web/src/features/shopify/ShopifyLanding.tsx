@@ -36,7 +36,7 @@ export function ShopifyLanding() {
   const [gridRef, gridInView] = useInView({ threshold: 0.1, rootMargin: '-50px' });
 
   return (
-    <div className={styles.container}>
+    <div data-testid="shopify-landing" className={styles.container}>
       <header className={styles.nav}>
         <div className={styles.navLeft}>
           <div className={styles.logo}>Shopify Editions</div>
@@ -46,6 +46,7 @@ export function ShopifyLanding() {
           <label className={styles.search}>
             <span className="sr-only">Search editions</span>
             <input
+              data-testid="shopify-landing-query"
               type="search"
               placeholder="Find an idea…"
               value={query}

@@ -288,7 +288,7 @@ export function Abyss() {
     [torch, set] = useState(false);
   const part = Math.round(progress * 2);
   return (
-    <main ref={ref} className={css.track}>
+    <main data-testid="abyss" ref={ref} className={css.track}>
       <div className={css.dive}>
         <SpatialCanvas
           name="An ocean descent with jellies, a whale and flooded ruins"
@@ -299,7 +299,7 @@ export function Abyss() {
         />
         <header>
           <span>PELAGIC / FIELD RECORDINGS</span>
-          <button aria-pressed={torch} onClick={() => set(!torch)}>
+          <button data-testid="abyss-set" aria-pressed={torch} onClick={() => set(!torch)}>
             <Flashlight size={17} />
             Torch {torch ? 'on' : 'off'}
           </button>
@@ -313,12 +313,21 @@ export function Abyss() {
         </section>
         <nav aria-label="Depth">
           {[0, 500, 1000].map((n, i) => (
-            <button key={n} aria-pressed={part === i} onClick={() => go(i / 2)}>
+            <button
+              data-testid="abyss-go"
+              key={n}
+              aria-pressed={part === i}
+              onClick={() => go(i / 2)}
+            >
               {n} m
             </button>
           ))}
         </nav>
-        <button className={css.next} onClick={() => go(part === 2 ? 0 : (part + 1) / 2)}>
+        <button
+          data-testid="abyss-go"
+          className={css.next}
+          onClick={() => go(part === 2 ? 0 : (part + 1) / 2)}
+        >
           {part === 2 ? <ArrowUp /> : <ArrowDown />}
           {part === 2 ? 'Surface' : 'Descend'} / {Math.round(progress * 1000)} m
         </button>

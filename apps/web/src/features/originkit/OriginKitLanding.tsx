@@ -57,7 +57,7 @@ export function OriginKitLanding() {
     `${item.title} ${item.category}`.toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <main className={styles.container}>
+    <main data-testid="origin-kit-landing" className={styles.container}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <p className={styles.kicker}>A COLLECTION IN MOTION</p>
@@ -76,6 +76,7 @@ export function OriginKitLanding() {
           <label className={styles.search}>
             <span className="sr-only">Search motion experiments</span>
             <input
+              data-testid="origin-kit-landing-query"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

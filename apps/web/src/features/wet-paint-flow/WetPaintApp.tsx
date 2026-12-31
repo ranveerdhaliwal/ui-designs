@@ -26,9 +26,10 @@ export default function WetPaintApp() {
   }, []);
 
   return (
-    <main id="app">
+    <main data-testid="wet-paint-app" id="app">
       <div className="recipe-tools">
         <button
+          data-testid="wet-paint-app-download-blob"
           onClick={() =>
             downloadBlob(
               new Blob([JSON.stringify(readRecipe(), null, 2)], { type: 'application/json' }),
@@ -38,7 +39,9 @@ export default function WetPaintApp() {
         >
           Save recipe
         </button>
-        <button onClick={() => recipeFile.current?.click()}>Open recipe</button>
+        <button data-testid="wet-paint-app-open-recipe" onClick={() => recipeFile.current?.click()}>
+          Open recipe
+        </button>
         <input
           ref={recipeFile}
           type="file"
@@ -72,6 +75,7 @@ export default function WetPaintApp() {
             <output id="model-light-angle-output">-52°</output>
           </label>
           <input
+            data-testid="wet-paint-app-model-light-angle"
             id="model-light-angle"
             type="range"
             min="-180"
@@ -100,6 +104,7 @@ export default function WetPaintApp() {
             <span className="panel-kicker">Wet Paint Flow</span>
           </div>
           <button
+            data-testid="wet-paint-app-language-toggle"
             id="language-toggle"
             className="language-toggle"
             type="button"
@@ -117,6 +122,7 @@ export default function WetPaintApp() {
               <span id="growth-progress">等待生成</span>
             </div>
             <button
+              data-testid="wet-paint-app-replay-growth-button"
               id="replay-growth-button"
               className="accent compact-action"
               type="button"
@@ -134,6 +140,7 @@ export default function WetPaintApp() {
             </div>
             <div className="growth-scrubber-row">
               <button
+                data-testid="wet-paint-app-pause-button"
                 id="pause-button"
                 className="timeline-toggle"
                 type="button"
@@ -143,6 +150,7 @@ export default function WetPaintApp() {
                 暂停
               </button>
               <input
+                data-testid="wet-paint-app-growth-timeline"
                 id="growth-timeline"
                 type="range"
                 min="0"
@@ -166,6 +174,7 @@ export default function WetPaintApp() {
             </output>
           </div>
           <input
+            data-testid="wet-paint-app-source-upload"
             id="source-upload"
             className="visually-hidden={true}"
             type="file"
@@ -185,7 +194,11 @@ export default function WetPaintApp() {
               <strong data-i18n="defaultGeometry">默认几何体</strong>
               <label className="model-analysis-toggle" htmlFor="live-model-analysis">
                 <span data-i18n="liveStrokeFollow">实时笔触跟随</span>
-                <input id="live-model-analysis" type="checkbox" />
+                <input
+                  data-testid="wet-paint-app-live-model-analysis"
+                  id="live-model-analysis"
+                  type="checkbox"
+                />
                 <i aria-hidden="true"></i>
               </label>
             </div>
@@ -252,6 +265,7 @@ export default function WetPaintApp() {
                   title="自定义颜色"
                 >
                   <input
+                    data-testid="wet-paint-app-model-color-custom"
                     id="model-color-custom"
                     type="color"
                     defaultValue="#526d9d"
@@ -269,6 +283,7 @@ export default function WetPaintApp() {
             </div>
             <div className="model-view-actions" aria-label="模型显示">
               <button
+                data-testid="wet-paint-app-model-preview-button"
                 id="model-preview-button"
                 type="button"
                 aria-pressed="false"
@@ -277,6 +292,7 @@ export default function WetPaintApp() {
                 3D 预览
               </button>
               <button
+                data-testid="wet-paint-app-model-paint-button"
                 id="model-paint-button"
                 type="button"
                 aria-pressed="false"
@@ -300,6 +316,7 @@ export default function WetPaintApp() {
             <div className="scene-tour-bar">
               <span data-i18n="strokeMorph">作品间笔触变形</span>
               <button
+                data-testid="wet-paint-app-scene-tour-toggle"
                 id="scene-tour-toggle"
                 type="button"
                 aria-pressed="false"
@@ -319,6 +336,7 @@ export default function WetPaintApp() {
               正在使用内置场景
             </span>
             <button
+              data-testid="wet-paint-app-restore-scene-button"
               id="restore-scene-button"
               className="text-button"
               type="button"
@@ -338,7 +356,13 @@ export default function WetPaintApp() {
           </div>
           <div className="layer-tabs" role="radiogroup" aria-label="画面显示">
             <label>
-              <input type="radio" name="layer-mode" defaultValue="5" defaultChecked />
+              <input
+                data-testid="wet-paint-app-layer-mode"
+                type="radio"
+                name="layer-mode"
+                defaultValue="5"
+                defaultChecked
+              />
               <span className="layer-choice brush-choice">
                 <i aria-hidden="true"></i>
                 <strong data-i18n="brushOnly">纯笔触</strong>
@@ -346,7 +370,12 @@ export default function WetPaintApp() {
               </span>
             </label>
             <label>
-              <input type="radio" name="layer-mode" defaultValue="3" />
+              <input
+                data-testid="wet-paint-app-layer-mode"
+                type="radio"
+                name="layer-mode"
+                defaultValue="3"
+              />
               <span className="layer-choice original-choice">
                 <i aria-hidden="true"></i>
                 <strong id="source-preview-label" data-i18n="original">
@@ -358,7 +387,12 @@ export default function WetPaintApp() {
               </span>
             </label>
             <label>
-              <input type="radio" name="layer-mode" defaultValue="0" />
+              <input
+                data-testid="wet-paint-app-layer-mode"
+                type="radio"
+                name="layer-mode"
+                defaultValue="0"
+              />
               <span className="layer-choice blend-choice">
                 <i aria-hidden="true"></i>
                 <strong data-i18n="brushAndOriginal">笔触＋原图</strong>
@@ -366,7 +400,12 @@ export default function WetPaintApp() {
               </span>
             </label>
             <label>
-              <input type="radio" name="layer-mode" defaultValue="1" />
+              <input
+                data-testid="wet-paint-app-layer-mode"
+                type="radio"
+                name="layer-mode"
+                defaultValue="1"
+              />
               <span className="layer-choice flow-choice">
                 <i aria-hidden="true"></i>
                 <strong data-i18n="flowSketch">流场手稿</strong>
@@ -416,7 +455,7 @@ export default function WetPaintApp() {
           </div>
           <label className="quality-row quality-row-primary" htmlFor="quality-mode">
             <span data-i18n="previewQuality">预览清晰度</span>
-            <select id="quality-mode" defaultValue="high">
+            <select data-testid="wet-paint-app-quality-mode" id="quality-mode" defaultValue="high">
               <option value="balanced" data-i18n="qualityBalanced">
                 流畅
               </option>
@@ -515,6 +554,7 @@ export default function WetPaintApp() {
             <div className="export-actions">
               <div className="export-action">
                 <button
+                  data-testid="wet-paint-app-export-button"
                   id="export-button"
                   className="export-button export-action-button"
                   type="button"
@@ -525,6 +565,7 @@ export default function WetPaintApp() {
               </div>
               <div className="export-action">
                 <button
+                  data-testid="wet-paint-app-video-export-button"
                   id="video-export-button"
                   className="export-button export-action-button"
                   type="button"

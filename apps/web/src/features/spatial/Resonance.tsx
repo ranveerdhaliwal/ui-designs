@@ -11,7 +11,11 @@ export function Resonance() {
   const [mode, setMode] = useState<SculptureMode>('wave'),
     [energy, setEnergy] = useState(55);
   return (
-    <main className={`${styles.page} ${styles.resonance}`} data-spatial-page="resonance">
+    <main
+      data-testid="resonance"
+      className={`${styles.page} ${styles.resonance}`}
+      data-spatial-page="resonance"
+    >
       <SpatialHeader brand="R / RESONANCE" edition="A KINETIC EXHIBITION">
         <span className={styles.headerTag}>625 PARTS. ONE MOVEMENT.</span>
       </SpatialHeader>

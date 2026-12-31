@@ -15,6 +15,7 @@ export function UserCursor() {
 
   return (
     <div
+      data-testid="user-cursor"
       style={{
         width: '100%',
         height: '100%',

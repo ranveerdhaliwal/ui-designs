@@ -42,7 +42,7 @@ export function ResponsiveLanding() {
     setTasks = history.set;
   const data = steps[step]!;
   return (
-    <main className={styles.page}>
+    <main data-testid="responsive-landing" className={styles.page}>
       <div className={styles.intro}>
         <span>TIME, WELL SPENT</span>
         <h1>
@@ -94,13 +94,18 @@ export function ResponsiveLanding() {
                 Add a priority
               </label>
               <input
+                data-testid="responsive-landing-new-task"
                 id="new-task"
                 maxLength={100}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="One thing for today…"
               />
-              <button aria-label="Add priority" disabled={!draft.trim()}>
+              <button
+                data-testid="responsive-landing-add-priority"
+                aria-label="Add priority"
+                disabled={!draft.trim()}
+              >
                 <Plus size={18} />
               </button>
             </form>
@@ -114,6 +119,7 @@ export function ResponsiveLanding() {
               {tasks.map((task) => (
                 <li key={task.id}>
                   <button
+                    data-testid="responsive-landing-set-tasks"
                     aria-label={`Mark ${task.text} ${task.done ? 'incomplete' : 'complete'}`}
                     aria-pressed={task.done}
                     onClick={() =>
@@ -124,6 +130,7 @@ export function ResponsiveLanding() {
                   </button>
                   <span className={task.done ? styles.done : undefined}>{task.text}</span>
                   <button
+                    data-testid="responsive-landing-set-tasks"
                     aria-label={`Remove ${task.text}`}
                     onClick={() => setTasks(tasks.filter((t) => t.id !== task.id))}
                   >
@@ -153,6 +160,7 @@ export function ResponsiveLanding() {
             <p>{data.text}</p>
             <div className={styles.navigation}>
               <button
+                data-testid="responsive-landing-previous-introduction"
                 aria-label="Previous introduction"
                 disabled={step === 0}
                 onClick={() => setStep(step - 1)}
@@ -162,6 +170,7 @@ export function ResponsiveLanding() {
               <div role="group" aria-label="Onboarding step">
                 {steps.map((_, i) => (
                   <button
+                    data-testid="responsive-landing-set-step"
                     key={i}
                     aria-label={`Go to step ${i + 1}`}
                     aria-pressed={i === step}

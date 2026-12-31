@@ -26,7 +26,7 @@ export function VeloscopeLanding() {
   const [node, setNode] = useState(0);
   const active = regions[region];
   return (
-    <div className={styles.container}>
+    <div data-testid="veloscope-landing" className={styles.container}>
       <section
         className={styles.hero}
         style={{ backgroundImage: `url(${getAssetUrl('/assets/veloscope_hero_bg.webp')})` }}
@@ -75,7 +75,12 @@ export function VeloscopeLanding() {
         </div>
         <div className={styles.tabs}>
           {regions.map((r, i) => (
-            <button key={r.name} aria-pressed={region === i} onClick={() => setRegion(i)}>
+            <button
+              data-testid="veloscope-landing-set-region"
+              key={r.name}
+              aria-pressed={region === i}
+              onClick={() => setRegion(i)}
+            >
               {r.name}
             </button>
           ))}
@@ -130,7 +135,12 @@ export function VeloscopeLanding() {
         <div className={styles.nodeInspector}>
           <div role="group" aria-label="Inspect network node">
             {active.nodes.map((n, i) => (
-              <button key={n} aria-pressed={node === i} onClick={() => setNode(i)}>
+              <button
+                data-testid="veloscope-landing-set-node"
+                key={n}
+                aria-pressed={node === i}
+                onClick={() => setNode(i)}
+              >
                 {n}
                 <ArrowUpRight size={14} />
               </button>

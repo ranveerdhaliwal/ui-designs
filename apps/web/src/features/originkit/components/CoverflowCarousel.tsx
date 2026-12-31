@@ -7,6 +7,7 @@ export function CoverflowCarousel() {
 
   return (
     <div
+      data-testid="coverflow-carousel"
       style={{
         width: '100%',
         height: '100%',

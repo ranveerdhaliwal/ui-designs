@@ -112,6 +112,7 @@ function ParticleScene({ tension, ...props }: SceneProps & { tension: number }) 
   });
   return (
     <canvas
+      data-testid="particle-scene"
       ref={canvas}
       role="img"
       aria-label="Three thousand particles morphing from the word FORM into flowing fabric and a twisting architectural tower"
@@ -140,6 +141,7 @@ export function Metamorphosis() {
         <label>
           FABRIC TENSION <span>{tension}%</span>
           <input
+            data-testid="metamorphosis-fabric-tension"
             aria-label="Fabric tension"
             type="range"
             min="10"

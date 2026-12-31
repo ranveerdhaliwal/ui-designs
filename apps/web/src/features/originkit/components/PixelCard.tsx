@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 export function PixelCard() {
   return (
     <div
+      data-testid="pixel-card"
       style={{
         width: '100%',
         height: '100%',

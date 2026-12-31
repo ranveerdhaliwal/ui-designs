@@ -142,7 +142,11 @@ export function CastleBrutalistWaitlist({
   };
 
   return (
-    <div className={`${styles.container} ${className || ''}`} style={style}>
+    <div
+      data-testid="castle-brutalist-waitlist"
+      className={`${styles.container} ${className || ''}`}
+      style={style}
+    >
       {/* Left Editorial Content */}
       <div className={styles.leftColumn}>
         <div className={styles.brandLogo}>
@@ -171,6 +175,7 @@ export function CastleBrutalistWaitlist({
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.inputWrapper}>
                 <input
+                  data-testid="castle-brutalist-waitlist-email-address"
                   type="email"
                   aria-label="Email address"
                   autoComplete="email"
@@ -182,7 +187,12 @@ export function CastleBrutalistWaitlist({
                   required
                 />
               </div>
-              <button type="submit" className={styles.submitBtn} disabled={status === 'loading'}>
+              <button
+                data-testid="castle-brutalist-waitlist-button"
+                type="submit"
+                className={styles.submitBtn}
+                disabled={status === 'loading'}
+              >
                 {status === 'loading' ? 'Joining...' : buttonText}
                 {status !== 'loading' && <ArrowRight size={15} />}
               </button>

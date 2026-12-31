@@ -16,6 +16,7 @@ export function SegmentedControl<T extends string>({
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div
+      data-testid="segmented-control"
       ref={ref}
       className={`${styles.group} ${className}`}
       role="group"
@@ -39,6 +40,7 @@ export function SegmentedControl<T extends string>({
     >
       {options.map((option) => (
         <button
+          data-testid="segmented-control-on-change"
           type="button"
           key={option.value}
           aria-pressed={value === option.value}

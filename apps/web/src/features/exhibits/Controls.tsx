@@ -13,9 +13,14 @@ export function Options({
   change: (n: number) => void;
 }) {
   return (
-    <div className={css.options} role="group" aria-label={label}>
+    <div data-testid="options" className={css.options} role="group" aria-label={label}>
       {items.map((item, i) => (
-        <button key={item} aria-pressed={value === i} onClick={() => change(i)}>
+        <button
+          data-testid="options-change"
+          key={item}
+          aria-pressed={value === i}
+          onClick={() => change(i)}
+        >
           {item}
         </button>
       ))}
@@ -40,13 +45,14 @@ export function Dial({
   step?: number;
 }) {
   return (
-    <label className={css.dial}>
+    <label data-testid="dial" className={css.dial}>
       <span>{label}</span>
       <span aria-hidden>
         {value}
         {unit}
       </span>
       <input
+        data-testid="dial-value"
         type="range"
         min={min}
         max={max}

@@ -5,6 +5,7 @@ export function SpiralImages() {
 
   return (
     <div
+      data-testid="spiral-images"
       style={{
         width: '100%',
         height: '100%',

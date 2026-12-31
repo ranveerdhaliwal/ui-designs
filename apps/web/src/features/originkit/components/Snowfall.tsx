@@ -5,6 +5,7 @@ export function Snowfall() {
 
   return (
     <div
+      data-testid="snowfall"
       style={{
         width: '100%',
         height: '100%',

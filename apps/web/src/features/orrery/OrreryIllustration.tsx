@@ -53,6 +53,7 @@ export function OrreryIllustration({
   const sunScale = useTransform(progress, (p) => 1 - sceneAt(p).connect * 0.64);
   return (
     <svg
+      data-testid="orrery-illustration"
       ref={svgRef}
       className={styles.illustration}
       viewBox="0 0 1000 1000"

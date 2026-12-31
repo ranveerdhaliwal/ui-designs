@@ -19,6 +19,7 @@ export function ClickEffects() {
 
   return (
     <div
+      data-testid="click-effects"
       onClick={handleClick}
       style={{
         width: '100%',

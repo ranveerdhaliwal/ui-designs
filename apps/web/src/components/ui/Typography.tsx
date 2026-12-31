@@ -7,7 +7,7 @@ export const AgenticSerif: React.FC<{
   children?: React.ReactNode;
 }> = ({ className = '', style, children }) => {
   return (
-    <h1 className={`${styles.agenticSerif} ${className}`} style={style}>
+    <h1 data-testid="agentic-serif" className={`${styles.agenticSerif} ${className}`} style={style}>
       {children}
     </h1>
   );
@@ -19,7 +19,7 @@ export const AgenticSans: React.FC<{
   children?: React.ReactNode;
 }> = ({ className = '', style, children }) => {
   return (
-    <p className={`${styles.agenticSans} ${className}`} style={style}>
+    <p data-testid="agentic-sans" className={`${styles.agenticSans} ${className}`} style={style}>
       {children}
     </p>
   );

@@ -15,7 +15,11 @@ export const Accordion: React.FC<AccordionProps> = ({
   className = '',
 }) => {
   return (
-    <details className={`${styles.accordion} ${className}`} open={defaultOpen}>
+    <details
+      data-testid="accordion"
+      className={`${styles.accordion} ${className}`}
+      open={defaultOpen}
+    >
       <summary className={styles.summary}>
         {title}
         <span className={styles.icon}>▼</span>

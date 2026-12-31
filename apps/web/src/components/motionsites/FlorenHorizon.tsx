@@ -135,6 +135,7 @@ export function FlorenHorizon({
 
   return (
     <div
+      data-testid="floren-horizon"
       className={`${styles.container} ${className || ''}`}
       style={style}
       onMouseMove={handleContainerMouseMove}
@@ -245,6 +246,7 @@ export function FlorenHorizon({
             ) : (
               <form className={styles.newsletterForm} onSubmit={handleSubmit}>
                 <input
+                  data-testid="floren-horizon-email-address"
                   type="email"
                   aria-label="Email address"
                   autoComplete="email"
@@ -256,6 +258,7 @@ export function FlorenHorizon({
                   required
                 />
                 <button
+                  data-testid="floren-horizon-submit-newsletter"
                   type="submit"
                   className={styles.arrowBtn}
                   disabled={status === 'loading'}

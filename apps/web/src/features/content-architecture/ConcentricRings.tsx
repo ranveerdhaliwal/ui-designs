@@ -78,7 +78,7 @@ export function ConcentricRings() {
   });
 
   return (
-    <div className={styles.container}>
+    <div data-testid="concentric-rings" className={styles.container}>
       <svg viewBox="0 0 1000 1000" className={styles.svg}>
         {rings}
       </svg>

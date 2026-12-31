@@ -27,6 +27,7 @@ const stars = Array.from({ length: 190 }, (_, i) => {
 export function Sky({ slot, target }: { slot: number; target: number }) {
   return (
     <svg
+      data-testid="sky"
       viewBox="76 0 448 400"
       role="img"
       aria-label={'Fictional sky at ' + clock(slot) + ', tracking ' + targets[target].name}
