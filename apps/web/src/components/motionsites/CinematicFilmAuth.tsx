@@ -115,7 +115,11 @@ export function CinematicFilmAuth({
   }, [showBokehAnimation]);
 
   return (
-    <div className={`${styles.container} ${className || ''}`} style={style}>
+    <div
+      data-testid="cinematic-film-auth"
+      className={`${styles.container} ${className || ''}`}
+      style={style}
+    >
       {/* 1. Left Auth Card */}
       <div className={styles.leftColumn}>
         <div className={styles.cardContent}>
@@ -168,6 +172,7 @@ export function CinematicFilmAuth({
                 <label className={styles.label}>Email Address</label>
                 <div className={styles.inputWrapper}>
                   <input
+                    data-testid="cinematic-film-auth-email-address"
                     type="email"
                     aria-label="Email address"
                     autoComplete="email"
@@ -185,6 +190,7 @@ export function CinematicFilmAuth({
                 <label className={styles.label}>Password</label>
                 <div className={styles.inputWrapper}>
                   <input
+                    data-testid="cinematic-film-auth-password"
                     type={showPassword ? 'text' : 'password'}
                     aria-label="Password"
                     minLength={8}
@@ -197,6 +203,7 @@ export function CinematicFilmAuth({
                     disabled={status === 'loading'}
                   />
                   <button
+                    data-testid="cinematic-film-auth-set-show-password"
                     type="button"
                     className={styles.eyeBtn}
                     onClick={() => setShowPassword(!showPassword)}

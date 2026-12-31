@@ -125,7 +125,7 @@ export function Shadowplay() {
     [spread, scatter] = useState(100),
     [paper, tint] = useState(0);
   return (
-    <main className={css.page}>
+    <main data-testid="shadowplay" className={css.page}>
       <header>
         <h1>
           Shadowplay<span>.</span>
@@ -156,6 +156,7 @@ export function Shadowplay() {
           />
           {index === 2 && (
             <input
+              data-testid="shadowplay-shadow-text"
               aria-label="Shadow text"
               value={text}
               maxLength={5}
@@ -178,6 +179,7 @@ export function Shadowplay() {
           />
         </section>
         <button
+          data-testid="shadowplay-button"
           onClick={() => {
             steer(45);
             scatter(100);

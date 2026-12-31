@@ -107,12 +107,17 @@ export function BotlabApp() {
   };
 
   return (
-    <div className={styles.container} data-theme={theme ?? (sysDark ? 'dark' : 'light')}>
+    <div
+      data-testid="botlab-app"
+      className={styles.container}
+      data-theme={theme ?? (sysDark ? 'dark' : 'light')}
+    >
       <div className={styles.wrapper}>
         {/* Header */}
         <header className={styles.header}>
           <h1 className={styles.title}>botlab</h1>
           <button
+            data-testid="botlab-app-set-theme"
             className={styles.themeBtn}
             onClick={() => setTheme(theme === null ? 'light' : theme === 'light' ? 'dark' : null)}
           >
@@ -128,6 +133,7 @@ export function BotlabApp() {
         {/* Navigation Tabs */}
         <nav className={styles.tabs}>
           <button
+            data-testid="botlab-app-set-active-tab"
             className={`${styles.tabBtn} ${activeTab === 'constructor' ? styles.activeTab : ''}`}
             aria-pressed={activeTab === 'constructor'}
             onClick={() => setActiveTab('constructor')}
@@ -135,6 +141,7 @@ export function BotlabApp() {
             ✦ mascot constructor
           </button>
           <button
+            data-testid="botlab-app-set-active-tab"
             className={`${styles.tabBtn} ${activeTab === 'studio' ? styles.activeTab : ''}`}
             aria-pressed={activeTab === 'studio'}
             onClick={() => setActiveTab('studio')}
@@ -146,10 +153,15 @@ export function BotlabApp() {
         {activeTab === 'constructor' && (
           <div className={styles.projectBar}>
             <EditorToolbar {...history} reset={() => history.set(initialProject)} />
-            <button className={styles.actionBtn} onClick={() => importRef.current?.click()}>
+            <button
+              data-testid="botlab-app-open-project"
+              className={styles.actionBtn}
+              onClick={() => importRef.current?.click()}
+            >
               Open project
             </button>
             <input
+              data-testid="botlab-app-import-bot-lab-project"
               ref={importRef}
               aria-label="Import BotLab project"
               type="file"
@@ -201,6 +213,7 @@ export function BotlabApp() {
               <div className={styles.zoomRow}>
                 {[0.25, 0.5, 1, 1.5].map((z) => (
                   <button
+                    data-testid="botlab-app-set-zoom"
                     key={z}
                     onClick={() => setZoom(z)}
                     className={`${styles.zoomBtn} ${z === zoom ? styles.activeZoom : ''}`}
@@ -212,6 +225,7 @@ export function BotlabApp() {
 
               <div className={styles.timeline}>
                 <button
+                  data-testid="botlab-app-set-paused"
                   className={styles.actionBtn}
                   aria-pressed={paused}
                   onClick={() => setPaused(!paused)}
@@ -221,6 +235,7 @@ export function BotlabApp() {
                 <label>
                   Idle timeline
                   <input
+                    data-testid="botlab-app-input"
                     type="range"
                     min="0"
                     max={Math.max(1, total(IDLES[current.idle]!.frames) - 1)}
@@ -235,6 +250,7 @@ export function BotlabApp() {
               {/* Action Buttons */}
               <div className={styles.actionRow}>
                 <button
+                  data-testid="botlab-app-hologram-sticker"
                   className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
                   onClick={() => {
                     primeMotionPermission();
@@ -244,6 +260,7 @@ export function BotlabApp() {
                   hologram sticker
                 </button>
                 <button
+                  data-testid="botlab-app-randomize"
                   className={styles.actionBtn}
                   onClick={() => {
                     loadBot(randomBot());
@@ -252,6 +269,7 @@ export function BotlabApp() {
                   randomize
                 </button>
                 <button
+                  data-testid="botlab-app-persist"
                   className={styles.actionBtn}
                   disabled={saved.length >= 100 && savedIdx < 0}
                   title={savedIdx >= 0 ? 'remove from saved' : 'save to collection'}
@@ -269,6 +287,7 @@ export function BotlabApp() {
                 {/* Export Dropdown */}
                 <div ref={exportRef} style={{ position: 'relative' }}>
                   <button
+                    data-testid="botlab-app-set-menu-open"
                     className={styles.actionBtn}
                     aria-expanded={menuOpen}
                     onClick={() => setMenuOpen(!menuOpen)}
@@ -294,6 +313,7 @@ export function BotlabApp() {
                       }}
                     >
                       <button
+                        data-testid="botlab-app-png-sprite"
                         style={{
                           background: 'transparent',
                           border: 'none',
@@ -311,6 +331,7 @@ export function BotlabApp() {
                         PNG sprite
                       </button>
                       <button
+                        data-testid="botlab-app-animated-gif"
                         style={{
                           background: 'transparent',
                           border: 'none',
@@ -328,6 +349,7 @@ export function BotlabApp() {
                         animated GIF
                       </button>
                       <button
+                        data-testid="botlab-app-project-json"
                         className={styles.actionBtn}
                         onClick={() => {
                           downloadBlob(
@@ -342,6 +364,7 @@ export function BotlabApp() {
                         Project JSON
                       </button>
                       <button
+                        data-testid="botlab-app-sprite-sheet"
                         className={styles.actionBtn}
                         onClick={async () => {
                           try {
@@ -427,6 +450,7 @@ export function BotlabApp() {
                 <div className={styles.chipsScroll}>
                   {INTROS.map((v, idx) => (
                     <button
+                      data-testid="botlab-app-set-current"
                       key={v.name}
                       aria-pressed={current.intro === idx}
                       className={`${styles.chipBtn} ${current.intro === idx ? styles.activeChip : ''}`}
@@ -443,6 +467,7 @@ export function BotlabApp() {
                 <div className={styles.chipsScroll}>
                   {IDLES.map((v, idx) => (
                     <button
+                      data-testid="botlab-app-set-current"
                       key={v.name}
                       aria-pressed={current.idle === idx}
                       className={`${styles.chipBtn} ${current.idle === idx ? styles.activeChip : ''}`}
@@ -462,6 +487,7 @@ export function BotlabApp() {
                     const isSelected = current.palette === idx;
                     return (
                       <button
+                        data-testid="botlab-app-set-current"
                         key={p.name}
                         aria-pressed={isSelected}
                         className={`${styles.chipBtn} ${isSelected ? styles.activeChip : ''}`}
@@ -536,6 +562,7 @@ export function BotlabApp() {
           <div className={styles.contactSheetHeader}>
             <h2 style={{ fontSize: '1.1rem', margin: 0 }}>contact sheet</h2>
             <button
+              data-testid="botlab-app-set-sheet"
               className={styles.themeBtn}
               onClick={() => setSheet(Array.from({ length: 16 }, randomBot))}
             >

@@ -12,6 +12,7 @@ export function TextMorph() {
 
   return (
     <div
+      data-testid="text-morph"
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}
     >
       <AnimatePresence mode="wait">

@@ -16,6 +16,7 @@ export const LiquidDistortion: React.FC<LiquidDistortionProps> = ({
 
   return (
     <div
+      data-testid="liquid-distortion"
       className={className}
       style={{ filter: isHovered ? `url(#${filterId})` : 'none' }}
       onPointerDown={() => setIsHovered(true)}

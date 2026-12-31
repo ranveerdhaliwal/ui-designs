@@ -320,10 +320,10 @@ export function Apartment() {
     }
   }
   return (
-    <main className={css.home} data-night={night}>
+    <main data-testid="apartment" className={css.home} data-night={night}>
       <header>
         <b>Maison 04</b>
-        <button aria-pressed={night} onClick={() => light(!night)}>
+        <button data-testid="apartment-light" aria-pressed={night} onClick={() => light(!night)}>
           {night ? <Moon size={17} /> : <Sun size={17} />}
           {night ? 'Night' : 'Daylight'}
         </button>
@@ -338,7 +338,12 @@ export function Apartment() {
           </h1>
           <nav aria-label="Rooms">
             {rooms.map((r, i) => (
-              <button key={r} aria-pressed={room === i} onClick={() => pick(i)}>
+              <button
+                data-testid="apartment-pick"
+                key={r}
+                aria-pressed={room === i}
+                onClick={() => pick(i)}
+              >
                 <small>0{i}</small>
                 {r}
               </button>
@@ -346,7 +351,11 @@ export function Apartment() {
           </nav>
           {room > 0 && (
             <div className={css.actions}>
-              <button onClick={() => open(!drawer)} aria-expanded={drawer}>
+              <button
+                data-testid="apartment-open"
+                onClick={() => open(!drawer)}
+                aria-expanded={drawer}
+              >
                 {drawer ? 'Close' : 'Open'} project drawer
               </button>
               {drawer && (
@@ -371,7 +380,7 @@ export function Apartment() {
         <span>
           <MoveHorizontal size={18} /> Drag to turn · Tap a room to enter
         </span>
-        <button aria-pressed={walls} onClick={() => show(!walls)}>
+        <button data-testid="apartment-show" aria-pressed={walls} onClick={() => show(!walls)}>
           {walls ? 'Remove' : 'Restore'} walls
         </button>
       </footer>

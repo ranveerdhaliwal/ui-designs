@@ -43,6 +43,7 @@ export function Dialog({
   }, [open]);
   return createPortal(
     <dialog
+      data-testid="dialog"
       ref={ref}
       aria-labelledby={id}
       aria-describedby={description ? `${id}-description` : undefined}
@@ -71,6 +72,7 @@ export function Dialog({
           {description && <p id={`${id}-description`}>{description}</p>}
         </div>
         <button
+          data-testid="dialog-close-dialog"
           type="button"
           aria-label="Close dialog"
           className={styles.close}

@@ -52,7 +52,7 @@ function Scene({ scene, index }: { scene: (typeof scenes)[number]; index: number
   const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1.05, 1.15]);
   return (
-    <section id={`world-${scene.id}`} ref={ref} className={styles.scene}>
+    <section data-testid="scene" id={`world-${scene.id}`} ref={ref} className={styles.scene}>
       <motion.img
         src={getAssetUrl(scene.image)}
         alt=""
@@ -112,7 +112,7 @@ export function ScrollWorldLanding() {
     };
   }, []);
   return (
-    <main className={styles.container}>
+    <main data-testid="scroll-world-landing" className={styles.container}>
       <nav className={styles.chapterNav} aria-label="Journey chapters">
         {scenes.map((s, i) => (
           <SectionLink

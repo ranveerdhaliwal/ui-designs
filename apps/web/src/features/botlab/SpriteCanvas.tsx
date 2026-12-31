@@ -66,6 +66,7 @@ export function SpriteCanvas({
 
   return (
     <canvas
+      data-testid="sprite-canvas"
       ref={ref}
       role="img"
       aria-label="Pixel robot preview"

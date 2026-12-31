@@ -23,6 +23,7 @@ export function ImageRipple() {
 
   return (
     <button
+      data-testid="image-ripple"
       type="button"
       aria-label="Create an image ripple"
       onClick={handleImageClick}

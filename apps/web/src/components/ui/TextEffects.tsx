@@ -51,7 +51,7 @@ export function ScrambleText({
     return () => clearInterval(timer);
   }, [text, speed, scrambleCharacters, reduced]);
   return (
-    <span className={className} style={style}>
+    <span data-testid="scramble-text" className={className} style={style}>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>

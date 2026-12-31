@@ -26,7 +26,7 @@ export function EffectsLabLanding() {
     }
   }
   return (
-    <main className={styles.container}>
+    <main data-testid="effects-lab-landing" className={styles.container}>
       <header className={styles.header}>
         <span>TYPE LABORATORY</span>
         <p>An experiment in controlled disorder.</p>
@@ -45,6 +45,7 @@ export function EffectsLabLanding() {
         <div>
           <label htmlFor="type-text">Your words</label>
           <input
+            data-testid="effects-lab-landing-type-text"
             id="type-text"
             maxLength={60}
             value={text}
@@ -53,7 +54,7 @@ export function EffectsLabLanding() {
           />
           <div className={styles.presets}>
             {['MAKE SOMETHING MOVE', 'HELLO, POSSIBILITY.', 'FORM FOLLOWS FEELING'].map((t) => (
-              <button key={t} onClick={() => setText(t)}>
+              <button data-testid="effects-lab-landing-set-text" key={t} onClick={() => setText(t)}>
                 {t.toLowerCase()}
               </button>
             ))}
@@ -69,10 +70,18 @@ export function EffectsLabLanding() {
             formatValue={(v) => `${v} ms`}
           />
           <div className={styles.fonts} role="group" aria-label="Typeface">
-            <button aria-pressed={font === 'mono'} onClick={() => setFont('mono')}>
+            <button
+              data-testid="effects-lab-landing-set-font"
+              aria-pressed={font === 'mono'}
+              onClick={() => setFont('mono')}
+            >
               Monospace
             </button>
-            <button aria-pressed={font === 'sans'} onClick={() => setFont('sans')}>
+            <button
+              data-testid="effects-lab-landing-set-font"
+              aria-pressed={font === 'sans'}
+              onClick={() => setFont('sans')}
+            >
               Sans serif
             </button>
           </div>
@@ -84,10 +93,13 @@ export function EffectsLabLanding() {
             canUndo={history.canUndo}
             canRedo={history.canRedo}
           />
-          <button onClick={() => setReplay((v) => v + 1)}>
+          <button
+            data-testid="effects-lab-landing-set-replay"
+            onClick={() => setReplay((v) => v + 1)}
+          >
             <RotateCcw size={15} /> Replay
           </button>
-          <button onClick={copy}>
+          <button data-testid="effects-lab-landing-copy" onClick={copy}>
             <Copy size={15} /> Copy usage
           </button>
         </div>

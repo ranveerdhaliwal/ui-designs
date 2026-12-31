@@ -9,7 +9,7 @@ export function ProgressScreen({ state }: { state: WellnessState }) {
     return d;
   });
   return (
-    <section className={styles.container}>
+    <section data-testid="progress-screen" className={styles.container}>
       <span className={styles.eyebrow}>YOUR OWN PACE</span>
       <h1>
         Small steps

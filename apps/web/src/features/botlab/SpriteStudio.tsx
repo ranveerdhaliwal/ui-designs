@@ -67,7 +67,7 @@ export function SpriteStudio({
     }, stroke.current ?? undefined);
   };
   return (
-    <section className={styles.studio} aria-label="Pixel editor">
+    <section data-testid="sprite-studio" className={styles.studio} aria-label="Pixel editor">
       <div className={styles.editor}>
         <div className={styles.top}>
           <div>
@@ -77,6 +77,7 @@ export function SpriteStudio({
           <label>
             Layer
             <select
+              data-testid="sprite-studio-slot"
               value={slot}
               onChange={(e) => {
                 const s = e.target.value as Slot;
@@ -119,6 +120,7 @@ export function SpriteStudio({
               const i = y * 16 + x;
               return (
                 <button
+                  data-testid="sprite-studio-button"
                   key={i}
                   tabIndex={cursor === i ? 0 : -1}
                   aria-label={`Pixel ${x + 1}, ${y + 1}: ${c === '.' ? 'transparent' : c}`}
@@ -172,6 +174,7 @@ export function SpriteStudio({
         <div className={styles.swatches} role="group" aria-label="Pixel colors">
           {Object.entries(colors).map(([c, value]) => (
             <button
+              data-testid="sprite-studio-set-color"
               key={c}
               aria-label={`Color ${c === '.' ? 'transparent' : c}`}
               aria-pressed={color === c}
@@ -183,14 +186,25 @@ export function SpriteStudio({
           ))}
         </div>
         <label className={styles.check}>
-          <input type="checkbox" checked={mirror} onChange={(e) => setMirror(e.target.checked)} />
+          <input
+            data-testid="sprite-studio-input"
+            type="checkbox"
+            checked={mirror}
+            onChange={(e) => setMirror(e.target.checked)}
+          />
           Mirror pencil strokes
         </label>
         <label>
           Part name
-          <input value={name} maxLength={64} onChange={(e) => setName(e.target.value)} />
+          <input
+            data-testid="sprite-studio-name"
+            value={name}
+            maxLength={64}
+            onChange={(e) => setName(e.target.value)}
+          />
         </label>
         <button
+          data-testid="sprite-studio-on-apply-custom-part"
           className={styles.apply}
           disabled={!name.trim()}
           onClick={() => onApplyCustomPart(slot, { name: name.trim(), grid })}

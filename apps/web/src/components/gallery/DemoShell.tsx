@@ -16,6 +16,7 @@ export function DemoShell() {
   return (
     <>
       <a
+        data-testid="demo-shell"
         className="skip-link"
         href="#demo-content"
         onClick={(event) => {
@@ -57,10 +58,10 @@ export function DemoShell() {
 }
 export function RouteError({ reset }: { reset?: () => void }) {
   return (
-    <main className="route-message">
+    <main data-testid="route-error" className="route-message">
       <h1>This study couldn’t open.</h1>
       <p>Try again, or explore another design.</p>
-      <button type="button" onClick={reset}>
+      <button data-testid="route-error-reset" type="button" onClick={reset}>
         Try again
       </button>
       <Link to="/">Return to gallery</Link>
@@ -69,7 +70,7 @@ export function RouteError({ reset }: { reset?: () => void }) {
 }
 export function RouteNotFound() {
   return (
-    <main className="route-message">
+    <main data-testid="route-not-found" className="route-message">
       <h1>That study isn’t in the collection.</h1>
       <Link to="/">Browse all designs</Link>
     </main>

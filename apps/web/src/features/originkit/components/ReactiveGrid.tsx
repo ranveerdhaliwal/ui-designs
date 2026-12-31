@@ -8,6 +8,7 @@ export function ReactiveGrid() {
 
   return (
     <div
+      data-testid="reactive-grid"
       style={{
         display: 'grid',
         gridTemplateColumns: `repeat(${cols}, 1fr)`,

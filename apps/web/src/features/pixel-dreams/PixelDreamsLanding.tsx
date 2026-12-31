@@ -22,10 +22,14 @@ const images = [
 export function PixelDreamsLanding() {
   const [crt, setCrt] = useState(true);
   return (
-    <main className={styles.container}>
+    <main data-testid="pixel-dreams-landing" className={styles.container}>
       <header className={styles.header}>
         <span>PD / DIGITAL COLLECTION</span>
-        <button aria-pressed={crt} onClick={() => setCrt(!crt)}>
+        <button
+          data-testid="pixel-dreams-landing-set-crt"
+          aria-pressed={crt}
+          onClick={() => setCrt(!crt)}
+        >
           CRT texture {crt ? 'on' : 'off'}
         </button>
       </header>

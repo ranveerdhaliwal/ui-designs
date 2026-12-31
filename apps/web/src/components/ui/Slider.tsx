@@ -30,7 +30,7 @@ export const Slider: React.FC<SliderProps> = ({
   const generatedId = useId();
   const id = providedId ?? generatedId;
   return (
-    <div className={`${styles.sliderContainer} ${className}`}>
+    <div data-testid="slider" className={`${styles.sliderContainer} ${className}`}>
       <div className={styles.header}>
         <label className={styles.label} htmlFor={id}>
           {label}
@@ -38,6 +38,7 @@ export const Slider: React.FC<SliderProps> = ({
         <output className={styles.value}>{formatValue ? formatValue(value) : value}</output>
       </div>
       <input
+        data-testid="slider-value"
         id={id}
         type="range"
         aria-valuetext={formatValue?.(value)}

@@ -29,7 +29,7 @@ export function LoomRoom() {
   }
 
   return (
-    <main className={styles.room}>
+    <main data-testid="loom-room" className={styles.room}>
       <header className={styles.heading}>
         <div>
           <p className={styles.kicker}>Four-shaft textile workshop</p>
@@ -63,6 +63,7 @@ export function LoomRoom() {
             <div className={styles.options}>
               {(Object.keys(drafts) as Weave[]).map((name) => (
                 <button
+                  data-testid="loom-room-button"
                   key={name}
                   aria-pressed={weave === name && !modified}
                   onClick={() => {
@@ -79,7 +80,12 @@ export function LoomRoom() {
             <legend>Yarn palette</legend>
             <div className={styles.palettes}>
               {(Object.keys(yarns) as Dye[]).map((name) => (
-                <button key={name} aria-pressed={dye === name} onClick={() => setDye(name)}>
+                <button
+                  data-testid="loom-room-set-dye"
+                  key={name}
+                  aria-pressed={dye === name}
+                  onClick={() => setDye(name)}
+                >
                   <span className={styles.chip} aria-hidden="true">
                     {yarns[name].map((color) => (
                       <i key={color} style={{ background: color }} />
@@ -105,6 +111,7 @@ export function LoomRoom() {
                   <span aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                   {[0, 1, 2, 3].map((j) => (
                     <button
+                      data-testid="loom-room-set-rows"
                       key={j}
                       aria-label={`Treadle ${String.fromCharCode(65 + i)}, shaft ${j + 1}`}
                       aria-pressed={Boolean(row & (1 << j))}
@@ -119,7 +126,11 @@ export function LoomRoom() {
               ))}
             </div>
           </fieldset>
-          <button className={styles.export} onClick={exportSample}>
+          <button
+            data-testid="loom-room-export-sample"
+            className={styles.export}
+            onClick={exportSample}
+          >
             <ArrowDownToLine size={17} /> Download swatch
           </button>
           <span role="status" className={styles.status}>

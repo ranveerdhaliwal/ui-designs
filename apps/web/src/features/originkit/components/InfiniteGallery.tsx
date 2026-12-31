@@ -10,6 +10,7 @@ export function InfiniteGallery() {
 
   return (
     <div
+      data-testid="infinite-gallery"
       style={{ width: '100%', overflow: 'hidden', display: 'flex', gap: '1rem', padding: '1rem 0' }}
     >
       <motion.div

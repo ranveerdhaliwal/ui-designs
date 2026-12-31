@@ -79,14 +79,14 @@ export function AlethiaLanding() {
     setMessage('Field notes exported.');
   };
   return (
-    <main className={styles.page}>
+    <main data-testid="alethia-landing" className={styles.page}>
       <header className={styles.header}>
         <a href="#/alethia" className={styles.brand}>
           <Crosshair size={23} />
           alethia<span>earth</span>
         </a>
         <span className={styles.headerCaption}>A FIELD GUIDE TO CONNECTION</span>
-        <button onClick={exportStudy}>
+        <button data-testid="alethia-landing-export-study" onClick={exportStudy}>
           <Download size={15} />
           Export field notes
         </button>
@@ -211,6 +211,7 @@ export function AlethiaLanding() {
               </svg>
               {observations.map((o, i) => (
                 <button
+                  data-testid="alethia-landing-button"
                   key={o.id}
                   className={styles.pin}
                   style={{
@@ -238,6 +239,7 @@ export function AlethiaLanding() {
             </div>
             <div className={styles.zoom}>
               <button
+                data-testid="alethia-landing-zoom-in"
                 aria-label="Zoom in"
                 disabled={view.zoom >= 3}
                 onClick={() => setView((v) => zoomView(v, v.zoom + 0.25))}
@@ -246,13 +248,18 @@ export function AlethiaLanding() {
               </button>
               <output aria-label="Map zoom">{Math.round(view.zoom * 100)}%</output>
               <button
+                data-testid="alethia-landing-zoom-out"
                 aria-label="Zoom out"
                 disabled={view.zoom <= 1}
                 onClick={() => setView((v) => zoomView(v, v.zoom - 0.25))}
               >
                 <Minus size={17} />
               </button>
-              <button aria-label="Reset map view" onClick={() => setView(initialView)}>
+              <button
+                data-testid="alethia-landing-reset-map-view"
+                aria-label="Reset map view"
+                onClick={() => setView(initialView)}
+              >
                 <RotateCcw size={14} />
               </button>
             </div>
@@ -271,6 +278,7 @@ export function AlethiaLanding() {
             <label>
               <span className="sr-only">Observation month</span>
               <input
+                data-testid="alethia-landing-month"
                 type="range"
                 min="0"
                 max="11"
@@ -321,6 +329,7 @@ export function AlethiaLanding() {
           >
             {area.canopy.map((v, i) => (
               <button
+                data-testid="alethia-landing-set-month"
                 key={i}
                 aria-label={`Select ${months[i]}`}
                 aria-pressed={i === month}
@@ -345,7 +354,11 @@ export function AlethiaLanding() {
             </div>
           </dl>
           <div className={styles.fieldNote}>
-            <button aria-expanded={showNotes} onClick={() => setShowNotes(!showNotes)}>
+            <button
+              data-testid="alethia-landing-set-show-notes"
+              aria-expanded={showNotes}
+              onClick={() => setShowNotes(!showNotes)}
+            >
               {notes[area.id] ? 'Your field note' : 'Add a field note'}
               <ArrowDown size={15} />
             </button>
@@ -353,6 +366,7 @@ export function AlethiaLanding() {
               <>
                 <label htmlFor="field-note">{area.question}</label>
                 <textarea
+                  data-testid="alethia-landing-field-note"
                   id="field-note"
                   maxLength={600}
                   value={notes[area.id] ?? ''}
@@ -371,6 +385,7 @@ export function AlethiaLanding() {
           <div className={styles.observationNav}>
             {observations.map((o, i) => (
               <button
+                data-testid="alethia-landing-set-point"
                 key={o.id}
                 aria-label={`Select observation ${i + 1}`}
                 aria-pressed={point === i}

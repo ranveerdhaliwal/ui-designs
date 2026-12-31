@@ -23,7 +23,7 @@ export function PresentationsLanding() {
   ];
 
   return (
-    <div style={{ width: '100%' }}>
+    <div data-testid="presentations-landing" style={{ width: '100%' }}>
       <SlideDeck themes={themes} />
     </div>
   );

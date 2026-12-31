@@ -68,7 +68,12 @@ export function SpatialCanvas<S>({
   }, [still, status, retry]);
   const ready = status === 'ready';
   return (
-    <div className={styles.viewer} data-viewer={kind} data-status={status}>
+    <div
+      data-testid="spatial-canvas"
+      className={styles.viewer}
+      data-viewer={kind}
+      data-status={status}
+    >
       <div ref={host} className={styles.canvasHost} data-canvas-host aria-hidden={!ready} />
       {!ready && (
         <div className={styles.fallback} role="status">
@@ -90,7 +95,9 @@ export function SpatialCanvas<S>({
           {status !== 'loading' && (
             <>
               {mode === 'classic' && <span>You can still explore the design details below.</span>}
-              <button onClick={() => setRetry(retry + 1)}>Retry 3D view</button>
+              <button data-testid="spatial-canvas-set-retry" onClick={() => setRetry(retry + 1)}>
+                Retry 3D view
+              </button>
             </>
           )}
         </div>
@@ -108,6 +115,7 @@ export function SpatialCanvas<S>({
         {mode !== 'fixed' && (
           <>
             <button
+              data-testid="spatial-canvas-rotate-left"
               disabled={!ready}
               aria-label="Rotate left"
               title="Rotate left"
@@ -116,6 +124,7 @@ export function SpatialCanvas<S>({
               <ChevronLeft size={16} />
             </button>
             <button
+              data-testid="spatial-canvas-rotate-right"
               disabled={!ready}
               aria-label="Rotate right"
               title="Rotate right"
@@ -124,6 +133,7 @@ export function SpatialCanvas<S>({
               <ChevronRight size={16} />
             </button>
             <button
+              data-testid="spatial-canvas-reset-view"
               disabled={!ready}
               aria-label="Reset view"
               title="Reset view"
@@ -135,6 +145,7 @@ export function SpatialCanvas<S>({
         )}
         {mode !== 'classic' && (
           <button
+            data-testid="spatial-canvas-low-resolution"
             disabled={!ready}
             title="Low resolution"
             aria-label="Low resolution"
@@ -145,6 +156,7 @@ export function SpatialCanvas<S>({
           </button>
         )}
         <button
+          data-testid="spatial-canvas-set-paused"
           disabled={!ready || !!reduced}
           title={reduced ? 'Reduced motion' : paused ? 'Resume' : 'Pause'}
           aria-pressed={still}
@@ -154,6 +166,7 @@ export function SpatialCanvas<S>({
           <span>{reduced ? 'Reduced motion' : paused ? 'Resume' : 'Pause'}</span>
         </button>
         <button
+          data-testid="spatial-canvas-button"
           disabled={!ready}
           title="Save view"
           onClick={async () => {

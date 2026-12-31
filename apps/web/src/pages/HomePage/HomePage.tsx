@@ -20,7 +20,7 @@ export function HomePage() {
   const reset = () => setFilters(initialFilters);
 
   return (
-    <div className={styles.gallery}>
+    <div data-testid="home-page" className={styles.gallery}>
       <header className={styles.topbar}>
         <a href="#/" className={styles.wordmark} onClick={reset}>
           <span aria-hidden="true" className={styles.mark} />
@@ -28,6 +28,7 @@ export function HomePage() {
         </a>
         <nav aria-label="Collection">
           <button
+            data-testid="home-page-set-filters"
             aria-pressed={savedOnly}
             onClick={() => setFilters({ ...initialFilters, savedOnly: !savedOnly })}
           >
@@ -35,6 +36,7 @@ export function HomePage() {
             Saved <span>{saved.length}</span>
           </button>
           <button
+            data-testid="home-page-navigate"
             className={styles.random}
             disabled={!results.length}
             title="Open a random result"
@@ -62,6 +64,7 @@ export function HomePage() {
           <div className={styles.search}>
             <Search size={18} />
             <input
+              data-testid="home-page-search-designs"
               ref={search}
               value={query}
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
@@ -71,6 +74,7 @@ export function HomePage() {
             />
             {query && (
               <button
+                data-testid="home-page-clear-search"
                 aria-label="Clear search"
                 onClick={() => {
                   setFilters({ ...filters, query: '' });
@@ -86,6 +90,7 @@ export function HomePage() {
           <div className={styles.filters} role="group" aria-label="Filter by category">
             {categories.map((item) => (
               <button
+                data-testid="home-page-set-filters"
                 key={item}
                 aria-pressed={category === item}
                 onClick={() => setFilters({ ...filters, category: item })}
@@ -102,6 +107,7 @@ export function HomePage() {
           <div className={styles.options}>
             <label className={styles.intent}>
               <select
+                data-testid="home-page-what-would-you-like-to-do"
                 aria-label="What would you like to do?"
                 value={intent}
                 onChange={(e) => setFilters({ ...filters, intent: e.target.value as Intent })}
@@ -113,10 +119,20 @@ export function HomePage() {
               <ChevronDown size={15} />
             </label>
             <div className={styles.views} role="group" aria-label="Layout">
-              <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+              <button
+                data-testid="home-page-grid-view"
+                aria-label="Grid view"
+                aria-pressed={!list}
+                onClick={() => setList(false)}
+              >
                 <Grid2X2 size={17} />
               </button>
-              <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+              <button
+                data-testid="home-page-list-view"
+                aria-label="List view"
+                aria-pressed={list}
+                onClick={() => setList(true)}
+              >
                 <List size={19} />
               </button>
             </div>
@@ -143,7 +159,9 @@ export function HomePage() {
                   ? 'Use the bookmark beside a design to keep it here.'
                   : 'Try a different search or clear your filters.'}
               </p>
-              <button onClick={reset}>Show all designs</button>
+              <button data-testid="home-page-reset" onClick={reset}>
+                Show all designs
+              </button>
             </div>
           )}
         </section>
@@ -151,6 +169,7 @@ export function HomePage() {
       <footer className={styles.footer}>
         <span>Browser Designs</span>
         <button
+          data-testid="home-page-back-to-top"
           onClick={() => {
             document.getElementById('demo-content')?.focus({ preventScroll: true });
             window.scrollTo({ top: 0 });

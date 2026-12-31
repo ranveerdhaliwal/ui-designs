@@ -47,6 +47,7 @@ export const ReactiveLines: React.FC<ReactiveLinesProps> = ({
 
   return (
     <canvas
+      data-testid="reactive-lines"
       ref={canvasRef}
       className={className}
       style={{ width: '100%', height: '100%', display: 'block', background: 'transparent' }}

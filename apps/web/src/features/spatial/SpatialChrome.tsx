@@ -11,7 +11,7 @@ export function SpatialHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className={styles.header}>
+    <header data-testid="spatial-header" className={styles.header}>
       <a href="#/" className={styles.brand}>
         {brand}
         <span>®</span>
@@ -35,7 +35,7 @@ export function SpatialFooter({
   children?: ReactNode;
 }) {
   return (
-    <section className={styles.notes} id="design-notes">
+    <section data-testid="spatial-footer" className={styles.notes} id="design-notes">
       <div>
         <p className={styles.eyebrow}>THE IDEA, IN DETAIL</p>
         <h2>{title}</h2>

@@ -63,7 +63,7 @@ export function OriginsLabLanding() {
   };
 
   return (
-    <div className={styles.container}>
+    <div data-testid="origins-lab-landing" className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>Field Studies</h1>
       </header>
@@ -74,6 +74,7 @@ export function OriginsLabLanding() {
           <div className={styles.choices} role="group" aria-label="Field study">
             {(Object.keys(components) as ComponentKey[]).map((key) => (
               <button
+                data-testid="origins-lab-landing-set-active-component"
                 key={key}
                 className={styles.navBtn}
                 aria-pressed={activeComponent === key}
@@ -89,7 +90,12 @@ export function OriginsLabLanding() {
                 <Slider label="Density" min={12} max={80} value={density} onChange={setDensity} />
                 <label>
                   Line color
-                  <input type="color" value={color} onChange={(e) => setColor(e.target.value)} />
+                  <input
+                    data-testid="origins-lab-landing-color"
+                    type="color"
+                    value={color}
+                    onChange={(e) => setColor(e.target.value)}
+                  />
                 </label>
               </>
             ) : (

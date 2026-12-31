@@ -5,7 +5,7 @@ import { ArrowUpRight, MoveRight, Zap } from 'lucide-react';
 import styles from './ZapierLanding.module.css';
 export function ZapierLanding() {
   return (
-    <div className={styles.container}>
+    <div data-testid="zapier-landing" className={styles.container}>
       <header className={styles.nav}>
         <span className={styles.logo}>_zapier</span>
         <nav>

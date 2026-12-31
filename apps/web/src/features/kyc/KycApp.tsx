@@ -50,7 +50,7 @@ export const KycApp = () => {
   };
 
   return (
-    <div className={styles.page}>
+    <div data-testid="kyc-app" className={styles.page}>
       <header className={styles.header}>
         <h1>Contour Studio</h1>
         <span>LIGHT / FORM / IMPRESSION</span>

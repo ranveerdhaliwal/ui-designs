@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 
 export function LiquidDistortion() {
   return (
-    <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+    <div
+      data-testid="liquid-distortion"
+      style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}
+    >
       <svg style={{ position: 'absolute', width: 0, height: 0 }}>
         <filter id="liquid">
           <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />

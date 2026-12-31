@@ -92,7 +92,7 @@ export function OperationsWorkspace() {
   const overdue = items.filter((i) => i.status !== 'Done' && i.due < referenceDate).length;
   const remaining = items.filter((i) => i.status !== 'Done').reduce((sum, i) => sum + i.hours, 0);
   return (
-    <main className={styles.app}>
+    <main data-testid="operations-workspace" className={styles.app}>
       <aside className={styles.sidebar}>
         <a className={styles.logo} href="#/operations">
           <Layers size={22} />
@@ -107,6 +107,7 @@ export function OperationsWorkspace() {
         <p className={styles.navLabel}>WORKSPACE</p>
         <nav aria-label="Workspace navigation">
           <button
+            data-testid="operations-workspace-set-view"
             aria-current={view === 'work' ? 'page' : undefined}
             onClick={() => setView('work')}
           >
@@ -114,6 +115,7 @@ export function OperationsWorkspace() {
             Overview<span>{items.filter((i) => i.status !== 'Done').length}</span>
           </button>
           <button
+            data-testid="operations-workspace-set-view"
             aria-current={view === 'team' ? 'page' : undefined}
             onClick={() => setView('team')}
           >
@@ -153,12 +155,14 @@ export function OperationsWorkspace() {
         </header>
         <nav className={styles.mobileNav} aria-label="Mobile workspace navigation">
           <button
+            data-testid="operations-workspace-set-view"
             aria-current={view === 'work' ? 'page' : undefined}
             onClick={() => setView('work')}
           >
             Overview
           </button>
           <button
+            data-testid="operations-workspace-set-view"
             aria-current={view === 'team' ? 'page' : undefined}
             onClick={() => setView('team')}
           >
@@ -173,6 +177,7 @@ export function OperationsWorkspace() {
               <span>Everything moving. Nothing slipping through.</span>
             </div>
             <button
+              data-testid="operations-workspace-export-view"
               onClick={() => {
                 downloadBlob(
                   new Blob([csvItems(filtered)], { type: 'text/csv;charset=utf-8' }),
@@ -186,7 +191,10 @@ export function OperationsWorkspace() {
             </button>
           </section>
           <section className={styles.metrics} aria-label="Workspace summary">
-            <button onClick={() => filterStatus('All work')}>
+            <button
+              data-testid="operations-workspace-filter-status"
+              onClick={() => filterStatus('All work')}
+            >
               <span>
                 Active work <ArrowUpRight size={15} />
               </span>
@@ -196,7 +204,10 @@ export function OperationsWorkspace() {
               </strong>
               <p>{remaining} estimated hours remaining</p>
             </button>
-            <button onClick={() => filterStatus('In progress')}>
+            <button
+              data-testid="operations-workspace-filter-status"
+              onClick={() => filterStatus('In progress')}
+            >
               <span>
                 In progress <ArrowUpRight size={15} />
               </span>
@@ -210,7 +221,10 @@ export function OperationsWorkspace() {
                 team members
               </p>
             </button>
-            <button onClick={() => filterStatus('Blocked')}>
+            <button
+              data-testid="operations-workspace-filter-status"
+              onClick={() => filterStatus('Blocked')}
+            >
               <span>
                 Needs attention <ArrowUpRight size={15} />
               </span>
@@ -220,7 +234,10 @@ export function OperationsWorkspace() {
               </strong>
               <p>{overdue} open items past their due date</p>
             </button>
-            <button onClick={() => filterStatus('Done')}>
+            <button
+              data-testid="operations-workspace-filter-status"
+              onClick={() => filterStatus('Done')}
+            >
               <span>
                 Completed <Check size={15} />
               </span>
@@ -289,6 +306,7 @@ export function OperationsWorkspace() {
                 <label className={styles.search}>
                   <Search size={15} />
                   <input
+                    data-testid="operations-workspace-search-work"
                     aria-label="Search work"
                     placeholder="Search work, account, or ID…"
                     value={query}
@@ -302,7 +320,11 @@ export function OperationsWorkspace() {
                 <label>
                   <SlidersHorizontal size={14} />
                   <span className="sr-only">Status filter</span>
-                  <select value={status} onChange={(e) => filterStatus(e.target.value)}>
+                  <select
+                    data-testid="operations-workspace-status"
+                    value={status}
+                    onChange={(e) => filterStatus(e.target.value)}
+                  >
                     {['All work', ...statuses].map((s) => (
                       <option key={s}>{s}</option>
                     ))}
@@ -312,6 +334,7 @@ export function OperationsWorkspace() {
                   <Users size={14} />
                   <span className="sr-only">Owner filter</span>
                   <select
+                    data-testid="operations-workspace-owner"
                     value={owner}
                     onChange={(e) => {
                       setOwner(e.target.value);
@@ -326,7 +349,7 @@ export function OperationsWorkspace() {
                   </select>
                 </label>
                 {(query || status !== 'All work' || owner !== 'Everyone') && (
-                  <button onClick={resetFilters}>
+                  <button data-testid="operations-workspace-reset-filters" onClick={resetFilters}>
                     Clear <X size={12} />
                   </button>
                 )}
@@ -336,13 +359,18 @@ export function OperationsWorkspace() {
                   <strong>{selected.size} selected</strong>
                   <label>
                     <span className="sr-only">Bulk status</span>
-                    <select value={bulk} onChange={(e) => setBulk(e.target.value as Status)}>
+                    <select
+                      data-testid="operations-workspace-bulk"
+                      value={bulk}
+                      onChange={(e) => setBulk(e.target.value as Status)}
+                    >
                       {statuses.map((s) => (
                         <option key={s}>{s}</option>
                       ))}
                     </select>
                   </label>
                   <button
+                    data-testid="operations-workspace-update-selected"
                     onClick={() => {
                       history.set((prev) =>
                         prev.map((i) => (selected.has(i.id) ? { ...i, status: bulk } : i)),
@@ -353,7 +381,11 @@ export function OperationsWorkspace() {
                   >
                     Update selected
                   </button>
-                  <button aria-label="Clear selection" onClick={() => setSelected(new Set())}>
+                  <button
+                    data-testid="operations-workspace-clear-selection"
+                    aria-label="Clear selection"
+                    onClick={() => setSelected(new Set())}
+                  >
                     <X size={15} />
                   </button>
                 </div>
@@ -364,6 +396,7 @@ export function OperationsWorkspace() {
                     <tr>
                       <th>
                         <input
+                          data-testid="operations-workspace-select-visible-work"
                           type="checkbox"
                           aria-label="Select visible work"
                           checked={visible.length > 0 && visible.every((i) => selected.has(i.id))}
@@ -404,6 +437,7 @@ export function OperationsWorkspace() {
                         }
                       >
                         <button
+                          data-testid="operations-workspace-due-date"
                           onClick={() => {
                             setSort('due');
                             setAscending(sort === 'due' ? !ascending : true);
@@ -423,6 +457,7 @@ export function OperationsWorkspace() {
                       <tr key={i.id} data-selected={selected.has(i.id)}>
                         <td>
                           <input
+                            data-testid="operations-workspace-input"
                             type="checkbox"
                             aria-label={`Select ${i.id}`}
                             checked={selected.has(i.id)}
@@ -430,7 +465,11 @@ export function OperationsWorkspace() {
                           />
                         </td>
                         <td>
-                          <button className={styles.titleButton} onClick={() => setDetail(i.id)}>
+                          <button
+                            data-testid="operations-workspace-set-detail"
+                            className={styles.titleButton}
+                            onClick={() => setDetail(i.id)}
+                          >
                             <small>
                               {i.id} · {i.category}
                             </small>
@@ -464,7 +503,11 @@ export function OperationsWorkspace() {
                           Oct {i.due.slice(-2)}
                         </td>
                         <td>
-                          <button aria-label={`Open ${i.id}`} onClick={() => setDetail(i.id)}>
+                          <button
+                            data-testid="operations-workspace-set-detail"
+                            aria-label={`Open ${i.id}`}
+                            onClick={() => setDetail(i.id)}
+                          >
                             <ArrowUpRight size={15} />
                           </button>
                         </td>
@@ -478,7 +521,9 @@ export function OperationsWorkspace() {
                   <Search size={24} />
                   <h3>No work matches these filters.</h3>
                   <p>Try another account, owner, or status.</p>
-                  <button onClick={resetFilters}>Clear filters</button>
+                  <button data-testid="operations-workspace-reset-filters" onClick={resetFilters}>
+                    Clear filters
+                  </button>
                 </div>
               )}
               <footer className={styles.pagination}>
@@ -488,6 +533,7 @@ export function OperationsWorkspace() {
                 </span>
                 <div>
                   <button
+                    data-testid="operations-workspace-previous-page"
                     aria-label="Previous page"
                     disabled={currentPage === 0}
                     onClick={() => setPage(currentPage - 1)}
@@ -498,6 +544,7 @@ export function OperationsWorkspace() {
                     {currentPage + 1} / {pageCount}
                   </span>
                   <button
+                    data-testid="operations-workspace-next-page"
                     aria-label="Next page"
                     disabled={currentPage >= pageCount - 1}
                     onClick={() => setPage(currentPage + 1)}
@@ -525,7 +572,11 @@ export function OperationsWorkspace() {
               </div>
               <div className={styles.legend}>
                 {statuses.map((s, i) => (
-                  <button key={s} onClick={() => filterStatus(s)}>
+                  <button
+                    data-testid="operations-workspace-filter-status"
+                    key={s}
+                    onClick={() => filterStatus(s)}
+                  >
                     <i data-status={s} />
                     {s}
                     <strong>{counts[i]}</strong>
@@ -572,6 +623,7 @@ export function OperationsWorkspace() {
             <label>
               Status
               <select
+                data-testid="operations-workspace-status"
                 aria-label="Status"
                 value={active.status}
                 onChange={(e) => change(active.id, { status: e.target.value as Status })}
@@ -584,6 +636,7 @@ export function OperationsWorkspace() {
             <label>
               Assigned to
               <select
+                data-testid="operations-workspace-assigned-to"
                 aria-label="Assigned to"
                 value={active.owner}
                 onChange={(e) => {
@@ -599,6 +652,7 @@ export function OperationsWorkspace() {
             <label>
               Working notes
               <textarea
+                data-testid="operations-workspace-textarea"
                 maxLength={1000}
                 value={active.note}
                 onChange={(e) => change(active.id, { note: e.target.value }, `note-${active.id}`)}

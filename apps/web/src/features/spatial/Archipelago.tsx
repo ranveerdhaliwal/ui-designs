@@ -12,7 +12,11 @@ export function Archipelago() {
     [tide, setTide] = useState(25),
     [light, setLight] = useState('day');
   return (
-    <main className={`${styles.page} ${styles.island}`} data-spatial-page="archipelago">
+    <main
+      data-testid="archipelago"
+      className={`${styles.page} ${styles.island}`}
+      data-spatial-page="archipelago"
+    >
       <SpatialHeader brand="Archipelago" edition="FIELD NOTES FROM NOWHERE">
         <span className={styles.headerTag}>EXPEDITION {String(seed).padStart(3, '0')}</span>
       </SpatialHeader>
@@ -44,7 +48,11 @@ export function Archipelago() {
       <section className={styles.islandControls} aria-label="Shape your island">
         <div>
           <p className={styles.eyebrow}>FIND YOUR OWN NOWHERE</p>
-          <button className={styles.primary} onClick={() => setSeed(seed + 1)}>
+          <button
+            data-testid="archipelago-set-seed"
+            className={styles.primary}
+            onClick={() => setSeed(seed + 1)}
+          >
             <Shuffle size={16} />
             Discover another island
           </button>

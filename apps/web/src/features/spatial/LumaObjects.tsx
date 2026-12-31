@@ -35,7 +35,11 @@ export function LumaObjects() {
     setMessage('Your design specification is saved.');
   };
   return (
-    <main className={`${styles.page} ${styles.luma}`} data-spatial-page="luma-objects">
+    <main
+      data-testid="luma-objects"
+      className={`${styles.page} ${styles.luma}`}
+      data-spatial-page="luma-objects"
+    >
       <SpatialHeader brand="luma / objects" edition="A STUDY IN EVERYDAY SCULPTURE">
         <a
           href="#design-notes"
@@ -78,7 +82,7 @@ export function LumaObjects() {
               formatValue={(v) => `${v}%`}
               className={styles.slider}
             />
-            <button className={styles.primary} onClick={save}>
+            <button data-testid="luma-objects-save" className={styles.primary} onClick={save}>
               Keep this design <ArrowUpRight size={17} />
             </button>
             <p className={styles.small}>A concept object. Save a specification, make it yours.</p>

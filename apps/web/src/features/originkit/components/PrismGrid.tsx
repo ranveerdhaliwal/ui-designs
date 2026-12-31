@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 export function PrismGrid() {
   return (
     <div
+      data-testid="prism-grid"
       style={{
         width: '100%',
         height: '100%',

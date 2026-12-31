@@ -50,6 +50,7 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({
 
   return (
     <motion.div
+      data-testid="scroll-reveal-text"
       ref={ref}
       style={{ overflow: 'hidden', display: 'flex', flexWrap: 'wrap', perspective: 1000 }}
       variants={container}

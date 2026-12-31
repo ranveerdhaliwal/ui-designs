@@ -128,7 +128,7 @@
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 20px 28px;
+  padding: 20px 32px;
   background: #f0eee9;
   color: #5a5b55;
 }
@@ -136,7 +136,7 @@
   flex: 1;
   min-width: 220px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   font-size: 12px;
 }
 .notes textarea {
@@ -165,4 +165,11 @@
 }
 .deckContainer:fullscreen .notes {
   display: none;
+}
+
+@media (max-width: 40rem) {
+  .notes {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
 }

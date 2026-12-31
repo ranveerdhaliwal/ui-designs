@@ -33,7 +33,7 @@ export function TransitDesk() {
   }
   const body = targets[target];
   return (
-    <main className={styles.room}>
+    <main data-testid="transit-desk" className={styles.room}>
       <header>
         <div>
           <p className={styles.kicker}>Observatory / Night operations</p>
@@ -55,6 +55,7 @@ export function TransitDesk() {
           <div className={styles.scrubber}>
             <label htmlFor="transit-time">Shift time</label>
             <input
+              data-testid="transit-desk-transit-time"
               id="transit-time"
               type="range"
               min={0}
@@ -91,6 +92,7 @@ export function TransitDesk() {
             <div className={styles.targets}>
               {targets.map((item, i) => (
                 <button
+                  data-testid="transit-desk-button"
                   aria-pressed={target === i}
                   key={item.code}
                   onClick={() => {
@@ -116,6 +118,7 @@ export function TransitDesk() {
             <div className={styles.lengths}>
               {exposureSlots.map((d) => (
                 <button
+                  data-testid="transit-desk-min"
                   key={d}
                   aria-pressed={d === duration}
                   onClick={() => {
@@ -135,6 +138,7 @@ export function TransitDesk() {
             </strong>
           </div>
           <button
+            data-testid="transit-desk-reserve-telescope"
             className={styles.reserve}
             disabled={!!reason}
             onClick={() => {
@@ -150,7 +154,11 @@ export function TransitDesk() {
             {status || reason || 'Telescope available for this exposure.'}
           </p>
           {reason && next !== undefined && (
-            <button className={styles.next} onClick={() => scrub(next)}>
+            <button
+              data-testid="transit-desk-scrub"
+              className={styles.next}
+              onClick={() => scrub(next)}
+            >
               Next available · {clock(next)} →
             </button>
           )}
@@ -172,6 +180,7 @@ export function TransitDesk() {
                 </time>
                 <strong>{targets[b.target].name}</strong>
                 <button
+                  data-testid="transit-desk-remove"
                   aria-label={'Remove ' + targets[b.target].name + ' at ' + clock(b.start)}
                   onClick={() => {
                     setPlan(plan.filter((entry) => entry.start !== b.start));
