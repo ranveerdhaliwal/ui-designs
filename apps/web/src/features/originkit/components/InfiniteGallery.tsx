@@ -1,5 +1,5 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { getAssetUrl } from '@/lib/assetUtils';
-import { useReducedMotion } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 
 const images = ['oasis', 'haven', 'lumen'].map((name) =>

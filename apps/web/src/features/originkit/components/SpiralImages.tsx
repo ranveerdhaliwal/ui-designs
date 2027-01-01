@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { motion } from 'framer-motion';
 
 export function SpiralImages() {
   const still = useReducedMotion();
@@ -18,7 +19,7 @@ export function SpiralImages() {
     >
       <motion.div
         animate={still ? { rotateY: 0 } : { rotateY: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+        transition={still ? { duration: 0 } : { duration: 20, repeat: Infinity, ease: 'linear' }}
         style={{
           width: '100px',
           height: '140px',

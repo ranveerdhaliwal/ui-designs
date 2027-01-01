@@ -1,5 +1,5 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { Play, RotateCcw, ArrowLeftRight, Braces } from 'lucide-react';
 import { Dialog } from '@/components/ui/Dialog';
 import { playPair, spring, tween, rest, type Tuning } from './motion';

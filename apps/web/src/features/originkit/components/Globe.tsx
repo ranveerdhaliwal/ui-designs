@@ -1,6 +1,6 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { GraphicsBoundary } from '@/components/ui/GraphicsBoundary';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import type { Mesh } from 'three';
 

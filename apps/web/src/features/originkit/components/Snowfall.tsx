@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { motion } from 'framer-motion';
 
 export function Snowfall() {
   const still = useReducedMotion();
@@ -27,7 +28,7 @@ export function Snowfall() {
             initial={still ? false : { x: -12, y: -12, opacity: 0 }}
             animate={
               still
-                ? { opacity: 0.85 }
+                ? { x: 0, y: 0, opacity: 0.85 }
                 : {
                     y: [-12, 312],
                     x: [-12, 12],

@@ -15,6 +15,7 @@ try {
   for (const [width, height] of [
     [1440, 1000],
     [390, 844],
+    [320, 820],
     [375, 568],
     [900, 500],
   ])
@@ -31,6 +32,20 @@ try {
         const stage = page.locator('[data-stage]');
         await stage.waitFor();
         await page.waitForTimeout(250);
+        if (width === 320 && reducedMotion === 'no-preference') {
+          for (const preference of ['reduce', 'no-preference']) {
+            await page.emulateMedia({ reducedMotion: preference });
+            await page.waitForFunction(
+              (still) => document.querySelector('[data-story]')?.dataset.still === String(still),
+              preference === 'reduce',
+              { timeout: 3000 },
+            );
+            assert.equal(
+              await page.getByTestId('exhibit-set-paused').isDisabled(),
+              preference === 'reduce',
+            );
+          }
+        }
         const scroll = async (p) => {
           await page.locator('[data-story]').evaluate(
             (el, p) =>
@@ -68,6 +83,21 @@ try {
           assert.ok(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
             'horizontal overflow',
+          );
+          const rightGap = await stage.locator('h1').evaluate((heading) => {
+            const range = document.createRange();
+            range.selectNodeContents(heading);
+            return innerWidth - range.getBoundingClientRect().right;
+          });
+          assert.ok(
+            rightGap >= 15,
+            route +
+              ' clipped heading at ' +
+              width +
+              'px in chapter ' +
+              chapter +
+              ' gap ' +
+              rightGap,
           );
           const bounds = await page.locator('nav[aria-label$="chapters"]').boundingBox();
           assert.ok(

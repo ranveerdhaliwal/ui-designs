@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useState, type CSSProperties } from 'react';
 interface ScrambleTextProps {
   text: string;

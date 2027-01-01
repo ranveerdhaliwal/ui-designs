@@ -1,6 +1,7 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { SectionLink } from '@/components/ui/SectionLink';
 import { getAssetUrl } from '@/lib/assetUtils';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import styles from './ScrollWorldLanding.module.css';

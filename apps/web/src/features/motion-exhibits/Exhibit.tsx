@@ -1,9 +1,9 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from 'framer-motion';

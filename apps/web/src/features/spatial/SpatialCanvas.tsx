@@ -1,5 +1,5 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Download, Pause, Play, RotateCcw, Gauge } from 'lucide-react';
 import { mountViewport, type Viewport } from './viewport';
 import type { SceneFactory } from './types';

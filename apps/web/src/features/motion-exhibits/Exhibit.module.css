@@ -345,7 +345,7 @@
   }
   .copy h1,
   .exhibit[data-exhibit] .copy h1 {
-    font-size: 51px;
+    font-size: min(51px, calc((100vw - 48px) / 6.6));
     line-height: 0.97;
     margin-bottom: 12px;
     white-space: normal;

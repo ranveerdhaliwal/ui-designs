@@ -15,9 +15,10 @@ The JSON contains `entry`, a `files` map keyed by paths relative to `apps/web/sr
 | Document or in-page link | `SlideDeck.tsx`, `SectionLink.tsx` | Give each product its own notes key. The deck has window-level keyboard shortcuts. Keep one active deck. Supply a unique target ID for SectionLink. |
 | Mobile navigation | `Responsive.tsx` | BottomNav belongs inside MobileContainer. Pass an onSelect callback per item and set the current page in the parent. Items without actions are disabled. |
 | Typography and texture | `Typography.tsx`, `VintageTexture.tsx`, `Glassmorphism.tsx`, `Gradients.tsx` | Check heading level, font fallback, contrast over art, reduced motion and blur cost. Verify asset permissions. |
-| Motion | `TextEffects.tsx`, `features/originkit/components/`, `features/originkit/motion.ts` | The solver works independently. Its time argument is seconds and durationMs is milliseconds. Preserve velocity when reversing. Call stop on teardown. |
+| Motion | `TextEffects.tsx`, `features/originkit/components/`, `features/originkit/motion.ts` | Copy `hooks/useReducedMotion.ts` for live system preference changes. The solver works independently. Its time argument is seconds and durationMs is milliseconds. Preserve velocity when reversing. Call stop on teardown. |
 | Graphics | `GraphicsBoundary.tsx`, `lib/animation.ts`, `components/origins/` | Keep a usable no-WebGL path. Dispose resources. Check offscreen suspension, resize and static rendering. |
 | Forms and illustrations | `components/motionsites/` | Replace art and opt into real callbacks. Exercise failure, retry, pending state and stale completion. |
+| Recovery | `components/ui/DraftRecovery.tsx`, `hooks/tabDrafts.ts` | Create the tab store above the router. Describe all fields in the exported value, especially private notes and filtered records. Confirm discard and test two dirty keys at once. |
 | History and persistence | `hooks/useStoredHistory.ts`, `useStoredState.ts`, `useAsyncAction.ts` | Adapt keys, schema, backup and conflict handling. Copy the failure tests too. See [editor quality](EDITOR_QUALITY.md). |
 | Discovery | `components/gallery/`, `data/demos.ts`, `pages/HomePage/` | These depend on the router and collection context. Use stable record identities for focus and bookmarks. |
 

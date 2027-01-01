@@ -1,7 +1,7 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { GraphicsBoundary } from '@/components/ui/GraphicsBoundary';
 import { PointMaterial, Points } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useReducedMotion } from 'framer-motion';
 import { useMemo, useRef } from 'react';
 import type { Points as ThreePoints } from 'three';
 

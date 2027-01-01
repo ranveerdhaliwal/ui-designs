@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 const colors = ['#f7a081', '#e4cd88', '#c3e986', '#90d1da', '#cfb2ff'];
 export function CoverflowCarousel() {
