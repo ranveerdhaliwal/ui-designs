@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { downloadBlob } from '@/lib/download';
 import { useStoredState } from '@/hooks/useStoredState';
 import { ArrowUpRight, BarChart3, BookOpen, Home, UserRound } from 'lucide-react';
@@ -15,8 +16,9 @@ const tabs = [
   { id: 'profile', label: 'You', Icon: UserRound },
 ] as const;
 export function WellnessApp() {
+  const [exportError, failExport] = useState(false);
   const [active, setActive] = useState<Tab>('home');
-  const [state, setState, persisted] = useStoredState(
+  const [state, setState, persisted, recovery] = useStoredState(
     'browser-designs-reset-v1',
     initialWellness,
     isWellnessState,
@@ -43,6 +45,15 @@ export function WellnessApp() {
       </div>
       <div className={styles.deviceFrame}>
         <div className={styles.screenContent} key={active}>
+          {recovery.dirty && (
+            <DraftRecovery
+              name="wellness"
+              label="Wellness journal"
+              includes="your profile and all private entries"
+              value={state}
+              onDiscard={recovery.discard}
+            />
+          )}
           {active === 'home' && <HomeScreen state={state} onChange={setState} />}{' '}
           {active === 'progress' && <ProgressScreen state={state} />}{' '}
           {active === 'learn' && <LearnScreen />}{' '}
@@ -73,20 +84,35 @@ export function WellnessApp() {
                   }}
                 />
               </label>
+              <p id="journal-scope">
+                Journal JSON includes your name, start date and all private check-ins.
+              </p>
               <button
+                type="button"
+                aria-describedby="journal-scope"
                 data-testid="wellness-app-download-blob"
                 className={styles.export}
-                onClick={() =>
-                  downloadBlob(
-                    new Blob([JSON.stringify({ schema: 'little-reset-v1', ...state }, null, 2)], {
-                      type: 'application/json',
-                    }),
-                    'my-reset-journal.json',
-                  )
-                }
+                onClick={() => {
+                  try {
+                    downloadBlob(
+                      new Blob([JSON.stringify({ schema: 'little-reset-v1', ...state }, null, 2)], {
+                        type: 'application/json',
+                      }),
+                      'my-reset-journal.json',
+                    );
+                    failExport(false);
+                  } catch {
+                    failExport(true);
+                  }
+                }}
               >
                 Export my journal
               </button>
+              {exportError && (
+                <p role="alert" data-testid="journal-export-error">
+                  Export failed. Your entries are still here. Try again.
+                </p>
+              )}
               <details>
                 <summary data-testid="wellness-details">Reset this journal</summary>
                 <p>This removes your check-ins from this browser.</p>

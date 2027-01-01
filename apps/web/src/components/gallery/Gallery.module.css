@@ -241,6 +241,9 @@
   background: #e8e9ec;
   color: var(--ink);
 }
+.storage {
+  margin-bottom: 1rem;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

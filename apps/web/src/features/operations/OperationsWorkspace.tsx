@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { useMemo, useState } from 'react';
 import {
   ArrowDown,
@@ -44,6 +45,7 @@ export function OperationsWorkspace() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [detail, setDetail] = useState<string | null>(null);
   const [page, setPage] = useState(0);
+  const [exportError, failExport] = useState(false);
   const [message, setMessage] = useState('');
   const [bulk, setBulk] = useState<Status>('In progress');
   const [view, setView] = useState<'work' | 'team'>('work');
@@ -179,17 +181,38 @@ export function OperationsWorkspace() {
             <button
               data-testid="operations-workspace-export-view"
               onClick={() => {
-                downloadBlob(
-                  new Blob([csvItems(filtered)], { type: 'text/csv;charset=utf-8' }),
-                  'relay-work.csv',
-                );
-                setMessage(`${filtered.length} work items exported.`);
+                try {
+                  downloadBlob(
+                    new Blob([csvItems(filtered)], { type: 'text/csv;charset=utf-8' }),
+                    'relay-work.csv',
+                  );
+                  setMessage(`${filtered.length} work items exported.`);
+                  failExport(false);
+                } catch {
+                  failExport(true);
+                }
               }}
             >
               <Download size={15} />
               Export view
             </button>
           </section>
+          {exportError && (
+            <p data-testid="workspace-export-error" role="alert">
+              Export failed. Try downloading this view again.
+            </p>
+          )}
+          {history.recovery.dirty && (
+            <div className={styles.notice}>
+              <DraftRecovery
+                name="workspace"
+                label="Workspace"
+                includes="every work item, including private working notes, assignments and filtered records"
+                value={history.value}
+                onDiscard={history.recovery.discard}
+              />
+            </div>
+          )}
           <section className={styles.metrics} aria-label="Workspace summary">
             <button
               data-testid="operations-workspace-filter-status"
@@ -456,7 +479,12 @@ export function OperationsWorkspace() {
                   </thead>
                   <tbody>
                     {visible.map((i) => (
-                      <tr key={i.id} data-selected={selected.has(i.id)}>
+                      <tr
+                        key={i.id}
+                        data-testid="workspace-row"
+                        data-item={i.id}
+                        data-selected={selected.has(i.id)}
+                      >
                         <td>
                           <input
                             data-testid="operations-workspace-input"
@@ -594,7 +622,7 @@ export function OperationsWorkspace() {
               <small>Fictional records · Fixed sample date · No connected services</small>
             </div>
           </section>
-          <p role="status" className={styles.message}>
+          <p role="status" data-testid="workspace-status" className={styles.message}>
             {!persisted
               ? 'Storage is unavailable; changes last for this visit.'
               : message || 'All changes saved locally.'}
@@ -661,7 +689,11 @@ export function OperationsWorkspace() {
                 placeholder="Add context for your next step…"
               />
             </label>
-            <span className={styles.detailHint}>Changes save automatically on this device.</span>
+            <span data-testid="detail-save-status" role="status" className={styles.detailHint}>
+              {persisted
+                ? 'Changes save automatically on this device.'
+                : 'Storage unavailable or changed. Unsaved edits stay in this tab. Close this panel to export a copy.'}
+            </span>
             <button
               data-testid="operations-change-status"
               onClick={() => {

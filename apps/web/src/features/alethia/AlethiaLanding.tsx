@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { useRef, useState, type PointerEvent } from 'react';
 import {
   ArrowDown,
@@ -32,7 +33,7 @@ export function AlethiaLanding() {
   const [view, setView] = useState(initialView);
   const [point, setPoint] = useState(0);
   const [month, setMonth] = useState(5);
-  const [notes, setNotes, persisted] = useStoredState<Record<string, string>>(
+  const [notes, setNotes, persisted, recovery] = useStoredState<Record<string, string>>(
     'alethia-notes-v1',
     {},
     isNotes,
@@ -382,6 +383,15 @@ export function AlethiaLanding() {
               <p>{notes[area.id] || area.question}</p>
             )}
           </div>
+          {recovery.dirty && (
+            <DraftRecovery
+              name="field"
+              label="Field journal"
+              includes="field notes for every location"
+              value={notes}
+              onDiscard={recovery.discard}
+            />
+          )}
           <div className={styles.observationNav}>
             {observations.map((o, i) => (
               <button

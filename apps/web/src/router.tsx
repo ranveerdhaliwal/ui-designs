@@ -145,7 +145,7 @@ export const router = createRouter({
   routeTree,
   history: createHashHistory(),
   defaultPendingComponent: () => (
-    <div className="route-message" role="status">
+    <div data-testid="route-loading" className="route-message" role="status">
       Opening the studio…
     </div>
   ),

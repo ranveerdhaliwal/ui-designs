@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { Slider } from '@/components/ui/Slider';
 import { getAssetUrl } from '@/lib/assetUtils';
 import { downloadCanvas } from '@/lib/download';
@@ -189,6 +190,20 @@ export function ImageStudio() {
             />
           </div>
           <div className={styles.settings}>
+            {history.recovery.dirty && (
+              <DraftRecovery
+                name="print"
+                label="Print recipe"
+                includes="effect settings and colors only. Keep the original image separately"
+                value={history.value}
+                onDiscard={history.recovery.discard}
+              />
+            )}
+            {!history.persisted && !history.recovery.dirty && (
+              <div role="status" data-testid="print-storage">
+                Could not load saved settings.
+              </div>
+            )}
             <EditorToolbar
               undo={history.undo}
               redo={history.redo}
@@ -328,7 +343,7 @@ export function ImageStudio() {
             </label>
           )}
           <footer className={styles.status}>
-            <span role={error ? 'alert' : 'status'}>
+            <span data-testid="image-studio-status" role={error ? 'alert' : 'status'}>
               {error ||
                 message ||
                 (!ready

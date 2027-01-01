@@ -1,4 +1,12 @@
-import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import { TabDrafts, type Draft, type Position } from './tabDrafts';
+import {
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 
 export type Initial<T> = {
   unsaved?: boolean;
@@ -40,11 +48,20 @@ export function usePersistence<T>(
   value: T,
   onResult?: (draft: Initial<T> | undefined) => void,
 ) {
+  const source = useRef(start);
   const last = useRef(start.value),
     base = useRef(start.raw);
   const [persisted, setPersisted] = useState(start.available && !start.unsaved);
   useLayoutEffect(() => {
-    if (key !== start.key || Object.is(last.current, value)) return;
+    if (key !== start.key) return;
+    // Explicit discard loads the latest base and resets the editor in one commit.
+    if (source.current !== start) {
+      source.current = start;
+      base.current = start.raw;
+      last.current = start.value;
+      setPersisted(start.available && !start.unsaved);
+    }
+    if (Object.is(last.current, value)) return;
     last.current = value;
     try {
       const raw = JSON.stringify(value);
@@ -67,11 +84,57 @@ export function usePersistence<T>(
     } catch {
       // Return the last confirmed bytes too. A remount must not silently
       // authorize our draft to replace a value written by another tab.
-      onResult?.({ ...start, raw: base.current, value, unsaved: true });
+      onResult?.({
+        ...start,
+        raw: base.current,
+        value,
+        unsaved: true,
+        // After repairing bad bytes the last successful write is a valid base.
+        available: start.available || base.current !== start.raw,
+      });
       setPersisted(false);
     }
   }, [key, start, value, onResult]);
   return key === start.key && persisted;
+}
+
+export interface Recovery {
+  dirty: boolean;
+  position?: Position;
+  select: (position: Position) => void;
+  discard: () => void;
+}
+
+export function useRecord<T>(key: string, initial: T, valid: (v: unknown) => v is T) {
+  const drafts = useContext(TabDrafts);
+  const [record, load] = useState<Draft<T>>(
+    () =>
+      drafts?.read(key, valid) ?? {
+        start: readInitial(key, initial, valid),
+        past: [],
+        future: [],
+      },
+  );
+  const [dirty, mark] = useState(!!record.start.unsaved);
+  function remember(start: Initial<T> | undefined, past: T[] = [], future: T[] = []) {
+    mark(!!start);
+    drafts?.set(key, start ? { start, past, future } : undefined);
+  }
+  function recovery(reset: (value: T) => void): Recovery {
+    return {
+      dirty,
+      ...(record.position ? { position: record.position } : {}),
+      select: (position) => drafts?.select(key, position),
+      discard() {
+        if (key !== record.start.key || !dirty) return;
+        const start = readInitial(key, initial, valid);
+        remember(undefined);
+        load({ start, past: [], future: [] });
+        reset(start.value);
+      },
+    };
+  }
+  return { record, remember, recovery };
 }
 
 /** Storage is an enhancement: blocked, corrupt, or unavailable storage never breaks a demo. */
@@ -79,9 +142,9 @@ export function useStoredState<T>(
   key: string,
   initial: T,
   validate: (value: unknown) => value is T,
-): [T, Dispatch<SetStateAction<T>>, boolean] {
-  const [start] = useState(() => readInitial(key, initial, validate));
-  const [value, setValue] = useState<T>(() => start.value);
-  const persisted = usePersistence(key, start, value);
-  return [value, setValue, persisted];
+): [T, Dispatch<SetStateAction<T>>, boolean, Recovery] {
+  const { record, remember, recovery } = useRecord(key, initial, validate);
+  const [value, setValue] = useState<T>(() => record.start.value);
+  const persisted = usePersistence(key, record.start, value, remember);
+  return [value, setValue, persisted, recovery((next) => setValue(() => next))];
 }

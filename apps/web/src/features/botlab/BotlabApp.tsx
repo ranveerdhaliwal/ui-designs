@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import styles from './BotlabApp.module.css';
 import {
   Bot,
@@ -28,7 +29,7 @@ import {
   type CustomParts,
 } from './botProject';
 import { exportGif, exportPng } from './gifEncoder';
-import { SpriteStudio } from './SpriteStudio';
+import { SpriteStudio, confirmDiscardLayer } from './SpriteStudio';
 
 export function BotlabApp() {
   const [activeTab, setActiveTab] = useState<'constructor' | 'studio'>('constructor');
@@ -39,7 +40,7 @@ export function BotlabApp() {
     history.set((p) => ({ ...p, parts: typeof value === 'function' ? value(p.parts) : value }));
   const loadBot = (bot: Bot) => history.set({ version: 1, bot, parts: {} });
   const [sheet, setSheet] = useState<Bot[]>([]);
-  const [saved, setSaved, persisted] = useStoredState(
+  const [saved, setSaved, persisted, collection] = useStoredState(
     'botlab-collection-v3',
     legacyCollection(),
     isCollection,
@@ -51,6 +52,16 @@ export function BotlabApp() {
   const [showSticker, setShowSticker] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [storageMessage, setStorageMessage] = useState('');
+  const [exportError, failExport] = useState(false);
+  function download(action: () => void) {
+    try {
+      action();
+      failExport(false);
+      setMenuOpen(false);
+    } catch {
+      failExport(true);
+    }
+  }
   const exportRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,7 +69,10 @@ export function BotlabApp() {
       if (!exportRef.current?.contains(e.target as Node)) setMenuOpen(false);
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        exportRef.current?.querySelector('button')?.focus();
+      }
     };
     document.addEventListener('pointerdown', close);
     document.addEventListener('keydown', key);
@@ -95,6 +109,21 @@ export function BotlabApp() {
     save,
   });
   const importRef = useRef<HTMLInputElement>(null);
+  const [layerDirty, setLayerDirty] = useState(false);
+  const importVersion = useRef(0);
+  // Invalidate a slow file read when its destination changes or unmounts.
+  useLayoutEffect(
+    () => () => {
+      importVersion.current++;
+    },
+    [history.value, activeTab],
+  );
+  function selectRobot(project: BotProject) {
+    if (history.recovery.dirty || (layerDirty && !confirmDiscardLayer())) return;
+    history.set(project);
+    setActiveTab('constructor');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
   const stickerGrid = useMemo(() => composeGrid(current, {}, customParts), [current, customParts]);
   const stickerColors = useMemo<Record<string, string>>(
     () => ({ ...PALETTES[current.palette].colors }),
@@ -136,7 +165,9 @@ export function BotlabApp() {
             data-testid="botlab-app-set-active-tab"
             className={`${styles.tabBtn} ${activeTab === 'constructor' ? styles.activeTab : ''}`}
             aria-pressed={activeTab === 'constructor'}
-            onClick={() => setActiveTab('constructor')}
+            onClick={() => {
+              if (!layerDirty || confirmDiscardLayer()) setActiveTab('constructor');
+            }}
           >
             ✦ mascot constructor
           </button>
@@ -155,6 +186,7 @@ export function BotlabApp() {
             <EditorToolbar {...history} reset={() => history.set(initialProject)} />
             <button
               data-testid="botlab-app-open-project"
+              disabled={history.recovery.dirty}
               className={styles.actionBtn}
               onClick={() => importRef.current?.click()}
             >
@@ -163,6 +195,7 @@ export function BotlabApp() {
             <input
               data-testid="botlab-app-import-bot-lab-project"
               ref={importRef}
+              disabled={history.recovery.dirty}
               aria-label="Import BotLab project"
               type="file"
               accept="application/json,.json"
@@ -172,13 +205,16 @@ export function BotlabApp() {
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file) return;
+                const version = ++importVersion.current;
                 try {
                   if (file.size > 100000) throw new Error();
                   const value: unknown = JSON.parse(await file.text());
+                  if (version !== importVersion.current) return;
                   if (!isProject(value)) throw new Error();
                   history.set(value);
                   setStorageMessage('Project opened.');
                 } catch {
+                  if (version !== importVersion.current) return;
                   setStorageMessage('Choose a valid BotLab project JSON under 100 KB.');
                 }
               }}
@@ -187,6 +223,7 @@ export function BotlabApp() {
         )}
         {activeTab === 'studio' ? (
           <SpriteStudio
+            onDirty={setLayerDirty}
             activeBot={current}
             onApplyCustomPart={handleApplyCustomPart}
             customParts={customParts}
@@ -290,7 +327,10 @@ export function BotlabApp() {
                     data-testid="botlab-app-set-menu-open"
                     className={styles.actionBtn}
                     aria-expanded={menuOpen}
-                    onClick={() => setMenuOpen(!menuOpen)}
+                    onClick={() => {
+                      failExport(false);
+                      setMenuOpen(!menuOpen);
+                    }}
                   >
                     export ▾
                   </button>
@@ -312,6 +352,15 @@ export function BotlabApp() {
                         overflow: 'hidden',
                       }}
                     >
+                      {exportError && (
+                        <small
+                          data-testid="botlab-export-error"
+                          role="alert"
+                          style={{ padding: '0.5rem' }}
+                        >
+                          Export failed. Try again.
+                        </small>
+                      )}
                       <button
                         data-testid="botlab-app-png-sprite"
                         style={{
@@ -323,10 +372,7 @@ export function BotlabApp() {
                           fontSize: '0.8rem',
                           cursor: 'pointer',
                         }}
-                        onClick={() => {
-                          setMenuOpen(false);
-                          exportPng(current, customParts);
-                        }}
+                        onClick={() => download(() => exportPng(current, customParts))}
                       >
                         PNG sprite
                       </button>
@@ -341,28 +387,30 @@ export function BotlabApp() {
                           fontSize: '0.8rem',
                           cursor: 'pointer',
                         }}
-                        onClick={() => {
-                          setMenuOpen(false);
-                          exportGif(current, customParts);
-                        }}
+                        onClick={() => download(() => exportGif(current, customParts))}
                       >
                         animated GIF
                       </button>
                       <button
                         data-testid="botlab-app-project-json"
+                        aria-describedby="project-scope"
                         className={styles.actionBtn}
-                        onClick={() => {
-                          downloadBlob(
-                            new Blob([JSON.stringify(history.value, null, 2)], {
-                              type: 'application/json',
-                            }),
-                            'botlab-project.json',
-                          );
-                          setMenuOpen(false);
-                        }}
+                        onClick={() =>
+                          download(() => {
+                            downloadBlob(
+                              new Blob([JSON.stringify(history.value, null, 2)], {
+                                type: 'application/json',
+                              }),
+                              'botlab-project.json',
+                            );
+                          })
+                        }
                       >
                         Project JSON
                       </button>
+                      <small style={{ padding: '0.5rem' }} id="project-scope">
+                        JSON includes the character and all custom parts.
+                      </small>
                       <button
                         data-testid="botlab-app-sprite-sheet"
                         className={styles.actionBtn}
@@ -529,8 +577,26 @@ export function BotlabApp() {
           </div>
         )}
 
-        <p role="status" className={styles.storageMessage}>
-          {!persisted
+        {history.recovery.dirty && (
+          <DraftRecovery
+            name="robot"
+            label="Robot project"
+            includes="the character and all custom parts. Save or discard this draft before opening another robot"
+            value={history.value}
+            onDiscard={history.recovery.discard}
+          />
+        )}
+        {collection.dirty && (
+          <DraftRecovery
+            name="robots"
+            label="Robot collection"
+            includes="all saved characters and custom parts"
+            value={saved}
+            onDiscard={collection.discard}
+          />
+        )}
+        <p role="status" data-testid="botlab-status" className={styles.storageMessage}>
+          {!persisted || !history.persisted
             ? 'Storage unavailable. Export a project to keep your work.'
             : storageMessage ||
               'Draft autosaved on this device · Ctrl/⌘ Z to undo · Ctrl/⌘ S to save'}
@@ -539,7 +605,8 @@ export function BotlabApp() {
           <section className={styles.contactSheetSection} aria-label="Saved robot collection">
             <div className={styles.contactSheetHeader}>
               <h2>
-                Saved on this device <span>({saved.length})</span>
+                {collection.dirty ? 'Collection in this tab' : 'Saved on this device'}{' '}
+                <span>({saved.length})</span>
               </h2>
             </div>
             <div className={styles.contactSheetGrid}>
@@ -550,10 +617,8 @@ export function BotlabApp() {
                   key={i}
                   className={styles.contactCard}
                   aria-label={`Load saved robot ${i + 1}`}
-                  onClick={() => {
-                    history.set(bot);
-                    setActiveTab('constructor');
-                  }}
+                  disabled={history.recovery.dirty}
+                  onClick={() => selectRobot(bot)}
                 >
                   <SpriteCanvas bot={bot.bot} customParts={bot.parts} scale={4} dark={dark} />
                 </button>
@@ -582,10 +647,8 @@ export function BotlabApp() {
                 type="button"
                 aria-label={`Load robot ${idx + 1}`}
                 className={styles.contactCard}
-                onClick={() => {
-                  loadBot(botItem);
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                }}
+                disabled={history.recovery.dirty}
+                onClick={() => selectRobot({ version: 1, bot: botItem, parts: {} })}
                 title="Click to load mascot"
               >
                 <SpriteCanvas bot={botItem} scale={4} phase={idx * 200} dark={dark} />

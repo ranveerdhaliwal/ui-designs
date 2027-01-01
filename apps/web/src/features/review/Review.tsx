@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { demos, type Demo } from '@/data/demos';
 import { getAssetUrl } from '@/lib/assetUtils';
 import { downloadBlob } from '@/lib/download';
-import { readInitial, usePersistence, type Initial } from '@/hooks/useStoredState';
+import { useStoredState } from '@/hooks/useStoredState';
 import { observation } from './observations';
 import {
   criteria,
@@ -61,7 +61,9 @@ function Comparison({ study, width }: { study: Demo; width: number }) {
         <span>After · local</span>
       </div>
       {missing ? (
-        <p role="alert">Capture unavailable. Open the live study to inspect this view.</p>
+        <p data-testid="capture-error" role="alert">
+          Capture unavailable. Open the live study to inspect this view.
+        </p>
       ) : (
         <div
           className={both ? css.pair : css.wipe}
@@ -88,30 +90,13 @@ function Comparison({ study, width }: { study: Demo; width: number }) {
     </div>
   );
 }
-// One review per tab. Keep only failed edits across hash-route changes.
-const storageKey = 'browser-designs:reviews:v1';
-let pending: { draft: Initial<Reviews>; index: number } | undefined;
-function warnOnExit(event: BeforeUnloadEvent) {
-  event.preventDefault();
-  event.returnValue = true;
-}
-function remember(draft: Initial<Reviews> | undefined, index: number) {
-  pending = draft ? { draft, index } : undefined;
-  if (pending) window.addEventListener('beforeunload', warnOnExit);
-  else window.removeEventListener('beforeunload', warnOnExit);
-}
-
 export function Review() {
-  const [version, reset] = useState(0);
-  return <ReviewEditor key={version} discard={() => reset((n) => n + 1)} />;
-}
-
-function ReviewEditor({ discard }: { discard: () => void }) {
-  const [start] = useState(
-    () => pending?.draft ?? readInitial<Reviews>(storageKey, {}, validReviews),
+  const [items, update, saved, recovery] = useStoredState<Reviews>(
+    'browser-designs:reviews:v1',
+    {},
+    validReviews,
   );
-  const [items, update] = useState(start.value);
-  const [index, select] = useState(pending?.index ?? 0),
+  const [index, select] = useState(recovery.position?.index ?? 0),
     [width, size] = useState<number>(1440),
     [error, fail] = useState(false);
   const demo = demos[index]!,
@@ -119,7 +104,9 @@ function ReviewEditor({ discard }: { discard: () => void }) {
   const edit = (patch: Partial<Entry>) =>
     update((prev) => ({ ...prev, [demo.id]: { ...entry, ...patch } }));
   const done = demos.filter((d) => status(items[d.id]) === 'Reviewed').length;
-  const saved = usePersistence(storageKey, start, items, (draft) => remember(draft, index));
+  useLayoutEffect(() => {
+    if (recovery.dirty) recovery.select({ id: demo.id, index });
+  }, [recovery, demo.id, index]);
   function exportNotes() {
     try {
       downloadBlob(
@@ -148,24 +135,37 @@ function ReviewEditor({ discard }: { discard: () => void }) {
         <span>
           {done} / {demos.length} reviewed
         </span>
-        <button data-testid="review-export" onClick={exportNotes}>
+        <button
+          type="button"
+          aria-describedby="review-scope"
+          data-testid="review-export"
+          onClick={exportNotes}
+        >
           <Download size={16} />
           Export JSON
         </button>
       </div>
-      {error && <p role="alert">Export failed. Copy your notes before leaving.</p>}
+      <small className={css.scope} id="review-scope">
+        JSON includes your notes and ratings for every study.
+      </small>
+      {error && (
+        <p data-testid="review-export-error" role="alert">
+          Export failed. Copy your notes before leaving.
+        </p>
+      )}
       {!saved && (
-        <div role="alert" data-testid="review-warning">
-          Local storage is unavailable or changed elsewhere. Export your reviews before reloading.
-          {(start.unsaved || items !== start.value) && (
+        <div role="alert" className={css.warning} data-testid="review-warning">
+          <span>
+            Local storage is unavailable or changed elsewhere. Export your reviews before reloading.
+          </span>
+          {recovery.dirty && (
             <button
               type="button"
               data-testid="review-discard"
               onClick={() => {
                 if (!window.confirm('Discard unsaved reviews and reload the stored version?'))
                   return;
-                remember(undefined, index);
-                discard();
+                recovery.discard();
               }}
             >
               Discard draft and reload
@@ -258,7 +258,13 @@ function ReviewEditor({ discard }: { discard: () => void }) {
               onChange={(e) => edit({ note: e.target.value })}
             />
           </label>
-          <small role="status">{saved ? 'Stored in this browser' : 'Unsaved changes'}</small>
+          <small data-testid="review-save-status" role="status">
+            {saved
+              ? 'Stored in this browser'
+              : recovery.dirty
+                ? 'Unsaved changes'
+                : 'Storage unavailable'}
+          </small>
         </section>
       </div>
     </main>

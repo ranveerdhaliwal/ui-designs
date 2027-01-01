@@ -1,7 +1,7 @@
 import { useStoredState } from '@/hooks/useStoredState';
 import { downloadBlob } from '@/lib/download';
 import { ArrowLeft, ArrowRight, Maximize } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import styles from './SlideDeck.module.css';
 interface Theme {
   id: string;
@@ -9,12 +9,7 @@ interface Theme {
   slides: ReactNode[];
 }
 export function SlideDeck({ themes }: { themes: Theme[] }) {
-  const [themeId, setThemeId] = useState(themes[0]?.id ?? '');
-  const [index, setIndex] = useState(0);
-  const [scale, setScale] = useState(1);
-  const [fullscreen, setFullscreen] = useState(false);
-  const [showNotes, setShowNotes] = useState(false);
-  const [notes, setNotes, persisted] = useStoredState<Record<string, string>>(
+  const [notes, setNotes, persisted, recovery] = useStoredState<Record<string, string>>(
     'editorial-deck-notes-v1',
     {},
     (v): v is Record<string, string> =>
@@ -23,6 +18,16 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
       !Array.isArray(v) &&
       Object.values(v).every((n) => typeof n === 'string' && n.length <= 2000),
   );
+  const [themeId, setThemeId] = useState(recovery.position?.id ?? themes[0]?.id ?? '');
+  const [index, setIndex] = useState(recovery.position?.index ?? 0);
+  const [scale, setScale] = useState(1);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [showNotes, setShowNotes] = useState(recovery.dirty);
+  const [exportError, failExport] = useState(false);
+  const scope = useId();
+  useLayoutEffect(() => {
+    if (recovery.dirty) recovery.select({ id: themeId, index });
+  }, [recovery, themeId, index]);
   const [notice, setNotice] = useState('');
   const viewport = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
@@ -45,6 +50,8 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
   }, []);
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || !slides.length)
+        return;
       if (
         e.target instanceof HTMLElement &&
         e.target.closest('input,select,textarea,[contenteditable]')
@@ -96,13 +103,13 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
             <ArrowLeft size={17} />
           </button>
           <span aria-live="polite">
-            {current + 1} / {slides.length}
+            {slides.length ? current + 1 : 0} / {slides.length}
           </span>
           <button
             type="button"
             data-testid="slide-deck-next-slide"
             aria-label="Next slide"
-            disabled={current === slides.length - 1}
+            disabled={current >= slides.length - 1}
             onClick={() => setIndex(current + 1)}
           >
             <ArrowRight size={17} />
@@ -148,27 +155,54 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
           <button
             type="button"
             data-testid="slide-deck-download-blob"
-            onClick={() =>
-              downloadBlob(
-                new Blob(
-                  [
-                    slides
-                      .map((_, i) => `SLIDE ${i + 1}\n${notes[`${theme.id}-${i}`] ?? ''}`)
-                      .join('\n\n'),
-                  ],
-                  { type: 'text/plain' },
-                ),
-                `${theme.id}-speaker-notes.txt`,
-              )
-            }
+            aria-describedby={scope}
+            onClick={() => {
+              try {
+                downloadBlob(
+                  new Blob(
+                    [
+                      slides
+                        .map((_, i) => `SLIDE ${i + 1}\n${notes[`${theme.id}-${i}`] ?? ''}`)
+                        .join('\n\n'),
+                    ],
+                    { type: 'text/plain' },
+                  ),
+                  `${theme.id}-speaker-notes.txt`,
+                );
+                failExport(false);
+              } catch {
+                failExport(true);
+              }
+            }}
           >
             Export notes
           </button>
-          <small role="status" data-testid="notes-status">
+          {recovery.dirty && (
+            <button
+              type="button"
+              data-testid="notes-discard"
+              onClick={() => {
+                if (
+                  window.confirm('Discard unsaved notes across all themes and reload stored notes?')
+                ) {
+                  recovery.discard();
+                  failExport(false);
+                }
+              }}
+            >
+              Discard draft
+            </button>
+          )}
+          {exportError && (
+            <small role="alert" data-testid="notes-export-error">
+              Export failed. Copy your notes or try again.
+            </small>
+          )}
+          <small id={scope} role="status" data-testid="notes-status">
             {persisted
               ? 'Saved on this device.'
               : 'Storage changed or is unavailable. Export notes to keep your edits.'}{' '}
-            Notes are excluded from fullscreen.
+            Export includes all slides in this theme. Notes are excluded from fullscreen.
           </small>
         </div>
       )}

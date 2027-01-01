@@ -13,7 +13,7 @@ export const initialFilters = {
 function useCollection() {
   const [filters, setFilters] = useState(initialFilters);
   const [list, setList] = useState(false);
-  const [saved, setSaved, persisted] = useStoredState<DemoId[]>(
+  const [saved, setSaved, persisted, recovery] = useStoredState<DemoId[]>(
     'browser-designs:saved:v1',
     [],
     isSavedList,
@@ -23,7 +23,7 @@ function useCollection() {
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
     );
   }
-  return { filters, setFilters, list, setList, saved, toggleSaved, persisted };
+  return { filters, setFilters, list, setList, saved, toggleSaved, persisted, recovery };
 }
 
 // Keep the browsing position and filters useful on return without storing search terms.

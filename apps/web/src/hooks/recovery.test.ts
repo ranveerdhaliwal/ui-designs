@@ -11,6 +11,20 @@ afterEach(() => {
   localStorage.clear();
 });
 
+it('keeps the last successful revision after a failed update and an intervening write', () => {
+  const { result } = renderHook(useDocument);
+  act(() => result.current[1]('saved'));
+  const write = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+    throw Error('quota');
+  });
+  act(() => result.current[1]('pending'));
+  write.mockRestore();
+  localStorage.setItem(key, '"other"');
+  act(() => result.current[1]('more'));
+  expect(result.current[2]).toBe(false);
+  expect(localStorage.getItem(key)).toBe('"other"');
+});
+
 it('preserves malformed bytes before the first explicit replacement', () => {
   localStorage.setItem(key, '{broken');
   const { result } = renderHook(useDocument);

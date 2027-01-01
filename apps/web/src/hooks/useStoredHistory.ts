@@ -1,5 +1,4 @@
-import { readInitial, usePersistence } from './useStoredState';
-import { useState } from 'react';
+import { useRecord, usePersistence } from './useStoredState';
 import { useHistoryState } from './useHistoryState';
 /** Persist the committed editor value before paint, without a second state mirror. */
 export function useStoredHistory<T>(
@@ -7,8 +6,10 @@ export function useStoredHistory<T>(
   initial: T,
   validate: (value: unknown) => value is T,
 ) {
-  const [start] = useState(() => readInitial(key, initial, validate));
-  const history = useHistoryState(start.value);
-  const persisted = usePersistence(key, start, history.value);
-  return { ...history, persisted };
+  const { record, remember, recovery } = useRecord(key, initial, validate);
+  const { past, future, ...history } = useHistoryState(record.start.value, record);
+  const persisted = usePersistence(key, record.start, history.value, (draft) =>
+    remember(draft, past, future),
+  );
+  return { ...history, persisted, recovery: recovery(history.reset) };
 }

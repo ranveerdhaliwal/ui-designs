@@ -88,6 +88,25 @@
 .page button:not(:where([data-preview] *)):hover {
   border-color: #22251f;
 }
+.title:has(+ .scope) {
+  margin-bottom: 8px;
+}
+.scope {
+  text-align: right;
+  margin-bottom: 24px;
+}
+.warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: #fff0d3;
+  color: #683507;
+  border-radius: 8px;
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(360px, 31%);
@@ -272,6 +291,10 @@
   .title {
     gap: 12px;
     margin: 24px 0;
+  }
+  .scope {
+    text-align: left;
+    margin-bottom: 16px;
   }
   .switcher {
     flex-wrap: wrap;

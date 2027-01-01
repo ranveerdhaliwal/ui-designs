@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { useState } from 'react';
 import { useStoredState } from '@/hooks/useStoredState';
 import { Sky } from './Sky';
@@ -18,7 +19,7 @@ export function TransitDesk() {
   const [slot, setSlot] = useState(6),
     [target, setTarget] = useState(0),
     [duration, setDuration] = useState(2);
-  const [plan, setPlan, persisted] = useStoredState<Booking[]>(
+  const [plan, setPlan, persisted, recovery] = useStoredState<Booking[]>(
     'transit-desk.plan.v1',
     [],
     validPlan,
@@ -195,7 +196,20 @@ export function TransitDesk() {
         ) : (
           <p>Your shift is open. Reserve a visible target to add an observation.</p>
         )}
-        {!persisted && <p>Storage unavailable. Reservations will last for this visit.</p>}
+        {recovery.dirty && (
+          <DraftRecovery
+            name="transit"
+            label="Schedule"
+            includes="all reservations"
+            value={plan}
+            onDiscard={recovery.discard}
+          />
+        )}
+        {!persisted && (
+          <p data-testid="transit-status">
+            Storage unavailable. Reservations will last for this visit.
+          </p>
+        )}
       </section>
     </main>
   );

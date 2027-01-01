@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react';
+import { useBlocker } from '@tanstack/react-router';
+import { useState, useRef, useLayoutEffect } from 'react';
 import { EditorToolbar } from '@/components/ui/EditorToolbar';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useHistoryState } from '@/hooks/useHistoryState';
@@ -8,16 +9,23 @@ import { type CustomParts, type Slot } from './botProject';
 import { SpriteCanvas } from './SpriteCanvas';
 import styles from './SpriteStudio.module.css';
 type Tool = 'pencil' | 'eraser' | 'fill' | 'picker';
+export const confirmDiscardLayer = () =>
+  window.confirm(
+    'Discard this unapplied layer? Cancel to keep editing or apply it to your character.',
+  );
+
 export function SpriteStudio({
   activeBot,
   onApplyCustomPart,
   customParts,
   dark,
+  onDirty,
 }: {
   activeBot: Bot;
   onApplyCustomPart: (slot: Slot, part: Part) => void;
   customParts: CustomParts;
   dark: boolean;
+  onDirty: (dirty: boolean) => void;
 }) {
   const [slot, setSlot] = useState<Slot>('head');
   const starter = (key: Slot) =>
@@ -27,7 +35,18 @@ export function SpriteStudio({
   const [tool, setTool] = useState<Tool>('pencil');
   const [color, setColor] = useState('a');
   const [mirror, setMirror] = useState(true);
-  const [name, setName] = useState('My custom head');
+  const initialName = (s: Slot) => customParts[s]?.name ?? 'My custom ' + s;
+  const [name, setName] = useState(initialName('head'));
+  const dirty = name !== initialName(slot) || grid.some((row, i) => row !== starter(slot)[i]);
+  useLayoutEffect(() => {
+    onDirty(dirty);
+    return () => onDirty(false);
+  }, [onDirty, dirty]);
+  useBlocker({
+    disabled: !dirty,
+    enableBeforeUnload: dirty,
+    shouldBlockFn: () => !confirmDiscardLayer(),
+  });
   const [cursor, setCursor] = useState(0);
   const cells = useRef<HTMLDivElement>(null);
   const stroke = useRef<string | null>(null);
@@ -81,9 +100,10 @@ export function SpriteStudio({
               value={slot}
               onChange={(e) => {
                 const s = e.target.value as Slot;
+                if (dirty && !confirmDiscardLayer()) return;
                 setSlot(s);
                 history.reset([...starter(s)]);
-                setName(`My custom ${s}`);
+                setName(initialName(s));
               }}
             >
               {SLOTS.map(([s]) => (
@@ -211,7 +231,11 @@ export function SpriteStudio({
         >
           Apply custom {slot}
         </button>
-        <p>Your custom layer is included in saved robots and project exports.</p>
+        <p>
+          {dirty
+            ? 'Apply this layer before saving or exporting your robot.'
+            : 'Applied layers are included in saved robots and project exports.'}
+        </p>
       </aside>
     </section>
   );

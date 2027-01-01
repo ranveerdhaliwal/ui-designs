@@ -203,6 +203,9 @@
   padding: 36px 0;
   text-align: center;
 }
+.recovery {
+  margin-top: 1rem;
+}
 .saved {
   font-size: 10px;
   color: #675f50;

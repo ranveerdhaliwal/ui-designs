@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { useState } from 'react';
 import { Bookmark, Grid2X2 } from 'lucide-react';
 import { Accordion } from '@/components/ui/Accordion';
@@ -48,6 +49,18 @@ export function Example({ file }: { file: string }) {
             </Button>
             <Button disabled>Unavailable</Button>
           </>
+        );
+      case 'DraftRecovery':
+        return open ? (
+          <Button onClick={toggle}>Restore example</Button>
+        ) : (
+          <DraftRecovery
+            name="example"
+            label="Example"
+            includes="one sample note"
+            value={{ note: 'Review the illustration' }}
+            onDiscard={toggle}
+          />
         );
       case 'DemoAction':
         return <DemoAction className={css.action}>Try the local form</DemoAction>;

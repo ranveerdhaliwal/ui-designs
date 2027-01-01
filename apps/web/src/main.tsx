@@ -1,3 +1,4 @@
+import { createTabDrafts, TabDrafts } from '@/hooks/tabDrafts';
 import { router } from '@/router';
 import '@/styles/index.css';
 import { RouterProvider } from '@tanstack/react-router';
@@ -8,7 +9,9 @@ import { createRoot } from 'react-dom/client';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <RouterProvider router={router} />
+      <TabDrafts.Provider value={createTabDrafts()}>
+        <RouterProvider router={router} />
+      </TabDrafts.Provider>
     </MotionConfig>
   </StrictMode>,
 );

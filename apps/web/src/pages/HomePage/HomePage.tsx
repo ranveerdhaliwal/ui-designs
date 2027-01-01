@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import styles from '@/components/gallery/Gallery.module.css';
 import { GalleryCard } from '@/components/gallery/GalleryCard';
 import { initialFilters, useGallery } from '@/components/gallery/GalleryState';
@@ -17,7 +18,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useRef, useLayoutEffect } from 'react';
 
 export function HomePage() {
-  const { filters, setFilters, list, setList, saved, persisted } = useGallery();
+  const { filters, setFilters, list, setList, saved, persisted, recovery } = useGallery();
   const { query, category, intent, savedOnly } = filters;
   const navigate = useNavigate();
   const search = useRef<HTMLInputElement>(null);
@@ -174,7 +175,21 @@ export function HomePage() {
             {results.length} designs
           </p>
           {!persisted && (
-            <p role="status">Storage is unavailable. Saved designs will reset on reload.</p>
+            <div className={styles.storage}>
+              {recovery.dirty ? (
+                <DraftRecovery
+                  name="bookmarks"
+                  label="Saved designs"
+                  value={saved}
+                  includes="all bookmarked study IDs"
+                  onDiscard={recovery.discard}
+                />
+              ) : (
+                <p role="status" data-testid="gallery-storage">
+                  Saved designs could not be loaded. Changes may only last in this tab.
+                </p>
+              )}
+            </div>
           )}
           <div className={list ? styles.list : styles.grid}>
             {results.map((demo, i) => (

@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { useStoredHistory } from '@/hooks/useStoredHistory';
 import { EditorToolbar } from '@/components/ui/EditorToolbar';
 import { getAssetUrl } from '@/lib/assetUtils';
@@ -118,7 +119,7 @@ export function ResponsiveLanding() {
             />
             <ul>
               {tasks.map((task) => (
-                <li key={task.id}>
+                <li key={task.id} data-testid="planner-task" data-task={task.id}>
                   <button
                     data-testid="responsive-landing-set-tasks"
                     aria-label={`Mark ${task.text} ${task.done ? 'incomplete' : 'complete'}`}
@@ -143,11 +144,23 @@ export function ResponsiveLanding() {
             {tasks.length === 0 && (
               <p className={styles.empty}>An open page. Add your first priority.</p>
             )}
-            <p className={styles.saved}>
-              {persisted
-                ? 'Saved in this browser.'
-                : 'Storage unavailable. Your list lasts for this visit.'}
-            </p>
+            {history.recovery.dirty ? (
+              <div className={styles.recovery}>
+                <DraftRecovery
+                  name="priorities"
+                  label="Planner"
+                  includes="all priorities and completion states"
+                  value={history.value}
+                  onDiscard={history.recovery.discard}
+                />
+              </div>
+            ) : (
+              <p data-testid="planner-status" className={styles.saved}>
+                {persisted
+                  ? 'Saved in this browser.'
+                  : 'Storage unavailable. Your list lasts for this visit.'}
+              </p>
+            )}
           </div>
         ) : (
           <div className={styles.onboarding}>

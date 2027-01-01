@@ -1,3 +1,4 @@
+import { DraftRecovery } from '@/components/ui/DraftRecovery';
 import { Dialog } from '@/components/ui/Dialog';
 import { useStoredState } from '@/hooks/useStoredState';
 import { SectionLink } from '@/components/ui/SectionLink';
@@ -25,7 +26,7 @@ const products = [
   },
 ];
 export function FlyingPapersLanding() {
-  const [bag, setBag] = useStoredState(
+  const [bag, setBag, persisted, recovery] = useStoredState(
     'flying-papers-bag-v1',
     [0, 0, 0],
     (v): v is number[] =>
@@ -151,8 +152,21 @@ export function FlyingPapersLanding() {
         open={bagOpen}
         onOpenChange={setBagOpen}
         title={`Your bag (${total})`}
-        description="A sample collection, saved on this device."
+        description={
+          persisted
+            ? 'A sample collection, saved on this device.'
+            : 'Storage unavailable. Your bag lasts for this visit.'
+        }
       >
+        {recovery.dirty && (
+          <DraftRecovery
+            name="bag"
+            label="Sample bag"
+            includes="quantities for every product"
+            value={bag}
+            onDiscard={recovery.discard}
+          />
+        )}
         {total === 0 ? (
           <p>Your bag is waiting for a little personality.</p>
         ) : (

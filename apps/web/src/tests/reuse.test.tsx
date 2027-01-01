@@ -25,6 +25,16 @@ it('keeps reusable controls from submitting their surrounding form', () => {
   );
   expect(implicit.map((el) => el.dataset.testid)).toEqual([]);
 });
+it('does not hijack browser and host keyboard shortcuts in slide decks', () => {
+  render(<SlideDeck themes={[{ id: 'slides', name: 'Slides', slides: ['A', 'B'] }]} />);
+  for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) {
+    expect(fireEvent.keyDown(window, { key: 'ArrowRight', [modifier]: true })).toBe(true);
+    expect(screen.getByText('A')).toBeInTheDocument();
+  }
+  fireEvent.keyDown(window, { key: 'ArrowRight' });
+  expect(screen.getByText('B')).toBeInTheDocument();
+});
+
 it('lets a host cancel section navigation and moves focus when activated', () => {
   const action = vi.fn();
   const { rerender } = render(

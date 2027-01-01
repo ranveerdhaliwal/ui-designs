@@ -104,6 +104,40 @@ try {
     const download = page.waitForEvent('download');
     await activate(page.getByRole('link', { name: /Download artwork/ }));
     assert.equal((await download).suggestedFilename(), 'angel-garden.png');
+    await page.goto(base + '?test=storage#/');
+    const bookmark = button('Save The Apartment');
+    await bookmark.waitFor();
+    await page.evaluate(() => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'browser-designs:saved:v1') throw Error('quota');
+        write.call(this, key, value);
+      };
+    });
+    await activate(bookmark);
+    const warning = page.getByTestId('draft-recovery');
+    await warning.waitFor();
+    const gaps = await warning.evaluate((panel) => {
+      const bounds = panel.getBoundingClientRect();
+      const status = panel.querySelector('[role=status]').getBoundingClientRect();
+      const actions = panel.lastElementChild.getBoundingClientRect();
+      return [
+        status.left - bounds.left,
+        bounds.right - status.right,
+        status.top - bounds.top,
+        bounds.bottom - actions.bottom,
+        actions.top - status.bottom,
+        document.querySelector('[data-testid="gallery-card"]').getBoundingClientRect().top -
+          bounds.bottom,
+      ];
+    });
+    assert.deepEqual(gaps.map(Math.round), [12, 12, 12, 12, 8, 16]);
+    assert.equal(await page.getByTestId('gallery-storage').count(), 0);
+    await audit();
+    page.once('dialog', (d) => d.accept());
+    await activate(page.getByTestId('draft-discard'));
+    await warning.waitFor({ state: 'detached' });
+    assert.equal(await bookmark.getAttribute('aria-pressed'), 'false');
     assert.deepEqual(errors, []);
     console.log(
       'PASS',

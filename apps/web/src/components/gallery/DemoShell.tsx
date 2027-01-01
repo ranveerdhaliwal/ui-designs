@@ -57,7 +57,12 @@ export function DemoShell() {
           </nav>
         </header>
       )}
-      <div id="demo-content" tabIndex={-1} className={demo ? styles.demoContent : undefined}>
+      <div
+        data-testid="demo-content"
+        id="demo-content"
+        tabIndex={-1}
+        className={demo ? styles.demoContent : undefined}
+      >
         <GalleryProvider>
           <Outlet />
         </GalleryProvider>

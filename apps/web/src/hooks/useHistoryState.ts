@@ -51,11 +51,11 @@ export function historyReducer<T>(state: History<T>, action: Action<T>): History
   }
   return state;
 }
-export function useHistoryState<T>(initial: T) {
+export function useHistoryState<T>(initial: T, previous?: Pick<History<T>, 'past' | 'future'>) {
   const [history, dispatch] = useReducer(historyReducer<T>, {
-    past: [],
+    past: previous?.past ?? [],
     present: initial,
-    future: [],
+    future: previous?.future ?? [],
     group: undefined,
     time: 0,
   });
@@ -68,6 +68,8 @@ export function useHistoryState<T>(initial: T) {
   const redo = useCallback(() => dispatch({ type: 'redo' }), []);
   const reset = useCallback((value: T) => dispatch({ type: 'reset', value }), []);
   return {
+    past: history.past,
+    future: history.future,
     value: history.present,
     set,
     undo,

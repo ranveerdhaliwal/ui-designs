@@ -27,7 +27,7 @@ try {
       for (const v of result.violations) errors.push([route, v.id, v.nodes[0].failureSummary]);
       if (route === 'components') {
         const list = page.getByTestId('source-file');
-        assert.equal(await list.count(), 19);
+        assert.equal(await list.count(), 20);
         for (const item of await list.all()) {
           const file = await item.getAttribute('data-file');
           await item.click();
@@ -55,7 +55,7 @@ try {
       );
     }
     assert.deepEqual(errors, []);
-    console.log('PASS 19 examples, new route layouts and axe checks', width);
+    console.log('PASS 20 examples, new route layouts and axe checks', width);
     await ctx.close();
   }
   const desk = await b.newPage({
