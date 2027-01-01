@@ -15,6 +15,7 @@ export function AxisCursor() {
 
   return (
     <div
+      data-testid="axis-cursor"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}

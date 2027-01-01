@@ -12,8 +12,9 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
   const [themeId, setThemeId] = useState(themes[0]?.id ?? '');
   const [index, setIndex] = useState(0);
   const [scale, setScale] = useState(1);
+  const [fullscreen, setFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
-  const [notes, setNotes] = useStoredState<Record<string, string>>(
+  const [notes, setNotes, persisted] = useStoredState<Record<string, string>>(
     'editorial-deck-notes-v1',
     {},
     (v): v is Record<string, string> =>
@@ -25,6 +26,11 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
   const [notice, setNotice] = useState('');
   const viewport = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sync = () => setFullscreen(document.fullscreenElement === container.current);
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
   const theme = themes.find((t) => t.id === themeId) ?? themes[0];
   const slides = theme?.slides ?? [];
   const current = Math.min(index, Math.max(0, slides.length - 1));
@@ -56,14 +62,15 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [slides.length]);
-  if (!theme) return <p>No presentation themes available.</p>;
+  if (!theme) return <p data-testid="slide-deck">No presentation themes available.</p>;
   return (
-    <div className={styles.deckContainer} ref={container}>
+    <div data-testid="slide-deck" className={styles.deckContainer} ref={container}>
       <header className={styles.controls}>
         <span className={styles.brand}>Editorial Decks</span>
         <label>
           <span className="sr-only">Presentation theme</span>
           <select
+            data-testid="slide-deck-select"
             className={styles.select}
             value={theme.id}
             onChange={(e) => {
@@ -80,6 +87,8 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
         </label>
         <div className={styles.navigation}>
           <button
+            type="button"
+            data-testid="slide-deck-previous-slide"
             aria-label="Previous slide"
             disabled={current === 0}
             onClick={() => setIndex(current - 1)}
@@ -90,6 +99,8 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
             {current + 1} / {slides.length}
           </span>
           <button
+            type="button"
+            data-testid="slide-deck-next-slide"
             aria-label="Next slide"
             disabled={current === slides.length - 1}
             onClick={() => setIndex(current + 1)}
@@ -97,7 +108,9 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
             <ArrowRight size={17} />
           </button>
           <button
-            aria-label="Enter fullscreen"
+            type="button"
+            data-testid="slide-deck-enter-fullscreen"
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             onClick={async () => {
               try {
                 if (document.fullscreenElement) await document.exitFullscreen();
@@ -121,10 +134,11 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
         </div>
       </div>
       {showNotes && (
-        <div className={styles.notes}>
+        <div className={styles.notes} data-testid="slide-deck-notes">
           <label>
             Speaker notes / slide {current + 1}
             <textarea
+              data-testid="slide-deck-textarea"
               maxLength={2000}
               value={notes[`${theme.id}-${current}`] ?? ''}
               onChange={(e) => setNotes({ ...notes, [`${theme.id}-${current}`]: e.target.value })}
@@ -132,6 +146,8 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
             />
           </label>
           <button
+            type="button"
+            data-testid="slide-deck-download-blob"
             onClick={() =>
               downloadBlob(
                 new Blob(
@@ -148,17 +164,30 @@ export function SlideDeck({ themes }: { themes: Theme[] }) {
           >
             Export notes
           </button>
-          <small>Saved on this device. Notes are excluded from fullscreen.</small>
+          <small role="status" data-testid="notes-status">
+            {persisted
+              ? 'Saved on this device.'
+              : 'Storage changed or is unavailable. Export notes to keep your edits.'}{' '}
+            Notes are excluded from fullscreen.
+          </small>
         </div>
       )}
       <footer className={styles.footer}>
-        <button aria-expanded={showNotes} onClick={() => setShowNotes(!showNotes)}>
+        <button
+          type="button"
+          data-testid="slide-deck-set-show-notes"
+          aria-expanded={showNotes}
+          onClick={() => setShowNotes(!showNotes)}
+        >
           Speaker notes
         </button>
         <span>{notice || 'Use the arrow keys to move between slides.'}</span>
         <div aria-label="Slide selector">
           {slides.map((_, i) => (
             <button
+              type="button"
+              data-testid="slide-deck-set-index"
+              data-slide={i + 1}
               key={i}
               aria-label={`Go to slide ${i + 1}`}
               aria-pressed={i === current}

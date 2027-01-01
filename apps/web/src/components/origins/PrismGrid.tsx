@@ -21,6 +21,7 @@ export function PrismGrid({
   }
   return (
     <div
+      data-testid="prism-grid"
       className={className}
       onPointerDown={move}
       onPointerMove={move}

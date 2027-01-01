@@ -5,13 +5,26 @@ import { Bookmark, ArrowUpRight } from 'lucide-react';
 import { useGallery } from './GalleryState';
 import styles from './Gallery.module.css';
 
-export function GalleryCard({ demo, priority }: { demo: Demo; priority: boolean }) {
+export function GalleryCard({
+  demo,
+  priority,
+  onRemove,
+}: {
+  demo: Demo;
+  priority: boolean;
+  onRemove: () => void;
+}) {
   const { saved, toggleSaved, list } = useGallery();
   const selected = saved.includes(demo.id);
   const preview = getAssetUrl(demo.preview);
   return (
-    <article className={styles.card}>
-      <Link to={demo.path} className={styles.cardLink} aria-label={demo.title}>
+    <article data-demo={demo.id} data-testid="gallery-card" className={styles.card}>
+      <Link
+        data-testid="gallery-card-link"
+        to={demo.path}
+        className={styles.cardLink}
+        aria-label={demo.title}
+      >
         <div className={styles.preview}>
           <img
             src={preview}
@@ -38,10 +51,14 @@ export function GalleryCard({ demo, priority }: { demo: Demo; priority: boolean 
         <p>{demo.description}</p>
       </Link>
       <button
+        data-testid="gallery-card-toggle-saved"
         aria-pressed={selected}
         aria-label={`Save ${demo.title}`}
         title={selected ? 'Remove from saved' : 'Save design'}
-        onClick={() => toggleSaved(demo.id)}
+        onClick={() => {
+          if (selected) onRemove();
+          toggleSaved(demo.id);
+        }}
         className={styles.bookmark}
       >
         <Bookmark size={19} fill={selected ? 'currentColor' : 'none'} />

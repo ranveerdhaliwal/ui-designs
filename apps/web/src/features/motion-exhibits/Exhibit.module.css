@@ -32,6 +32,8 @@
   border-bottom: 1px solid var(--line);
 }
 .brand {
+  min-height: 36px;
+  align-items: center;
   font:
     600 23px Georgia,
     serif;
@@ -40,12 +42,12 @@
   gap: 5px;
 }
 .brand span {
-  font: 9px monospace;
+  font: 11px monospace;
   margin-top: 3px;
 }
 .edition,
 .number {
-  font: 9px monospace;
+  font: 11px monospace;
   letter-spacing: 0.14em;
 }
 .scene {
@@ -93,7 +95,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font: 8px monospace;
+  font: 10px monospace;
   letter-spacing: 0.15em;
 }
 .transport {
@@ -113,6 +115,7 @@
   gap: 32px;
 }
 .transport button {
+  min-width: 32px;
   color: inherit;
   background: none;
   border: 0;
@@ -128,7 +131,7 @@
   gap: 10px;
 }
 .transport nav button span {
-  font: 9px monospace;
+  font: 11px monospace;
 }
 .transport nav button[aria-current]:after {
   content: '';
@@ -173,6 +176,7 @@
   font: 10px monospace;
 }
 .controls input {
+  height: 28px;
   accent-color: var(--fg);
   width: 180px;
   cursor: pointer;
@@ -182,7 +186,7 @@
 }
 .afterword > p,
 .afterword > span {
-  font: 9px monospace;
+  font: 11px monospace;
   letter-spacing: 0.12em;
 }
 .afterword h2 {
@@ -237,6 +241,8 @@
   --line: #f1e7d340;
 }
 .exhibit[data-exhibit='precision'] .brand {
+  min-height: 36px;
+  align-items: center;
   font:
     500 19px Arial,
     sans-serif;
@@ -255,6 +261,8 @@
   --line: #f4f3e933;
 }
 .exhibit[data-exhibit='chromatic'] .brand {
+  min-height: 36px;
+  align-items: center;
   font:
     bold 23px Arial,
     sans-serif;
@@ -269,12 +277,23 @@
 .exhibit[data-exhibit='chromatic'] .copy {
   top: 14%;
 }
+@media (min-width: 601px) {
+  .exhibit[data-exhibit='chromatic'] .copy {
+    background: linear-gradient(90deg, var(--bg) 75%, transparent);
+    padding-right: 48px;
+  }
+  .exhibit[data-exhibit='chromatic'] .copy h1 {
+    font-size: clamp(52px, min(6vw, 9svh), 100px);
+  }
+}
 .exhibit[data-exhibit='metamorphosis'] {
   --bg: #f25c3d;
   --fg: #251b24;
   --line: #251b2440;
 }
 .exhibit[data-exhibit='metamorphosis'] .brand {
+  min-height: 36px;
+  align-items: center;
   font:
     bold 21px Arial,
     sans-serif;

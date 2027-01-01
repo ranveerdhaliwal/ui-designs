@@ -34,7 +34,7 @@
 .hero {
   position: relative;
   min-height: 760px;
-  padding: 70px 4% 30px;
+  padding: 48px 4% 32px;
   text-align: center;
 }
 .hero > p,
@@ -46,7 +46,7 @@
   font-size: clamp(70px, 11vw, 172px);
   line-height: 0.86;
   letter-spacing: -0.075em;
-  margin: 42px 0 170px;
+  margin: 40px 0 32px;
   font-weight: 900;
 }
 .hero h1 em {
@@ -57,9 +57,8 @@
   width: 180px;
   height: 200px;
   background: #f9f0d0;
-  position: absolute;
-  top: 330px;
-  left: calc(50% - 90px);
+  position: relative;
+  margin: 0 auto 32px;
   border-radius: 48% 48% 20% 20%;
   transform: rotate(-12deg);
   box-shadow: 15px 20px 0 #3e3c6b35;
@@ -370,17 +369,16 @@
   }
   .hero {
     min-height: 680px;
-    padding: 65px 20px 30px;
+    padding: 48px 16px 32px;
   }
   .hero h1 {
     font-size: clamp(52px, 12vw, 84px);
-    margin: 35px 0 220px;
+    margin: 32px 0 24px;
   }
   .mascot {
-    top: 255px;
+    margin-bottom: 32px;
     width: 145px;
     height: 165px;
-    left: calc(50% - 72px);
   }
   .heroBottom {
     flex-wrap: wrap;

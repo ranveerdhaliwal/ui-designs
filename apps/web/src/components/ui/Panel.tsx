@@ -11,6 +11,7 @@ export interface PanelProps {
 export const Panel: React.FC<PanelProps> = ({ children, side = 'left', className = '', style }) => {
   return (
     <aside
+      data-testid="panel"
       className={`${styles.panel} ${side === 'right' ? styles.right : ''} ${className}`}
       style={style}
     >

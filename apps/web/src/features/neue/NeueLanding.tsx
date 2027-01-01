@@ -29,7 +29,7 @@ const projects = [
 ];
 export function NeueLanding() {
   return (
-    <div className={styles.container}>
+    <div data-testid="neue-landing" className={styles.container}>
       <header className={styles.nav}>
         <span>
           NEUE

@@ -61,11 +61,11 @@ export function Exhibit({
   };
   const c = config.chapters[chapter]!;
   return (
-    <main className={styles.exhibit} data-exhibit={config.id}>
+    <main data-testid="exhibit" className={styles.exhibit} data-exhibit={config.id}>
       <section ref={story} className={styles.story} data-story data-still={still}>
         <div className={styles.stage} data-stage data-chapter={chapter}>
           <header className={styles.masthead}>
-            <a href={`#/${config.id}`} className={styles.brand}>
+            <a data-testid="exhibit-brand" href={`#/${config.id}`} className={styles.brand}>
               {config.title}
               <span>®</span>
             </a>
@@ -91,6 +91,7 @@ export function Exhibit({
             <nav aria-label={`${config.title} chapters`}>
               {config.chapters.map((item, i) => (
                 <button
+                  data-testid="exhibit-jump"
                   key={item.name}
                   onClick={() => jump(i)}
                   aria-current={i === chapter ? 'step' : undefined}
@@ -101,6 +102,7 @@ export function Exhibit({
               ))}
             </nav>
             <button
+              data-testid="exhibit-set-paused"
               className={styles.pause}
               disabled={!!reduced}
               aria-pressed={still}
@@ -119,10 +121,10 @@ export function Exhibit({
         <p>BEHIND THE STUDY / {config.number}</p>
         <h2>{config.note}</h2>
         <div>
-          <button onClick={() => jump(0)}>
+          <button data-testid="exhibit-jump" onClick={() => jump(0)}>
             Experience again <RotateCcw size={15} />
           </button>
-          <a href={`#/${config.next}`}>
+          <a data-testid="exhibit-next" href={`#/${config.next}`}>
             Next: {config.nextTitle} <ArrowUpRight size={16} />
           </a>
         </div>

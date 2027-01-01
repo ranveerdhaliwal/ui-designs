@@ -17,6 +17,7 @@ export function MeshHover() {
 
   return (
     <div
+      data-testid="mesh-hover"
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setMouse({ x: 0, y: 0 })}

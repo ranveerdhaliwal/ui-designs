@@ -162,7 +162,7 @@ import {
   };
 
   return (
-    <main className={styles.container}>
+    <main data-testid="motion-sites-showcase" className={styles.container}>
       <header className={styles.header}>
         <div>
           <h1 className={styles.title}>Small moments. Richer worlds.</h1>
@@ -173,6 +173,7 @@ import {
         </div>
 
         <a
+          data-testid="motionsites-credit"
           href="https://motionsites.ai/"
           target="_blank"
           rel="noopener noreferrer"
@@ -186,6 +187,7 @@ import {
       <div className={styles.tabsBar} role="group" aria-label="Illustrated studies">
         {tabs.map(({ id, name, icon: Icon }) => (
           <button
+            data-testid="motion-sites-showcase-select-tab"
             key={id}
             className={styles.tabBtn}
             aria-pressed={activeTab === id}
@@ -202,6 +204,7 @@ import {
             <span>Artwork</span>
             {(['hd', 'ref'] as const).map((mode) => (
               <button
+                data-testid="motion-sites-showcase-button"
                 key={mode}
                 className={styles.toggleBtn}
                 aria-pressed={assetMode === mode}
@@ -215,6 +218,7 @@ import {
             ))}
           </div>
           <button
+            data-testid="motion-sites-showcase-set-show-code-drawer"
             className={styles.codeToggleBtn}
             onClick={() => setShowCodeDrawer(!showCodeDrawer)}
             aria-expanded={showCodeDrawer}
@@ -227,7 +231,11 @@ import {
           <div className={styles.codeDrawer}>
             <div className={styles.codeHeader}>
               <span>Portable Component Import Snippet</span>
-              <button className={styles.copyCodeBtn} onClick={handleCopyCode}>
+              <button
+                data-testid="motion-sites-showcase-handle-copy-code"
+                className={styles.copyCodeBtn}
+                onClick={handleCopyCode}
+              >
                 {copiedCode ? <Check size={14} color="#4ade80" /> : <Copy size={14} />}
                 {copiedCode ? 'Copied to Clipboard!' : 'Copy Snippet'}
               </button>
@@ -247,7 +255,11 @@ import {
                   <h2>
                     {name} · {caption}
                   </h2>
-                  <button onClick={() => selectTab(id)} aria-label={`Expand ${name}`}>
+                  <button
+                    data-testid="motion-sites-showcase-select-tab"
+                    onClick={() => selectTab(id)}
+                    aria-label={`Expand ${name}`}
+                  >
                     <Maximize2 size={13} />
                     Expand
                   </button>

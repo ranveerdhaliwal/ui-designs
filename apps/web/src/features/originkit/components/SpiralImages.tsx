@@ -1,10 +1,12 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function SpiralImages() {
+  const still = useReducedMotion();
   const images = Array.from({ length: 8 });
 
   return (
     <div
+      data-testid="spiral-images"
       style={{
         width: '100%',
         height: '100%',
@@ -15,7 +17,7 @@ export function SpiralImages() {
       }}
     >
       <motion.div
-        animate={{ rotateY: 360 }}
+        animate={still ? { rotateY: 0 } : { rotateY: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
         style={{
           width: '100px',

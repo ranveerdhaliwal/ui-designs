@@ -36,7 +36,7 @@ export function FlyingPapersLanding() {
   const change = (i: number, d: number) =>
     setBag((prev) => prev.map((n, j) => (i === j ? Math.max(0, Math.min(9, n + d)) : n)));
   return (
-    <div className={styles.container}>
+    <div data-testid="flying-papers-landing" className={styles.container}>
       <header className={styles.header}>
         <SectionLink target="collection">
           THE GOODS <ArrowDown size={14} />
@@ -46,7 +46,9 @@ export function FlyingPapersLanding() {
           <br />
           PAPERS®
         </strong>
-        <button onClick={() => setBagOpen(true)}>BAG ({total})</button>
+        <button data-testid="flying-papers-landing-set-bag-open" onClick={() => setBagOpen(true)}>
+          BAG ({total})
+        </button>
       </header>
       <section className={styles.hero}>
         <p>SMALL PAPER. BIG PERSONALITY.</p>
@@ -55,7 +57,7 @@ export function FlyingPapersLanding() {
           <br />
           <em>TAKE FLIGHT.</em>
         </h1>
-        <div className={styles.mascot} aria-hidden="true">
+        <div data-testid="flying-mascot" className={styles.mascot} aria-hidden="true">
           <i />
           <i />
           <b />
@@ -108,7 +110,11 @@ export function FlyingPapersLanding() {
                   <h3>{product.name}</h3>
                   <p>{product.tag}</p>
                 </div>
-                <button aria-label={`Add ${product.name} to bag`} onClick={() => change(i, 1)}>
+                <button
+                  data-testid="flying-papers-landing-change"
+                  aria-label={`Add ${product.name} to bag`}
+                  onClick={() => change(i, 1)}
+                >
                   <Plus size={22} />
                 </button>
               </div>
@@ -156,11 +162,16 @@ export function FlyingPapersLanding() {
                 <div className={styles.bagRow} key={product.name}>
                   <strong>{product.name}</strong>
                   <div>
-                    <button aria-label={`Remove one ${product.name}`} onClick={() => change(i, -1)}>
+                    <button
+                      data-testid="flying-papers-landing-change"
+                      aria-label={`Remove one ${product.name}`}
+                      onClick={() => change(i, -1)}
+                    >
                       <Minus size={15} />
                     </button>
                     <output>{bag[i]}</output>
                     <button
+                      data-testid="flying-papers-landing-change"
                       aria-label={`Add one ${product.name}`}
                       onClick={() => change(i, 1)}
                       disabled={bag[i] >= 9}
@@ -173,7 +184,11 @@ export function FlyingPapersLanding() {
           )
         )}
         <p className={styles.note}>This is a local preview. No orders or payments are taken.</p>
-        <button className={styles.keepExploring} onClick={() => setBagOpen(false)}>
+        <button
+          data-testid="flying-papers-landing-set-bag-open"
+          className={styles.keepExploring}
+          onClick={() => setBagOpen(false)}
+        >
           KEEP EXPLORING <ArrowUpRight size={18} />
         </button>
       </Dialog>

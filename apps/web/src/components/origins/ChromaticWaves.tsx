@@ -37,6 +37,7 @@ export const ChromaticWaves: React.FC<ChromaticWavesProps> = ({ className = '', 
 
   return (
     <canvas
+      data-testid="chromatic-waves"
       ref={canvasRef}
       className={className}
       style={{ width: '100%', height: '100%', display: 'block', background: 'transparent' }}

@@ -52,6 +52,7 @@
   letter-spacing: -1px;
 }
 .header button {
+  min-height: 40px;
   background: none;
   border: 0;
   color: #675f50;
@@ -117,18 +118,18 @@
 }
 .navigation > div {
   display: flex;
-  gap: 10px;
+  gap: 0;
 }
 .navigation > div button {
-  width: 7px;
-  height: 7px;
+  width: 28px;
+  height: 32px;
   border-radius: 50%;
   border: 0;
-  background: #dedbce;
+  background: radial-gradient(circle, #bbb6a6 4px, transparent 4.5px);
   padding: 0;
 }
 .navigation > div button[aria-pressed='true'] {
-  background: #79866a;
+  background: radial-gradient(circle, #515d43 5px, transparent 5.5px);
 }
 .planner {
   padding: 28px;

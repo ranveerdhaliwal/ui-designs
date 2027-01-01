@@ -41,6 +41,7 @@ export function TypewriterFooter() {
 
   return (
     <div
+      data-testid="typewriter-footer"
       style={{
         fontFamily: "'JetBrains Mono', monospace",
         fontSize: '0.875rem',

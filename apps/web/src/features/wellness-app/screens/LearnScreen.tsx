@@ -29,7 +29,7 @@ export function LearnScreen() {
       r.title.toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <section className={styles.container}>
+    <section data-testid="learn-screen" className={styles.container}>
       <span className={styles.eyebrow}>A LITTLE PERSPECTIVE</span>
       <h1>
         Something
@@ -40,6 +40,7 @@ export function LearnScreen() {
         <Search size={15} />
         <span className="sr-only">Search reflections</span>
         <input
+          data-testid="learn-screen-query"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Find a little inspiration"
@@ -52,7 +53,12 @@ export function LearnScreen() {
       />
       <div className={styles.filters}>
         {['All', 'Routine', 'Reflection'].map((c) => (
-          <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>
+          <button
+            data-testid="learn-screen-set-category"
+            key={c}
+            aria-pressed={category === c}
+            onClick={() => setCategory(c)}
+          >
             {c}
           </button>
         ))}

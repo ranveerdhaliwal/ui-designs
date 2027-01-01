@@ -50,9 +50,9 @@ export function EragonLanding() {
     return () => window.removeEventListener('keydown', key);
   }, []);
   return (
-    <div className={styles.container}>
+    <div data-testid="eragon-landing" className={styles.container}>
       <header className={styles.nav}>
-        <a href="#/eragon" className={styles.logo}>
+        <a data-testid="eragon-home" href="#/eragon" className={styles.logo}>
           <Layers size={23} /> eragon
         </a>
         <nav>
@@ -86,6 +86,7 @@ export function EragonLanding() {
             </div>
             {answers.map((a, i) => (
               <button
+                data-testid="eragon-landing-button"
                 key={a.title}
                 aria-pressed={active === i}
                 onClick={() => {
@@ -111,6 +112,7 @@ export function EragonLanding() {
             <label className={styles.search}>
               <Search size={17} />
               <input
+                data-testid="eragon-landing-search-workspace-documents"
                 ref={search}
                 aria-label="Search workspace documents"
                 value={query}
@@ -124,7 +126,11 @@ export function EragonLanding() {
                 <article key={t}>
                   <FileText size={19} />
                   <h3>
-                    <button className={styles.documentLink} onClick={() => setDocument(t)}>
+                    <button
+                      data-testid="eragon-landing-set-document"
+                      className={styles.documentLink}
+                      onClick={() => setDocument(t)}
+                    >
                       {t}
                       <ArrowUpRight size={14} />
                     </button>
@@ -195,7 +201,11 @@ export function EragonLanding() {
           {current.items
             .filter((t) => t !== document)
             .map((t) => (
-              <button key={t} onClick={() => setDocument(t)}>
+              <button
+                data-testid="eragon-landing-set-document"
+                key={t}
+                onClick={() => setDocument(t)}
+              >
                 {t}
                 <ArrowRight size={14} />
               </button>

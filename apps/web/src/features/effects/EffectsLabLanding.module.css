@@ -87,10 +87,11 @@
   margin-top: 14px;
 }
 .presets button {
+  min-height: 32px;
   background: none;
   border: 0;
-  color: #8eaa75;
-  font-size: 9px;
+  color: #b0ca98;
+  font-size: 11px;
   padding: 4px 0;
 }
 .fonts {

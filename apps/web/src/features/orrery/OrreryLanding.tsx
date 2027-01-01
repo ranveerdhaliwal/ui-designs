@@ -72,14 +72,14 @@ export function OrreryLanding() {
     }
   };
   return (
-    <main className={styles.page}>
+    <main data-testid="orrery-landing" className={styles.page}>
       <header className={styles.header}>
-        <a href="#/orrery" className={styles.wordmark}>
+        <a data-testid="orrery-home" href="#/orrery" className={styles.wordmark}>
           <Orbit size={24} />
           orrery<span>®</span>
         </a>
         <span className={styles.headerNote}>A SMALL OBSERVATORY OF IMAGINARY THINGS</span>
-        <button onClick={(e) => jump(0, e.detail === 0)}>
+        <button data-testid="orrery-landing-jump" onClick={(e) => jump(0, e.detail === 0)}>
           Explore the study <ArrowDown size={14} />
         </button>
       </header>
@@ -150,6 +150,7 @@ export function OrreryLanding() {
             <nav aria-label="Observatory chapters">
               {chapters.map((c, i) => (
                 <button
+                  data-testid="orrery-landing-jump"
                   key={c.name}
                   aria-current={chapter === i ? 'step' : undefined}
                   onClick={(e) => jump(i, e.detail === 0)}
@@ -160,6 +161,7 @@ export function OrreryLanding() {
               ))}
             </nav>
             <button
+              data-testid="orrery-landing-set-still"
               className={styles.still}
               disabled={!!prefersReduced}
               aria-pressed={staticMode}
@@ -169,6 +171,7 @@ export function OrreryLanding() {
               {prefersReduced ? 'Reduced motion' : still ? 'Still mode on' : 'Still mode'}
             </button>
             <button
+              data-testid="orrery-landing-save-plate"
               className={styles.save}
               onClick={save}
               aria-label="Save plate"
@@ -195,7 +198,11 @@ export function OrreryLanding() {
             A circle. A line. A change in perspective. This entire little universe is drawn in the
             browser, and every movement follows your scroll.
           </p>
-          <button className={styles.again} onClick={(e) => jump(0, e.detail === 0)}>
+          <button
+            data-testid="orrery-landing-jump"
+            className={styles.again}
+            onClick={(e) => jump(0, e.detail === 0)}
+          >
             Take another look <RotateCcw size={16} />
           </button>
         </div>
@@ -219,7 +226,7 @@ export function OrreryLanding() {
             },
           ].map((item, i) => (
             <details key={item.name}>
-              <summary>
+              <summary data-testid="orrery-details">
                 <span>0{i + 1}</span>
                 {item.name}
               </summary>

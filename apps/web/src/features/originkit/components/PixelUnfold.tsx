@@ -9,6 +9,7 @@ export function PixelUnfold() {
 
   return (
     <div
+      data-testid="pixel-unfold"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{

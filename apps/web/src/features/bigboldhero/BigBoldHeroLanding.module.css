@@ -144,6 +144,7 @@
   border-top: 1px solid color-mix(in srgb, var(--world-ink), transparent 80%);
 }
 .footer button {
+  min-height: 40px;
   border: 0;
   background: none;
   color: inherit;
@@ -181,7 +182,7 @@
   }
   .world[data-light='true'] .scrim,
   .world[data-align='center'][data-light='true'] .scrim {
-    background: linear-gradient(110deg, #f7f5e0ed, #f7f5e099 54%, #f7f5e044);
+    background: linear-gradient(110deg, #f7f5e0ed, #f7f5e0cc 54%, #f7f5e044);
   }
   .navLabel {
     display: none;

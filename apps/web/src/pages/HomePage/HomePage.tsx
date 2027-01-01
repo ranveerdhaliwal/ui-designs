@@ -2,9 +2,19 @@ import styles from '@/components/gallery/Gallery.module.css';
 import { GalleryCard } from '@/components/gallery/GalleryCard';
 import { initialFilters, useGallery } from '@/components/gallery/GalleryState';
 import { categories, filterDemos, intents, type Intent } from '@/data/demos';
-import { ArrowUp, Bookmark, ChevronDown, Grid2X2, List, Search, Shuffle, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Bookmark,
+  ChevronDown,
+  Grid2X2,
+  List,
+  Search,
+  Shuffle,
+  X,
+} from 'lucide-react';
 import { useNavigate } from '@tanstack/react-router';
-import { useRef } from 'react';
+import { useRef, useLayoutEffect } from 'react';
 
 export function HomePage() {
   const { filters, setFilters, list, setList, saved, persisted } = useGallery();
@@ -16,18 +26,31 @@ export function HomePage() {
   );
   const results =
     category === 'All' ? matches : matches.filter((demo) => demo.category === category);
+  const removed = useRef<number | null>(null);
+  const listing = useRef<HTMLElement>(null);
+  const showAll = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (removed.current === null) return;
+    const index = Math.min(removed.current, results.length - 1);
+    removed.current = null;
+    const next = listing.current?.querySelectorAll<HTMLButtonElement>(
+      '[data-testid="gallery-card-toggle-saved"]',
+    )[index];
+    (next ?? showAll.current)?.focus();
+  }, [results]);
   const noSaved = savedOnly && saved.length === 0;
   const reset = () => setFilters(initialFilters);
 
   return (
-    <div className={styles.gallery}>
+    <div data-testid="home-page" className={styles.gallery}>
       <header className={styles.topbar}>
-        <a href="#/" className={styles.wordmark} onClick={reset}>
+        <a data-testid="gallery-home" href="#/" className={styles.wordmark} onClick={reset}>
           <span aria-hidden="true" className={styles.mark} />
           Browser Designs
         </a>
         <nav aria-label="Collection">
           <button
+            data-testid="home-page-set-filters"
             aria-pressed={savedOnly}
             onClick={() => setFilters({ ...initialFilters, savedOnly: !savedOnly })}
           >
@@ -35,6 +58,7 @@ export function HomePage() {
             Saved <span>{saved.length}</span>
           </button>
           <button
+            data-testid="home-page-navigate"
             className={styles.random}
             disabled={!results.length}
             title="Open a random result"
@@ -58,10 +82,19 @@ export function HomePage() {
                 ? 'Your shortlist on this device.'
                 : 'A collection of interactive websites, tools and motion studies.'}
             </p>
+            <nav aria-label="Resources" className={styles.resources}>
+              <a href="#/components" data-testid="gallery-components">
+                Component library <ArrowUpRight size={15} />
+              </a>
+              <a href="#/review" data-testid="gallery-review">
+                Design review <ArrowUpRight size={15} />
+              </a>
+            </nav>
           </div>
           <div className={styles.search}>
             <Search size={18} />
             <input
+              data-testid="home-page-search-designs"
               ref={search}
               value={query}
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
@@ -71,6 +104,7 @@ export function HomePage() {
             />
             {query && (
               <button
+                data-testid="home-page-clear-search"
                 aria-label="Clear search"
                 onClick={() => {
                   setFilters({ ...filters, query: '' });
@@ -86,6 +120,7 @@ export function HomePage() {
           <div className={styles.filters} role="group" aria-label="Filter by category">
             {categories.map((item) => (
               <button
+                data-testid="home-page-set-filters"
                 key={item}
                 aria-pressed={category === item}
                 onClick={() => setFilters({ ...filters, category: item })}
@@ -102,6 +137,7 @@ export function HomePage() {
           <div className={styles.options}>
             <label className={styles.intent}>
               <select
+                data-testid="home-page-what-would-you-like-to-do"
                 aria-label="What would you like to do?"
                 value={intent}
                 onChange={(e) => setFilters({ ...filters, intent: e.target.value as Intent })}
@@ -113,16 +149,26 @@ export function HomePage() {
               <ChevronDown size={15} />
             </label>
             <div className={styles.views} role="group" aria-label="Layout">
-              <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+              <button
+                data-testid="home-page-grid-view"
+                aria-label="Grid view"
+                aria-pressed={!list}
+                onClick={() => setList(false)}
+              >
                 <Grid2X2 size={17} />
               </button>
-              <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+              <button
+                data-testid="home-page-list-view"
+                aria-label="List view"
+                aria-pressed={list}
+                onClick={() => setList(true)}
+              >
                 <List size={19} />
               </button>
             </div>
           </div>
         </div>
-        <section aria-label="Designs">
+        <section ref={listing} aria-label="Designs">
           <h2 className="sr-only">Designs</h2>
           <p className="sr-only" role="status">
             {results.length} designs
@@ -132,7 +178,14 @@ export function HomePage() {
           )}
           <div className={list ? styles.list : styles.grid}>
             {results.map((demo, i) => (
-              <GalleryCard key={demo.id} demo={demo} priority={i === 0} />
+              <GalleryCard
+                key={demo.id}
+                demo={demo}
+                priority={i === 0}
+                onRemove={() => {
+                  if (savedOnly) removed.current = i;
+                }}
+              />
             ))}
           </div>
           {!results.length && (
@@ -143,7 +196,9 @@ export function HomePage() {
                   ? 'Use the bookmark beside a design to keep it here.'
                   : 'Try a different search or clear your filters.'}
               </p>
-              <button onClick={reset}>Show all designs</button>
+              <button ref={showAll} data-testid="home-page-reset" onClick={reset}>
+                Show all designs
+              </button>
             </div>
           )}
         </section>
@@ -151,6 +206,7 @@ export function HomePage() {
       <footer className={styles.footer}>
         <span>Browser Designs</span>
         <button
+          data-testid="home-page-back-to-top"
           onClick={() => {
             document.getElementById('demo-content')?.focus({ preventScroll: true });
             window.scrollTo({ top: 0 });

@@ -218,7 +218,7 @@ export function Strata() {
     [age, erode] = useState(14),
     [focus, inspect] = useState(0);
   return (
-    <main className={css.page}>
+    <main data-testid="strata" className={css.page}>
       <header>
         <strong>Field Atlas</strong>
         <span>PLATE 08 / EARTH</span>

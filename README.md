@@ -6,6 +6,8 @@ These are frontend demos. Authentication, mailing lists, orders, and marketing w
 
 The design index offers grid and list views, search, category and activity filters, and a saved shortlist. Bookmarks stay in local storage. Filters and layout survive navigation within the app and reset on reload. **Surprise me** opens a random matching study.
 
+Open **Component library** for live examples and local source downloads. Open **Design review** for the per-study checklist, notes and before/after captures. The Motion Library playground is at `#/originkit`. See the [foundations review](docs/FOUNDATIONS_REVIEW.md) and [component copy guide](docs/COMPONENTS.md).
+
 See the [design review](docs/DESIGN_REVIEW.md) for before-and-after captures, measurements and five proposed directions. [Ink Route](docs/ink-route.html) is an offline color and poster prototype. Open the HTML file directly in a browser. It remains separate from the 45 gallery routes.
 
 ## Development
@@ -39,6 +41,7 @@ pnpm verify:gallery       # Layouts, bookmarks, touch, field controls, original 
 pnpm verify:interactions  # Forms, variants, storage, downloads, dialogs, navigation
 pnpm verify:refinements   # Editor project round trips, operations workflows, WCAG checks
 pnpm verify:orrery        # SVG scroll choreography, still mode, export, accessibility
+pnpm review:capture       # Refresh the after images from the running local server
 pnpm previews             # Regenerate 480 px and 960 px WebP previews
 pnpm browser:check       # Start a preview server and test the production build
 ```

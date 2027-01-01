@@ -353,7 +353,7 @@ export const demos = [
   {
     id: 'originkit',
     title: 'Motion Library',
-    description: 'Twenty-three experiments in movement and interaction.',
+    description: 'Compare spring and easing curves, then explore 23 motion experiments.',
     category: 'Components',
     intent: 'Explore a world',
     medium: 'Motion',

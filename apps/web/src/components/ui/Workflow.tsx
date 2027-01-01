@@ -46,7 +46,7 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
     timer.current = setTimeout(advance, 250);
   };
   return (
-    <div className={`${styles.workflow} ${dark ? styles.dark : ''}`}>
+    <div data-testid="workflow" className={`${styles.workflow} ${dark ? styles.dark : ''}`}>
       <div className={styles.top}>
         <span>YOUR WORKFLOW</span>
         <span>Local preview</span>
@@ -54,6 +54,7 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
       <label className={styles.source}>
         When this happens
         <select
+          data-testid="workflow-source"
           value={source}
           onChange={(e) => {
             reset();
@@ -83,6 +84,8 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
         ].map(({ Icon, title, description }, i) => (
           <div key={i}>
             <button
+              type="button"
+              data-testid="workflow-set-inspect"
               className={styles.step}
               aria-expanded={inspect === i}
               onClick={() => setInspect(inspect === i ? null : i)}
@@ -116,6 +119,7 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
                   <label>
                     Message template
                     <textarea
+                      data-testid="workflow-template"
                       maxLength={500}
                       value={template}
                       onChange={(e) => {
@@ -134,7 +138,12 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
           </div>
         ))}
       </div>
-      <button className={styles.run} onClick={running ? reset : step === 2 ? reset : run}>
+      <button
+        type="button"
+        data-testid="workflow-button"
+        className={styles.run}
+        onClick={running ? reset : step === 2 ? reset : run}
+      >
         <Play size={14} />
         {running ? 'Cancel preview' : step === 2 ? 'Reset workflow' : 'Run a sample event'}
       </button>

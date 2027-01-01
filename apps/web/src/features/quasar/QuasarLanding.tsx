@@ -22,6 +22,7 @@ export function QuasarLanding() {
   const colors = palettes[palette]!.colors;
   return (
     <div
+      data-testid="quasar-landing"
       className={styles.container}
       style={
         {
@@ -66,7 +67,12 @@ export function QuasarLanding() {
           </div>
           <div className={styles.palettes} role="group" aria-label="Color palette">
             {palettes.map((p, i) => (
-              <button key={p.name} aria-pressed={i === palette} onClick={() => setPalette(i)}>
+              <button
+                data-testid="quasar-landing-set-palette"
+                key={p.name}
+                aria-pressed={i === palette}
+                onClick={() => setPalette(i)}
+              >
                 <span style={{ background: p.colors[0] }} />
                 {p.name}
               </button>
@@ -80,10 +86,16 @@ export function QuasarLanding() {
             onChange={setDiffusion}
             formatValue={(v) => `${v}px`}
           />
-          <button className={styles.pause} aria-pressed={paused} onClick={() => setPaused(!paused)}>
+          <button
+            data-testid="quasar-landing-set-paused"
+            className={styles.pause}
+            aria-pressed={paused}
+            onClick={() => setPaused(!paused)}
+          >
             {paused ? 'Resume movement' : 'Pause movement'}
           </button>
           <button
+            data-testid="quasar-landing-copy-color-recipe"
             className={styles.pause}
             onClick={async () => {
               try {

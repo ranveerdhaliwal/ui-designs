@@ -1,3 +1,4 @@
+import { SourcePanel } from '../SourcePanel';
 import { Dialog } from '@/components/ui/Dialog';
 import { Code2, Pause, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -6,31 +7,28 @@ const sources = import.meta.glob('./*.tsx', { query: '?raw', import: 'default' }
 export function ComponentCard({
   title,
   tag,
+  hint,
   children,
 }: {
   title: string;
   tag: string;
+  hint: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
   const [code, setCode] = useState('');
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('');
+  const [failed, fail] = useState(false);
+  const name = title.replaceAll(' ', '') + '.tsx';
   const showCode = async () => {
     setOpen(true);
-    const key = Object.keys(sources).find(
-      (path) =>
-        path.replace('./', '').replace('.tsx', '').toLowerCase() ===
-        title.replace(/[^a-z]/gi, '').toLowerCase(),
-    );
+    fail(false);
     try {
-      setCode(
-        key
-          ? String(await sources[key]!())
-          : 'Source is available in src/features/originkit/components.',
-      );
+      const load = sources['./' + name];
+      if (!load) throw Error();
+      setCode(String(await load()));
     } catch {
-      setCode('Could not load the source. Please reload and try again.');
+      fail(true);
     }
   };
   const [visible, setVisible] = useState(false);
@@ -45,7 +43,7 @@ export function ComponentCard({
     return () => observer.disconnect();
   }, []);
   return (
-    <article ref={ref} className={styles.card}>
+    <article data-testid="component-card" data-experiment={title} ref={ref} className={styles.card}>
       <header className={styles.cardHeader}>
         <h2>{title}</h2>
         <span>{tag}</span>
@@ -54,24 +52,35 @@ export function ComponentCard({
         {visible && !paused ? (
           children
         ) : (
-          <button className={styles.resume} onClick={() => setPaused(false)}>
+          <button
+            data-testid="component-card-resume"
+            disabled={!paused}
+            className={styles.resume}
+            onClick={() => setPaused(false)}
+          >
             {paused ? 'Resume this experiment' : 'Experiment loads as you approach'}
           </button>
         )}
       </div>
       <footer className={styles.cardFooter}>
-        <span>Explore the interaction</span>
+        <span>{hint}</span>
         <div>
-          <button aria-label={`View ${title} source`} onClick={showCode}>
+          <button
+            data-testid="component-card-show-code"
+            aria-label={`View ${title} source`}
+            onClick={showCode}
+          >
             <Code2 size={13} />
           </button>
           <button
+            data-testid="component-card-set-paused"
             aria-label={`${paused ? 'Resume' : 'Pause'} ${title}`}
             onClick={() => setPaused(!paused)}
           >
             {paused ? <Play size={13} /> : <Pause size={13} />}
           </button>
           <button
+            data-testid="component-card-button"
             aria-label={`Replay ${title}`}
             onClick={() => {
               setVersion((v) => v + 1);
@@ -89,31 +98,13 @@ export function ComponentCard({
         description="The implementation used in this demo. Imports and stylesheet dependencies are shown in the source."
         wide
       >
-        <button
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(code);
-              setMessage('Source copied.');
-            } catch {
-              setMessage('Select the source below to copy it.');
-            }
-          }}
-        >
-          Copy source
-        </button>
-        <p role="status">{message}</p>
-        <pre
-          style={{
-            maxHeight: '55vh',
-            overflow: 'auto',
-            padding: 20,
-            background: '#f5f6f8',
-            fontSize: 11,
-            lineHeight: 1.7,
-          }}
-        >
-          <code>{code || 'Loading source…'}</code>
-        </pre>
+        {code ? (
+          <SourcePanel code={code} name={name} />
+        ) : (
+          <p role="status">
+            {failed ? 'Could not load the source. Reopen to retry.' : 'Loading source…'}
+          </p>
+        )}
       </Dialog>
     </article>
   );

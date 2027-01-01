@@ -18,7 +18,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #10251c96, transparent 22%, #10251c82 54%, #0f2119ed);
+  background: linear-gradient(180deg, #10251cd9, #10251c26 22%, #10251c9c 54%, #0f2119ed);
   z-index: -1;
 }
 .nav {
@@ -43,6 +43,9 @@
   gap: 28px;
 }
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: inherit;
   text-decoration: none;
   font-size: 14px;

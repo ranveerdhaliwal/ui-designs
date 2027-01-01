@@ -1,20 +1,13 @@
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export function UserCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
-  useEffect(() => {
-    const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', updateMousePosition);
-    return () => window.removeEventListener('mousemove', updateMousePosition);
-  }, []);
-
   return (
     <div
+      data-testid="user-cursor"
       style={{
         width: '100%',
         height: '100%',
@@ -22,9 +15,15 @@ export function UserCursor() {
         alignItems: 'center',
         justifyContent: 'center',
         cursor: 'none',
+        position: 'relative',
+        overflow: 'hidden',
       }}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
+      onPointerMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+        setIsHovering(true);
+      }}
+      onPointerLeave={() => setIsHovering(false)}
     >
       <div
         style={{ padding: '2rem', border: '1px dashed rgba(255,255,255,0.2)', borderRadius: '8px' }}
@@ -34,10 +33,11 @@ export function UserCursor() {
 
       {isHovering && (
         <motion.div
+          initial={false}
           animate={{ x: mousePosition.x - 16, y: mousePosition.y - 16 }}
           transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.5 }}
           style={{
-            position: 'fixed',
+            position: 'absolute',
             top: 0,
             left: 0,
             width: '32px',

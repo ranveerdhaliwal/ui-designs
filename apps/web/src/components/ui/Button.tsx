@@ -21,7 +21,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       .join(' ');
 
     return (
-      <button type={type} ref={ref} className={classNames} {...props}>
+      <button data-testid="button" type={type} ref={ref} className={classNames} {...props}>
         {children}
       </button>
     );

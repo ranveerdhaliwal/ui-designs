@@ -6,7 +6,7 @@ import { TypewriterFooter } from './TypewriterFooter';
 
 export function ContentArchitectureLanding() {
   return (
-    <div className={styles.container}>
+    <div data-testid="content-architecture-landing" className={styles.container}>
       <header className={styles.header}>
         <div className={styles.pillNav}>
           <div className={styles.navLogo}>&#9638;</div>
@@ -101,7 +101,7 @@ export function ContentArchitectureLanding() {
           },
         ].map((item) => (
           <details key={item.title}>
-            <summary>{item.title}</summary>
+            <summary data-testid="architecture-item">{item.title}</summary>
             <p>{item.text}</p>
           </details>
         ))}
@@ -126,7 +126,7 @@ export function ContentArchitectureLanding() {
           ],
         ].map(([q, a]) => (
           <details key={q}>
-            <summary>{q}</summary>
+            <summary data-testid="architecture-question">{q}</summary>
             <p>{a}</p>
           </details>
         ))}

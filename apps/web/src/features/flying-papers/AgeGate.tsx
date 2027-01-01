@@ -12,6 +12,7 @@ export const ScrambleButton: React.FC<{ text: string; onClick?: () => void }> = 
 
   return (
     <button
+      data-testid="scramble-button"
       className={styles.scrambleBtn}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -64,6 +65,7 @@ export const AgeGate: React.FC<{ onAccept: () => void }> = ({ onAccept }) => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
+          data-testid="age-gate"
           className={styles.overlay}
           initial={{ y: 0 }}
           exit={{ y: '-100vh', opacity: 0 }}
@@ -101,7 +103,9 @@ export const AgeGate: React.FC<{ onAccept: () => void }> = ({ onAccept }) => {
               transition={{ delay: 0.8, duration: 0.5 }}
             >
               <ScrambleButton text="I'M OVER 18, LET ME IN" onClick={handleAccept} />
-              <button className={styles.rejectBtn}>I'M NOT OVER 18 YET</button>
+              <button data-testid="age-gate-button" className={styles.rejectBtn}>
+                I'M NOT OVER 18 YET
+              </button>
             </motion.div>
           </div>
         </motion.div>

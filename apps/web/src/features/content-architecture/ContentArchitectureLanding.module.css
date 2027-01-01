@@ -39,7 +39,12 @@
 }
 
 .navLinks a {
-  color: #a3a3a3;
+  min-width: 28px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #dededb;
   text-decoration: none;
   font-size: 0.75rem;
   letter-spacing: 0.05em;

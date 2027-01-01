@@ -22,7 +22,7 @@ export function WellnessApp() {
     isWellnessState,
   );
   return (
-    <main className={styles.appWrapper}>
+    <main data-testid="wellness-app" className={styles.appWrapper}>
       <div className={styles.intro}>
         <span>A LITTLE RESET</span>
         <h1>
@@ -54,6 +54,7 @@ export function WellnessApp() {
               <label>
                 Your name
                 <input
+                  data-testid="wellness-name"
                   value={state.name}
                   onChange={(e) => setState({ ...state, name: e.target.value })}
                   maxLength={40}
@@ -64,6 +65,7 @@ export function WellnessApp() {
               <label>
                 Your beginning
                 <input
+                  data-testid="wellness-start"
                   type="date"
                   value={state.startDate}
                   onChange={(e) => {
@@ -72,6 +74,7 @@ export function WellnessApp() {
                 />
               </label>
               <button
+                data-testid="wellness-app-download-blob"
                 className={styles.export}
                 onClick={() =>
                   downloadBlob(
@@ -85,9 +88,14 @@ export function WellnessApp() {
                 Export my journal
               </button>
               <details>
-                <summary>Reset this journal</summary>
+                <summary data-testid="wellness-details">Reset this journal</summary>
                 <p>This removes your check-ins from this browser.</p>
-                <button onClick={() => setState({ ...initialWellness })}>Clear my check-ins</button>
+                <button
+                  data-testid="wellness-app-set-state"
+                  onClick={() => setState({ ...initialWellness })}
+                >
+                  Clear my check-ins
+                </button>
               </details>
             </section>
           )}
@@ -95,6 +103,7 @@ export function WellnessApp() {
         <nav className={styles.bottomNav} aria-label="Wellness app">
           {tabs.map(({ id, label, Icon }) => (
             <button
+              data-testid="wellness-app-set-active"
               key={id}
               aria-current={active === id ? 'page' : undefined}
               onClick={() => setActive(id)}

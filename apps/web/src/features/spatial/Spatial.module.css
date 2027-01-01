@@ -23,6 +23,11 @@
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
+.header a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
 .brand {
   font:
     600 24px Georgia,
@@ -289,7 +294,7 @@
   color: var(--muted);
 }
 .slider input {
-  background: var(--line);
+  --slider-track: var(--line);
 }
 .slider input::-webkit-slider-thumb {
   background: var(--ink);
@@ -358,7 +363,12 @@
   --line: #d7ead630;
   --ui-panel: #29413f;
 }
-.resonance .brand {
+.resonance .header a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.brand {
   font:
     bold 18px Arial,
     sans-serif;

@@ -1,10 +1,11 @@
 .deckContainer {
   height: calc(100dvh - 48px);
   min-height: 500px;
+  overflow-y: auto;
   background: #242723;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
   font-family: Arial, sans-serif;
   color: #d5dacf;
 }
@@ -15,8 +16,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 32px;
+  gap: 16px;
+  padding: 16px 32px;
   border-bottom: 1px solid #42493b;
   background: #20241e;
 }
@@ -36,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .navigation button {
   width: 32px;
@@ -53,6 +54,7 @@
 }
 .slideViewport {
   flex: 1;
+  min-height: 160px;
   position: relative;
   margin: 32px;
   overflow: hidden;
@@ -72,26 +74,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 32px;
+  gap: 16px;
+  padding: 16px 32px;
   border-top: 1px solid #42493b;
-  font-size: 10px;
+  font-size: 12px;
   color: #96a38a;
 }
 .footer > div {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
-.footer button {
+.footer > div button {
   background: none;
   border: 1px solid #4c5741;
   color: #a4b592;
-  font-size: 10px;
-  width: 32px;
-  height: 28px;
+  font-size: 12px;
+  width: 36px;
+  height: 36px;
   border-radius: 3px;
 }
-.footer button[aria-pressed='true'] {
+.footer > div button[aria-pressed='true'] {
   background: #c4d3ad;
   color: #28331f;
 }
@@ -128,15 +131,15 @@
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 20px 28px;
+  padding: 16px 32px;
   background: #f0eee9;
   color: #5a5b55;
 }
 .notes label {
   flex: 1;
-  min-width: 220px;
+  min-width: min(100%, 220px);
   display: grid;
-  gap: 10px;
+  gap: 8px;
   font-size: 12px;
 }
 .notes textarea {
@@ -150,19 +153,28 @@
 }
 .notes button,
 .footer > button {
-  padding: 9px 12px;
+  padding: 8px 16px;
+  min-height: 40px;
+  white-space: nowrap;
   border: 1px solid #cccac2;
   background: #f8f7f3;
   color: #555;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 .notes small {
   width: 100%;
-  font-size: 10px;
-  color: #797d73;
+  font-size: 12px;
+  color: #545a4e;
 }
 .deckContainer:fullscreen .notes {
   display: none;
+}
+
+@media (max-width: 40rem) {
+  .notes {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
 }

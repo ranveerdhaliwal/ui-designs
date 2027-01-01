@@ -8,7 +8,7 @@ import type { Points as ThreePoints } from 'three';
 function Particles() {
   const reduced = useReducedMotion();
   const ref = useRef<ThreePoints>(null);
-  // Create a sphere of 5000 particles
+  // Create a sphere of 2500 particles
   const sphere = useMemo(() => {
     const result = new Float32Array(2500 * 3);
     for (let i = 0; i < 2500; i++) {
@@ -45,7 +45,10 @@ function Particles() {
 export function ParticleSphere() {
   const reduced = useReducedMotion();
   return (
-    <div style={{ width: '100%', height: '100%', minHeight: '300px', background: '#050505' }}>
+    <div
+      data-testid="particle-sphere"
+      style={{ width: '100%', height: '100%', minHeight: '300px', background: '#050505' }}
+    >
       <GraphicsBoundary>
         <Canvas
           dpr={[1, 2]}

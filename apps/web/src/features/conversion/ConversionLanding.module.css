@@ -152,3 +152,9 @@
     font-size: 36px;
   }
 }
+
+.nav a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}

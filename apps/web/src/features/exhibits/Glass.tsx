@@ -193,7 +193,7 @@ export function Glass() {
   const [v, set] = useState(defaults);
   const change = (k: keyof typeof v) => (n: number) => set((prev) => ({ ...prev, [k]: n }));
   return (
-    <main className={css.lab}>
+    <main data-testid="glass" className={css.lab}>
       <div className={css.studio}>
         <SpatialCanvas
           factory={build}
@@ -218,7 +218,12 @@ export function Glass() {
         />
         <div className={css.swatches}>
           {inks.map((set, i) => (
-            <button aria-pressed={v.palette === i} key={i} onClick={() => change('palette')(i)}>
+            <button
+              data-testid="glass-change"
+              aria-pressed={v.palette === i}
+              key={i}
+              onClick={() => change('palette')(i)}
+            >
               <span>
                 {set.map((color) => (
                   <b key={color} style={{ background: color }} />
@@ -254,7 +259,7 @@ export function Glass() {
           change={change('angle')}
           unit="°"
         />
-        <button className={css.reset} onClick={() => set(defaults)}>
+        <button data-testid="glass-set" className={css.reset} onClick={() => set(defaults)}>
           Restore defaults
         </button>
       </section>

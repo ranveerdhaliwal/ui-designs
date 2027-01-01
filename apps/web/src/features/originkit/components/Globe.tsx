@@ -25,7 +25,10 @@ function WireframeGlobe() {
 export function Globe() {
   const reduced = useReducedMotion();
   return (
-    <div style={{ width: '100%', height: '100%', minHeight: '300px', background: '#000' }}>
+    <div
+      data-testid="globe"
+      style={{ width: '100%', height: '100%', minHeight: '300px', background: '#000' }}
+    >
       <GraphicsBoundary>
         <Canvas
           dpr={[1, 2]}

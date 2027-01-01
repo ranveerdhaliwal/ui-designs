@@ -88,6 +88,7 @@ function PaperScene(props: SceneProps) {
   });
   return (
     <svg
+      data-testid="paper-scene"
       ref={svg}
       viewBox="0 0 1400 900"
       preserveAspectRatio="none"

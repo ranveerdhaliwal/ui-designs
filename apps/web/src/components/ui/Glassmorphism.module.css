@@ -21,7 +21,9 @@
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s;
+  transition:
+    background 160ms ease-out,
+    transform 160ms ease-out;
 }
 
 .glassPill:hover {

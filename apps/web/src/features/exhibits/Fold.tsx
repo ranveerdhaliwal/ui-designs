@@ -128,13 +128,18 @@ export function Fold() {
     [from, sign] = useState('');
   const i = progress < 0.28 ? 0 : progress < 0.75 ? 1 : 2;
   return (
-    <main ref={ref} className={css.book}>
+    <main data-testid="fold" ref={ref} className={css.book}>
       <div className={css.page}>
         <header>
           <b>Fold</b>
           <nav aria-label="Paper models">
             {['Sheet', 'Crane', 'Letter'].map((t, j) => (
-              <button key={t} aria-pressed={i === j} onClick={() => go(j / 2)}>
+              <button
+                data-testid="fold-go"
+                key={t}
+                aria-pressed={i === j}
+                onClick={() => go(j / 2)}
+              >
                 {t}
               </button>
             ))}
@@ -157,6 +162,7 @@ export function Fold() {
               <div className={css.form}>
                 <p>Sealed on this device.</p>
                 <button
+                  data-testid="fold-download-blob"
                   onClick={() =>
                     downloadBlob(
                       new Blob([note + '\n\n— ' + from], { type: 'text/plain' }),
@@ -166,7 +172,9 @@ export function Fold() {
                 >
                   Save note
                 </button>
-                <button onClick={() => seal(false)}>Edit</button>
+                <button data-testid="fold-seal" onClick={() => seal(false)}>
+                  Edit
+                </button>
               </div>
             ) : (
               <form
@@ -177,6 +185,7 @@ export function Fold() {
                 }}
               >
                 <input
+                  data-testid="fold-your-name"
                   aria-label="Your name"
                   placeholder="Your name"
                   required
@@ -185,6 +194,7 @@ export function Fold() {
                   onChange={(e) => sign(e.target.value)}
                 />
                 <textarea
+                  data-testid="fold-note"
                   aria-label="Note"
                   placeholder="A few words…"
                   required
@@ -192,7 +202,7 @@ export function Fold() {
                   value={note}
                   onChange={(e) => write(e.target.value)}
                 />
-                <button>Seal note locally</button>
+                <button data-testid="fold-seal-note-locally">Seal note locally</button>
               </form>
             )}
           </div>

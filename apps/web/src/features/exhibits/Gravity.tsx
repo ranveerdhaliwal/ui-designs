@@ -247,12 +247,16 @@ export function Gravity() {
     [kick, launch] = useState(0),
     [project, select] = useState(0);
   return (
-    <main className={css.page}>
+    <main data-testid="gravity" className={css.page}>
       <header>
         <h1>Gravity Dept.</h1>
         <span>Drag the type. Toss a parcel.</span>
-        <button onClick={() => launch(kick + 1)}>Launch ↗</button>
-        <button onClick={() => resetScene(reset + 1)}>Reset</button>
+        <button data-testid="gravity-launch" onClick={() => launch(kick + 1)}>
+          Launch ↗
+        </button>
+        <button data-testid="gravity-reset-scene" onClick={() => resetScene(reset + 1)}>
+          Reset
+        </button>
       </header>
       <div className={css.stage}>
         <SpatialCanvas
@@ -273,6 +277,7 @@ export function Gravity() {
         <Dial label="Gravity" unit=" m/s²" max={30} value={power} change={dial} />
         <div>
           <select
+            data-testid="gravity-project-parcel"
             aria-label="Project parcel"
             value={project}
             onChange={(e) => select(+e.target.value)}
@@ -283,7 +288,9 @@ export function Gravity() {
               </option>
             ))}
           </select>
-          <Link to={'/' + parcels[project]}>Visit ↗</Link>
+          <Link data-testid="gravity-project" to={'/' + parcels[project]}>
+            Visit ↗
+          </Link>
         </div>
       </footer>
     </main>

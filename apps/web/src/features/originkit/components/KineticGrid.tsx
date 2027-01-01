@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 export function KineticGrid() {
   return (
     <div
+      data-testid="kinetic-grid"
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
@@ -19,7 +20,7 @@ export function KineticGrid() {
             scale: 1.1,
             opacity: 1,
             backgroundColor: '#7C3AED',
-            rotate: Math.random() > 0.5 ? 5 : -5,
+            rotate: i % 2 ? 5 : -5,
           }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           style={{

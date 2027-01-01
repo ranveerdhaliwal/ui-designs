@@ -11,7 +11,7 @@ export function ArtworkViewer({
 }) {
   const [zoom, setZoom] = useState(1);
   return (
-    <figure className={styles.viewer}>
+    <figure data-testid="artwork-viewer" className={styles.viewer}>
       <div
         className={styles.viewport}
         tabIndex={0}
@@ -31,6 +31,7 @@ export function ArtworkViewer({
         <label>
           Detail scale
           <input
+            data-testid="artwork-viewer-zoom"
             type="range"
             min="1"
             max="3"
@@ -40,7 +41,9 @@ export function ArtworkViewer({
           />
           <output>{zoom}×</output>
         </label>
-        <button onClick={() => setZoom(1)}>Fit image</button>
+        <button type="button" data-testid="artwork-viewer-set-zoom" onClick={() => setZoom(1)}>
+          Fit image
+        </button>
       </figcaption>
     </figure>
   );

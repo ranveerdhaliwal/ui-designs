@@ -125,7 +125,22 @@ const components = {
 const demoRoutes = demos.map((demo) =>
   createRoute({ getParentRoute: () => rootRoute, path: demo.path, component: components[demo.id] }),
 );
-export const routeTree = rootRoute.addChildren([indexRoute, ...demoRoutes]);
+const reviewRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/review',
+  component: lazyRouteComponent(() => import('@/features/review/Review'), 'Review'),
+});
+const libraryRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/components',
+  component: lazyRouteComponent(() => import('@/features/review/Components'), 'Components'),
+});
+export const routeTree = rootRoute.addChildren([
+  indexRoute,
+  reviewRoute,
+  libraryRoute,
+  ...demoRoutes,
+]);
 export const router = createRouter({
   routeTree,
   history: createHashHistory(),

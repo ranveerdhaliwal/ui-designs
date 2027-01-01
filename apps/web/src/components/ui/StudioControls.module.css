@@ -1,7 +1,7 @@
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   color: var(--ui-ink);
 }
@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   min-height: var(--ui-control-height);
   padding: 8px 12px;
   border: 1px solid var(--ui-line);
