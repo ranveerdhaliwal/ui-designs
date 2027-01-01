@@ -359,7 +359,7 @@ export function Apartment() {
                 {drawer ? 'Close' : 'Open'} project drawer
               </button>
               {drawer && (
-                <Link to={'/' + projects[room - 1]}>
+                <Link data-testid="apartment-project" to={'/' + projects[room - 1]}>
                   {titles[room - 1]} <ArrowUpRight size={16} />
                 </Link>
               )}

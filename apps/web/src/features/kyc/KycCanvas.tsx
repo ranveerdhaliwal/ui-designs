@@ -77,6 +77,9 @@ export function KycCanvas({ controls, invert }: { controls: KycControls; invert:
   return (
     <GraphicsBoundary>
       <Canvas
+        data-testid="kyc-canvas"
+        role="img"
+        aria-label="Interactive contour sculpture"
         dpr={[1, 2]}
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}

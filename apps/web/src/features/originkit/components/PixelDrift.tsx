@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function PixelDrift() {
+  const still = useReducedMotion();
   const pixels = Array.from({ length: 400 });
 
   return (
@@ -17,20 +18,28 @@ export function PixelDrift() {
       {pixels.map((_, i) => (
         <motion.div
           key={i}
-          initial={{ opacity: 0 }}
+          initial={still ? false : { opacity: 0 }}
           whileHover={{
             opacity: 1,
             scale: 1.5,
             backgroundColor: '#FFF',
           }}
-          animate={{
-            opacity: [0, 0.2, 0],
-          }}
-          transition={{
-            duration: 2 + Math.random() * 2,
-            repeat: Infinity,
-            delay: Math.random() * 5,
-          }}
+          animate={
+            still
+              ? { opacity: 0.2 + ((i * 37) % 10) / 20 }
+              : {
+                  opacity: [0.08, 0.85, 0.08],
+                }
+          }
+          transition={
+            still
+              ? { duration: 0 }
+              : {
+                  duration: 2 + (i % 16) / 8,
+                  repeat: Infinity,
+                  delay: -((i * 17) % 50) / 10,
+                }
+          }
           style={{
             backgroundColor: '#7C3AED',
             width: '100%',

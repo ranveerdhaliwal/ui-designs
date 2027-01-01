@@ -12,7 +12,7 @@ export function SpatialHeader({
 }) {
   return (
     <header data-testid="spatial-header" className={styles.header}>
-      <a href="#/" className={styles.brand}>
+      <a data-testid="spatial-gallery" href="#/" className={styles.brand}>
         {brand}
         <span>®</span>
       </a>
@@ -43,7 +43,7 @@ export function SpatialFooter({
       </div>
       <div className={styles.noteDetails}>
         {children}
-        <a href={`#/${next}`}>
+        <a data-testid="spatial-next" href={`#/${next}`}>
           Next experiment: {nextTitle}
           <ArrowUpRight size={17} />
         </a>

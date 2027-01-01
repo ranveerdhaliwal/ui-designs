@@ -18,16 +18,29 @@ export const MobileContainer: React.FC<{
 };
 
 export const BottomNav: React.FC<{
-  items: Array<{ label: string; iconSvg: React.ReactNode; active?: boolean }>;
+  items: Array<{
+    label: string;
+    iconSvg: React.ReactNode;
+    active?: boolean;
+    onSelect?: () => void;
+  }>;
 }> = ({ items }) => {
   return (
-    <div data-testid="bottom-nav" className={styles.bottomNav}>
-      {items.map((item, idx) => (
-        <div key={idx} className={`${styles.navItem} ${item.active ? styles.active : ''}`}>
-          {item.iconSvg}
+    <nav data-testid="bottom-nav" aria-label="Bottom navigation" className={styles.bottomNav}>
+      {items.map((item) => (
+        <button
+          type="button"
+          key={item.label}
+          data-testid="bottom-nav-item"
+          disabled={!item.onSelect}
+          aria-current={item.active ? 'page' : undefined}
+          className={`${styles.navItem} ${item.active ? styles.active : ''}`}
+          onClick={item.onSelect}
+        >
+          <span aria-hidden>{item.iconSvg}</span>
           <span>{item.label}</span>
-        </div>
+        </button>
       ))}
-    </div>
+    </nav>
   );
 };

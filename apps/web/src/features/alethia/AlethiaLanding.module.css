@@ -93,7 +93,7 @@
 }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: minmax(0, 1fr) 344px;
   margin: 0 4%;
   border: 1px solid #c7d0bd;
   border-radius: 10px;
@@ -300,7 +300,7 @@
   color: #5a6351;
 }
 .inspector {
-  padding: 22px 24px;
+  padding: 16px;
   border-left: 1px solid #cdd5c2;
 }
 .inspectorTop {
@@ -358,16 +358,17 @@
   letter-spacing: 0;
 }
 .chart {
-  height: 85px;
+  overflow-x: auto;
+  height: 96px;
   display: flex;
-  gap: 5px;
+  gap: 0;
   align-items: end;
   margin-top: 23px;
 }
 .chart button {
   height: 100%;
   flex: 1;
-  min-width: 0;
+  min-width: 24px;
   border: 0;
   padding: 0;
   background: transparent;
@@ -377,7 +378,8 @@
 }
 .chart button > span {
   display: block;
-  width: 100%;
+  width: calc(100% - 4px);
+  margin-inline: 2px;
   background: #cbd5b8;
   border-radius: 3px 3px 0 0;
 }
@@ -387,7 +389,7 @@
 .chartCaption {
   display: flex;
   justify-content: space-between;
-  font: 8px monospace;
+  font: 10px monospace;
   color: #636c59;
   margin-top: 10px;
 }
@@ -415,6 +417,7 @@
   border-radius: 6px;
 }
 .fieldNote > button {
+  min-height: 36px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -502,7 +505,7 @@
 }
 @media (max-width: 1000px) {
   .workspace {
-    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
   .mapToolbar {
     align-items: start;

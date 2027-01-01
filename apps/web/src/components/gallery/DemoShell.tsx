@@ -11,8 +11,12 @@ export function DemoShell() {
   useEffect(() => {
     document.title = demo
       ? `${demo.title} / Browser Designs`
-      : 'Browser Designs / An independent interface collection';
-  }, [demo]);
+      : pathname === '/review'
+        ? 'Design review / Browser Designs'
+        : pathname === '/components'
+          ? 'Components / Browser Designs'
+          : 'Browser Designs / An independent interface collection';
+  }, [demo, pathname]);
   return (
     <>
       <a
@@ -28,13 +32,14 @@ export function DemoShell() {
       </a>
       {demo && (
         <header className={styles.demoBar}>
-          <Link to="/" className={styles.homeLink}>
+          <Link data-testid="demo-home" to="/" className={styles.homeLink}>
             <Grid2X2 size={15} /> <span>Browser Designs</span>
           </Link>
           <span className={styles.demoName}>{demo.title}</span>
           <nav aria-label="Browse demos">
             <Link
               to={demos[(index - 1 + demos.length) % demos.length]!.path}
+              data-testid="demo-prev"
               aria-label="Previous demo"
             >
               <ArrowLeft size={16} />
@@ -42,7 +47,11 @@ export function DemoShell() {
             <span>
               {String(index + 1).padStart(2, '0')} / {demos.length}
             </span>
-            <Link to={demos[(index + 1) % demos.length]!.path} aria-label="Next demo">
+            <Link
+              to={demos[(index + 1) % demos.length]!.path}
+              data-testid="demo-next"
+              aria-label="Next demo"
+            >
               <ArrowRight size={16} />
             </Link>
           </nav>
@@ -64,7 +73,9 @@ export function RouteError({ reset }: { reset?: () => void }) {
       <button data-testid="route-error-reset" type="button" onClick={reset}>
         Try again
       </button>
-      <Link to="/">Return to gallery</Link>
+      <Link data-testid="route-error-home" to="/">
+        Return to gallery
+      </Link>
     </main>
   );
 }
@@ -72,7 +83,9 @@ export function RouteNotFound() {
   return (
     <main data-testid="route-not-found" className="route-message">
       <h1>That study isn’t in the collection.</h1>
-      <Link to="/">Browse all designs</Link>
+      <Link data-testid="route-missing-home" to="/">
+        Browse all designs
+      </Link>
     </main>
   );
 }

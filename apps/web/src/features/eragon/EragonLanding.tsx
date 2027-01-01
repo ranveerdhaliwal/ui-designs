@@ -52,7 +52,7 @@ export function EragonLanding() {
   return (
     <div data-testid="eragon-landing" className={styles.container}>
       <header className={styles.nav}>
-        <a href="#/eragon" className={styles.logo}>
+        <a data-testid="eragon-home" href="#/eragon" className={styles.logo}>
           <Layers size={23} /> eragon
         </a>
         <nav>

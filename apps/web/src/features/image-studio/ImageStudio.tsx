@@ -296,7 +296,11 @@ export function ImageStudio() {
           </div>
           <div className={styles.paper}>
             <div className={styles.comparison}>
-              <canvas ref={canvas} aria-label="Processed image preview" />
+              <canvas
+                data-testid="image-studio-preview"
+                ref={canvas}
+                aria-label="Processed image preview"
+              />
               {original && (
                 <>
                   <img

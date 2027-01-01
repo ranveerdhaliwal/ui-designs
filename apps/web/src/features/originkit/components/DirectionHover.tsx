@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import React, { useRef, useState } from 'react';
 
 export function DirectionHover() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
   const [origin, setOrigin] = useState({ x: '50%', y: '50%' });
 
   const handleMouseEnter = (e: React.MouseEvent) => {
@@ -25,7 +25,11 @@ export function DirectionHover() {
         justifyContent: 'center',
       }}
     >
-      <motion.div
+      <motion.button
+        type="button"
+        data-testid="direction-preview"
+        whileFocus="hover"
+        whileTap="hover"
         ref={ref}
         onMouseEnter={handleMouseEnter}
         whileHover="hover"
@@ -44,7 +48,7 @@ export function DirectionHover() {
           border: '1px solid rgba(255,255,255,0.1)',
         }}
       >
-        <motion.div
+        <motion.span
           variants={{
             initial: { scale: 0, opacity: 0 },
             hover: { scale: 20, opacity: 1 },
@@ -66,7 +70,7 @@ export function DirectionHover() {
         <span style={{ position: 'relative', zIndex: 1, fontWeight: 600, color: '#FFF' }}>
           Hover Me
         </span>
-      </motion.div>
+      </motion.button>
     </div>
   );
 }

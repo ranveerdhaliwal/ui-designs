@@ -74,7 +74,7 @@ export function OrreryLanding() {
   return (
     <main data-testid="orrery-landing" className={styles.page}>
       <header className={styles.header}>
-        <a href="#/orrery" className={styles.wordmark}>
+        <a data-testid="orrery-home" href="#/orrery" className={styles.wordmark}>
           <Orbit size={24} />
           orrery<span>®</span>
         </a>
@@ -226,7 +226,7 @@ export function OrreryLanding() {
             },
           ].map((item, i) => (
             <details key={item.name}>
-              <summary>
+              <summary data-testid="orrery-details">
                 <span>0{i + 1}</span>
                 {item.name}
               </summary>

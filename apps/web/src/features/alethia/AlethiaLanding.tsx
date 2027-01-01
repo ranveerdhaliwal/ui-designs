@@ -81,7 +81,7 @@ export function AlethiaLanding() {
   return (
     <main data-testid="alethia-landing" className={styles.page}>
       <header className={styles.header}>
-        <a href="#/alethia" className={styles.brand}>
+        <a data-testid="alethia-home" href="#/alethia" className={styles.brand}>
           <Crosshair size={23} />
           alethia<span>earth</span>
         </a>

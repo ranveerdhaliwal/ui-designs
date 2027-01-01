@@ -173,6 +173,7 @@ import {
         </div>
 
         <a
+          data-testid="motionsites-credit"
           href="https://motionsites.ai/"
           target="_blank"
           rel="noopener noreferrer"

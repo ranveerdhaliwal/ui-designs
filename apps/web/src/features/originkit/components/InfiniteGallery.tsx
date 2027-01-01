@@ -1,48 +1,66 @@
 import { getAssetUrl } from '@/lib/assetUtils';
-import { motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
 
+const images = ['oasis', 'haven', 'lumen'].map((name) =>
+  getAssetUrl('/assets/' + name + '_bg.webp'),
+);
 export function InfiniteGallery() {
-  const images = [
-    getAssetUrl('/assets/oasis_bg.webp'),
-    getAssetUrl('/assets/haven_bg.webp'),
-    getAssetUrl('/assets/lumen_bg.webp'),
-  ];
-
+  const still = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [manual, takeControl] = useState(false);
+  function pause() {
+    takeControl(true);
+  }
+  useEffect(() => {
+    const reel = ref.current;
+    if (!reel || manual || still) return;
+    // Use one coordinate space for both automatic and native scrolling.
+    const cycle = reel.firstElementChild!.getBoundingClientRect().width;
+    if (!cycle) return;
+    let prev = performance.now(),
+      x = reel.scrollLeft,
+      frame = 0;
+    function tick(now: number) {
+      x = (x + (Math.min(64, Math.max(0, now - prev)) * cycle) / 10000) % cycle;
+      prev = now;
+      reel!.scrollLeft = x;
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [manual, still]);
   return (
     <div
+      ref={ref}
       data-testid="infinite-gallery"
-      style={{ width: '100%', overflow: 'hidden', display: 'flex', gap: '1rem', padding: '1rem 0' }}
+      tabIndex={0}
+      role="region"
+      aria-label="Landscape reel"
+      onFocus={pause}
+      onWheel={pause}
+      onPointerDown={pause}
+      style={{
+        width: '100%',
+        overflowX: 'auto',
+        scrollbarWidth: 'thin',
+        display: 'flex',
+        paddingBlock: 16,
+      }}
     >
-      <motion.div
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: 10, ease: 'linear', repeat: Infinity }}
-        style={{
-          display: 'flex',
-          gap: '1rem',
-          width: 'max-content',
-          paddingRight: '1rem',
-          flexShrink: 0,
-        }}
-      >
-        {[...images, ...images].map((src, i) => (
-          <div
-            key={i}
-            style={{
-              width: '150px',
-              height: '200px',
-              flexShrink: 0,
-              borderRadius: '12px',
-              overflow: 'hidden',
-            }}
-          >
+      {[0, 1, 2].map((copy) => (
+        <div key={copy} style={{ display: 'flex', gap: 16, paddingRight: 16, flexShrink: 0 }}>
+          {images.map((src) => (
             <img
+              key={src}
               src={src}
-              alt="Gallery"
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              alt=""
+              draggable={false}
+              style={{ width: 150, height: 200, objectFit: 'cover', borderRadius: 12 }}
             />
-          </div>
-        ))}
-      </motion.div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

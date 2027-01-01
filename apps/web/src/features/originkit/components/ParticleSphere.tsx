@@ -8,7 +8,7 @@ import type { Points as ThreePoints } from 'three';
 function Particles() {
   const reduced = useReducedMotion();
   const ref = useRef<ThreePoints>(null);
-  // Create a sphere of 5000 particles
+  // Create a sphere of 2500 particles
   const sphere = useMemo(() => {
     const result = new Float32Array(2500 * 3);
     for (let i = 0; i < 2500; i++) {

@@ -288,7 +288,9 @@ export function Gravity() {
               </option>
             ))}
           </select>
-          <Link to={'/' + parcels[project]}>Visit ↗</Link>
+          <Link data-testid="gravity-project" to={'/' + parcels[project]}>
+            Visit ↗
+          </Link>
         </div>
       </footer>
     </main>

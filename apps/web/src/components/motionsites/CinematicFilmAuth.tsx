@@ -132,6 +132,7 @@ export function CinematicFilmAuth({
           <p className={styles.subPrompt}>
             {mode === 'login' ? loginPrompt : signupPrompt}
             <button
+              data-testid="film-auth-switch"
               type="button"
               className={styles.toggleLink}
               onClick={() => {
@@ -220,7 +221,12 @@ export function CinematicFilmAuth({
                 </p>
               )}
 
-              <button type="submit" className={styles.loginBtn} disabled={status === 'loading'}>
+              <button
+                data-testid="film-auth-submit"
+                type="submit"
+                className={styles.loginBtn}
+                disabled={status === 'loading'}
+              >
                 {status === 'loading'
                   ? 'Authenticating...'
                   : mode === 'login'
@@ -241,6 +247,7 @@ export function CinematicFilmAuth({
 
           <div className={styles.socialRow}>
             <button
+              data-testid="film-auth-google"
               type="button"
               className={styles.socialBtn}
               disabled={!onSocialAuth}
@@ -269,6 +276,7 @@ export function CinematicFilmAuth({
             </button>
 
             <button
+              data-testid="film-auth-twitter"
               type="button"
               className={styles.socialBtn}
               disabled={!onSocialAuth}
@@ -291,7 +299,9 @@ export function CinematicFilmAuth({
           alt="Contemplative figure sitting on grassy ridge under starry night sky"
           className={styles.cinemaMedia}
         />
-        {showBokehAnimation && <canvas ref={bokehCanvasRef} className={styles.bokehCanvas} />}
+        {showBokehAnimation && (
+          <canvas data-testid="film-bokeh" ref={bokehCanvasRef} className={styles.bokehCanvas} />
+        )}
         {showGrainOverlay && <div className={styles.grainOverlay} />}
         {badgeText && <div className={styles.filmBadge}>{badgeText}</div>}
       </div>

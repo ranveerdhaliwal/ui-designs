@@ -57,7 +57,7 @@ export function FlyingPapersLanding() {
           <br />
           <em>TAKE FLIGHT.</em>
         </h1>
-        <div className={styles.mascot} aria-hidden="true">
+        <div data-testid="flying-mascot" className={styles.mascot} aria-hidden="true">
           <i />
           <i />
           <b />

@@ -498,6 +498,7 @@ export function StickerOverlay({
           onPointerCancel={handlePointerUp}
         >
           <canvas
+            data-testid="botlab-sticker-canvas"
             ref={canvasRef}
             width={600}
             height={600}

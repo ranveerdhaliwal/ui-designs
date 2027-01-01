@@ -57,6 +57,7 @@ export function ResponsiveLanding() {
         <header className={styles.header}>
           <span>Time.</span>
           <button
+            data-testid="responsive-ready"
             onClick={() => {
               setReady(!ready);
               setStep(0);
@@ -179,6 +180,7 @@ export function ResponsiveLanding() {
                 ))}
               </div>
               <button
+                data-testid="responsive-next"
                 className={styles.next}
                 onClick={() => (step < 2 ? setStep(step + 1) : setReady(true))}
               >

@@ -6,7 +6,11 @@ class GraphicsError extends Component<{ children: ReactNode }, { failed: boolean
   }
   render() {
     return this.state.failed ? (
-      <div role="status" style={{ padding: 32, color: '#839577', fontSize: 13 }}>
+      <div
+        data-testid="graphics-boundary-error"
+        role="status"
+        style={{ padding: 32, color: '#839577', fontSize: 13 }}
+      >
         This graphics preview isn’t available. Try another browser with WebGL enabled.
       </div>
     ) : (

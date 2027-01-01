@@ -71,6 +71,7 @@
   margin-left: -6px;
 }
 .reset {
+  min-height: 40px;
   text-decoration: underline;
   text-underline-offset: 4px;
   justify-self: start;

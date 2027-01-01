@@ -7,7 +7,7 @@
   background: #fafaf9;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
-  padding: 0 clamp(20px, 4vw, 72px);
+  padding: 0 32px;
 }
 .gallery > * {
   max-width: 1488px;
@@ -96,9 +96,28 @@
   opacity: 0.5;
 }
 .intro {
-  padding: 52px 0 40px;
+  padding: 40px 0 32px;
   align-items: flex-end;
   gap: 24px;
+}
+.resources {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.resources a {
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.resources a:hover {
+  text-decoration: underline;
 }
 .intro h1 {
   display: flex;
@@ -435,6 +454,9 @@
   }
 }
 @media (max-width: 1000px) {
+  .gallery {
+    padding-inline: 24px;
+  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -484,6 +506,9 @@
   }
 }
 @media (max-width: 640px) {
+  .gallery {
+    padding-inline: 16px;
+  }
   .demoBar {
     padding: 0 12px;
     gap: 8px;
@@ -525,7 +550,7 @@
     overflow: hidden;
   }
   .intro {
-    padding: 32px 0 14px;
+    padding: 32px 0 16px;
     display: block;
   }
   .intro h1 {
@@ -535,7 +560,7 @@
     margin-top: 12px;
   }
   .search {
-    margin-top: 22px;
+    margin-top: 12px;
     width: 100%;
   }
   .search input,

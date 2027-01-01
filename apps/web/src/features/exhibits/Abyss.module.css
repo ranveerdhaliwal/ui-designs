@@ -97,6 +97,17 @@
 .next:hover {
   text-decoration: underline;
 }
+/* The scene centers its lead jelly below a 0.92 aspect ratio. Keep the copy above it. */
+@media (min-width: 721px) and (max-aspect-ratio: 92/100) {
+  .dive section {
+    top: 16%;
+    transform: none;
+    text-shadow: 0 2px 16px #012131;
+  }
+  .dive h1 {
+    margin-bottom: 16px;
+  }
+}
 @media (max-width: 720px) {
   .dive {
     font-size: 10px;

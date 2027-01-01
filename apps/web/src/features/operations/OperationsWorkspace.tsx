@@ -94,7 +94,7 @@ export function OperationsWorkspace() {
   return (
     <main data-testid="operations-workspace" className={styles.app}>
       <aside className={styles.sidebar}>
-        <a className={styles.logo} href="#/operations">
+        <a data-testid="operations-home" className={styles.logo} href="#/operations">
           <Layers size={22} />
           relay<span>®</span>
         </a>
@@ -261,6 +261,7 @@ export function OperationsWorkspace() {
                 const hours = work.reduce((n, i) => n + i.hours, 0);
                 return (
                   <button
+                    data-testid="operations-owner"
                     key={o.name}
                     onClick={() => {
                       setOwner(o.name);
@@ -419,6 +420,7 @@ export function OperationsWorkspace() {
                           aria-sort={sort === s ? (ascending ? 'ascending' : 'descending') : 'none'}
                         >
                           <button
+                            data-testid="operations-sort"
                             onClick={() => {
                               setSort(s);
                               setAscending(sort === s ? !ascending : true);
@@ -661,6 +663,7 @@ export function OperationsWorkspace() {
             </label>
             <span className={styles.detailHint}>Changes save automatically on this device.</span>
             <button
+              data-testid="operations-change-status"
               onClick={() => {
                 change(active.id, { status: active.status === 'Done' ? 'Open' : 'Done' });
                 setMessage(`${active.id} updated.`);

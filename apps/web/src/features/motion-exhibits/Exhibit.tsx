@@ -65,7 +65,7 @@ export function Exhibit({
       <section ref={story} className={styles.story} data-story data-still={still}>
         <div className={styles.stage} data-stage data-chapter={chapter}>
           <header className={styles.masthead}>
-            <a href={`#/${config.id}`} className={styles.brand}>
+            <a data-testid="exhibit-brand" href={`#/${config.id}`} className={styles.brand}>
               {config.title}
               <span>®</span>
             </a>
@@ -124,7 +124,7 @@ export function Exhibit({
           <button data-testid="exhibit-jump" onClick={() => jump(0)}>
             Experience again <RotateCcw size={15} />
           </button>
-          <a href={`#/${config.next}`}>
+          <a data-testid="exhibit-next" href={`#/${config.next}`}>
             Next: {config.nextTitle} <ArrowUpRight size={16} />
           </a>
         </div>

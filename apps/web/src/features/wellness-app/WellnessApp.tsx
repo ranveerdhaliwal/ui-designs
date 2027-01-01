@@ -54,6 +54,7 @@ export function WellnessApp() {
               <label>
                 Your name
                 <input
+                  data-testid="wellness-name"
                   value={state.name}
                   onChange={(e) => setState({ ...state, name: e.target.value })}
                   maxLength={40}
@@ -64,6 +65,7 @@ export function WellnessApp() {
               <label>
                 Your beginning
                 <input
+                  data-testid="wellness-start"
                   type="date"
                   value={state.startDate}
                   onChange={(e) => {
@@ -86,7 +88,7 @@ export function WellnessApp() {
                 Export my journal
               </button>
               <details>
-                <summary>Reset this journal</summary>
+                <summary data-testid="wellness-details">Reset this journal</summary>
                 <p>This removes your check-ins from this browser.</p>
                 <button
                   data-testid="wellness-app-set-state"

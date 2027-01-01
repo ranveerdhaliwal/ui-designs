@@ -370,7 +370,7 @@
   width: 100%;
   white-space: nowrap;
   text-align: left;
-  font-size: 10px;
+  font-size: 12px;
 }
 .tablePanel th {
   font-weight: 400;
@@ -380,7 +380,7 @@
 }
 .tablePanel th,
 .tablePanel td {
-  padding: 13px 12px;
+  padding: 12px;
 }
 .tablePanel th:first-child,
 .tablePanel td:first-child {
@@ -389,6 +389,8 @@
 }
 .tablePanel th button,
 .tablePanel td button {
+  min-width: 32px;
+  min-height: 32px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -399,7 +401,7 @@
 }
 .tablePanel th button {
   text-transform: capitalize;
-  font-size: 10px;
+  font-size: 12px;
 }
 .tablePanel td {
   border-bottom: 1px solid #f0f2f6;
@@ -420,17 +422,18 @@
   text-align: left;
 }
 .titleButton small {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.025em;
   color: #626b7b;
 }
 .titleButton strong {
   font-weight: 500;
-  font-size: 11px;
+  font-size: 13px;
 }
 .tablePanel input[type='checkbox'] {
-  width: 13px;
-  height: 13px;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
   accent-color: #395cdf;
   cursor: pointer;
 }
@@ -571,9 +574,10 @@
   flex-wrap: wrap;
 }
 .legend button {
+  min-height: 32px;
   background: none;
   border: 0;
-  font-size: 9px;
+  font-size: 11px;
   color: #5a6373;
   display: flex;
   align-items: center;

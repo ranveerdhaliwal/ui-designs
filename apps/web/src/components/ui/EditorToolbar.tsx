@@ -24,6 +24,7 @@ export function EditorToolbar({
       aria-label="Editor history"
     >
       <button
+        type="button"
         data-testid="editor-toolbar-undo"
         aria-label="Undo"
         title="Undo (Ctrl/⌘ Z)"
@@ -34,6 +35,7 @@ export function EditorToolbar({
         <span>Undo</span>
       </button>
       <button
+        type="button"
         data-testid="editor-toolbar-redo"
         aria-label="Redo"
         title="Redo (Ctrl/⌘ Shift Z)"
@@ -45,6 +47,7 @@ export function EditorToolbar({
       </button>
       {reset && (
         <button
+          type="button"
           data-testid="editor-toolbar-reset-adjustments"
           aria-label="Reset adjustments"
           onClick={reset}
