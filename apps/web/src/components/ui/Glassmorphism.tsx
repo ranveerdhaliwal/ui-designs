@@ -22,6 +22,7 @@ export const GlassPill: React.FC<{
   return (
     <button
       data-testid="glass-pill"
+      type="button"
       className={`${styles.glassPill} ${className}`}
       style={style}
       onClick={onClick}

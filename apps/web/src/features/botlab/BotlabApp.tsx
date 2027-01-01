@@ -413,6 +413,7 @@ export function BotlabApp() {
                     <div className={styles.chipsScroll}>
                       {custom && (
                         <button
+                          data-testid="botlab-chip"
                           className={`${styles.chipBtn} ${styles.activeChip}`}
                           style={{ color: '#00ffcc' }}
                         >
@@ -423,6 +424,7 @@ export function BotlabApp() {
                         const isSelected = current[slot as keyof Bot] === idx && !custom;
                         return (
                           <button
+                            data-testid="botlab-palette"
                             key={p.name}
                             aria-pressed={isSelected}
                             className={`${styles.chipBtn} ${isSelected ? styles.activeChip : ''}`}
@@ -511,6 +513,7 @@ export function BotlabApp() {
                 <div className={styles.chipsScroll}>
                   {PRESETS.map((preset) => (
                     <button
+                      data-testid="botlab-preset"
                       key={preset.name}
                       className={styles.chipBtn}
                       onClick={() => {
@@ -542,6 +545,7 @@ export function BotlabApp() {
             <div className={styles.contactSheetGrid}>
               {saved.map((bot, i) => (
                 <button
+                  data-testid="botlab-load-saved"
                   type="button"
                   key={i}
                   className={styles.contactCard}
@@ -573,6 +577,7 @@ export function BotlabApp() {
           <div className={styles.contactSheetGrid}>
             {sheet.map((botItem, idx) => (
               <button
+                data-testid="botlab-load-robot"
                 key={idx}
                 type="button"
                 aria-label={`Load robot ${idx + 1}`}

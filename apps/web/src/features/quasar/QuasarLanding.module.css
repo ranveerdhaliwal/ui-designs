@@ -105,7 +105,7 @@
   right: 6%;
   bottom: 36px;
   z-index: 2;
-  width: 260px;
+  width: 312px;
   background: #1b1920dd;
   border: 1px solid #ffffff24;
   backdrop-filter: blur(20px);
@@ -113,15 +113,16 @@
   border-radius: 10px;
 }
 .controlsTitle {
+  margin-top: 16px;
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 .palettes {
   display: flex;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 .palettes button {
   display: flex;
@@ -182,18 +183,19 @@
     display: none;
   }
   .stage {
-    padding: 44px 24px 300px;
+    padding: 40px 16px 320px;
     min-height: 760px;
     align-items: start;
   }
   .title h1 {
-    font-size: 68px;
+    font-size: clamp(48px, 15vw, 68px);
+    text-shadow: 0 2px 20px #0d0c10;
   }
   .orbital {
     width: 500px;
     height: 500px;
     right: -180px;
-    top: 90px;
+    top: 160px;
     opacity: 0.65;
   }
   .orb {
@@ -202,8 +204,9 @@
     left: 70px;
   }
   .controls {
-    left: 24px;
-    right: 24px;
+    left: 16px;
+    right: 16px;
+    padding: 16px;
     bottom: 24px;
     width: auto;
   }

@@ -1,0 +1,51 @@
+.example {
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #f3f2ed;
+  color: #22251f;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 0;
+  overflow: auto;
+}
+.example > * {
+  max-width: 100%;
+}
+.example:is(
+  [data-preview='Accordion'],
+  [data-preview='Button'],
+  [data-preview='Dialog'],
+  [data-preview='TextEffects'],
+  [data-preview='Slider']
+) {
+  background: #1c241f;
+  color: white;
+}
+.example[data-preview='Glassmorphism'] {
+  background: linear-gradient(120deg, #142568, #995a96, #783d2e);
+}
+.example[data-preview='ArtworkViewer'] figure {
+  max-width: min(100%, 360px);
+}
+.example[data-preview='Accordion'] details {
+  width: 100%;
+}
+.example[data-preview='Workflow'] {
+  padding: 0;
+}
+.action {
+  border: 0;
+  border-radius: 6px;
+  background: #2549bf;
+  color: white;
+  padding: 12px 16px;
+}
+@media (max-width: 600px) {
+  .example {
+    padding: 16px;
+  }
+}

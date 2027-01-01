@@ -1,14 +1,16 @@
 import { getAssetUrl } from '@/lib/assetUtils';
+import { useId } from 'react';
 import { motion } from 'framer-motion';
 
 export function LiquidDistortion() {
+  const filterId = useId();
   return (
     <div
       data-testid="liquid-distortion"
       style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}
     >
       <svg style={{ position: 'absolute', width: 0, height: 0 }}>
-        <filter id="liquid">
+        <filter id={filterId}>
           <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
           <feDisplacementMap
             in="SourceGraphic"
@@ -28,7 +30,7 @@ export function LiquidDistortion() {
           backgroundImage: `url(${getAssetUrl('/assets/oasis_bg.webp')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          filter: 'url(#liquid)',
+          filter: `url(#${filterId})`,
         }}
       />
     </div>

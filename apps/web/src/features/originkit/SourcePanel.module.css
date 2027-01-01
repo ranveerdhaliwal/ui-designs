@@ -1,0 +1,60 @@
+.source {
+  min-width: 0;
+  font:
+    14px/1.5 Inter,
+    Arial,
+    sans-serif;
+}
+.source > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.source strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.source button {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  padding: 8px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font: inherit;
+}
+.source button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.source pre {
+  margin-top: 12px;
+  max-height: 48svh;
+  overflow: auto;
+  tab-size: 2;
+  padding: 16px;
+  color: #e1edda;
+  background: #141812;
+  font:
+    12px/1.7 'JetBrains Mono',
+    monospace;
+  border-radius: 8px;
+  white-space: pre;
+}
+.source span:not(:empty) {
+  display: block;
+  padding-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .source strong {
+    width: 100%;
+  }
+  .source button {
+    flex: 1;
+    justify-content: center;
+  }
+}

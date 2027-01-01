@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function Snowfall() {
+  const still = useReducedMotion();
   const flakes = Array.from({ length: 50 });
 
   return (
@@ -15,29 +16,38 @@ export function Snowfall() {
       }}
     >
       {flakes.map((_, i) => {
-        const startX = Math.random() * 100;
-        const size = Math.random() * 4 + 2;
-        const duration = Math.random() * 5 + 5;
-        const delay = Math.random() * 5;
+        const startX = (i * 37) % 100;
+        const size = (i % 4) + 2;
+        const duration = (i % 5) + 5;
+        const delay = -((i * 17) % 50) / 10;
 
         return (
           <motion.div
             key={i}
-            initial={{ y: -20, x: `${startX}%`, opacity: 0 }}
-            animate={{
-              y: '120%',
-              x: `${startX + (Math.random() * 10 - 5)}%`,
-              opacity: [0, 1, 1, 0],
-            }}
-            transition={{
-              duration,
-              repeat: Infinity,
-              delay,
-              ease: 'linear',
-            }}
+            initial={still ? false : { x: -12, y: -12, opacity: 0 }}
+            animate={
+              still
+                ? { opacity: 0.85 }
+                : {
+                    y: [-12, 312],
+                    x: [-12, 12],
+                    opacity: [0, 1, 1, 0],
+                  }
+            }
+            transition={
+              still
+                ? { duration: 0 }
+                : {
+                    duration,
+                    repeat: Infinity,
+                    delay,
+                    ease: 'linear',
+                  }
+            }
             style={{
               position: 'absolute',
-              top: 0,
+              left: startX + '%',
+              top: still ? ((i * 23) % 100) + '%' : 0,
               width: size,
               height: size,
               backgroundColor: '#FFF',

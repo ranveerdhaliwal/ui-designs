@@ -40,7 +40,7 @@
   border-top: 1px solid rgba(0, 0, 0, 0.05);
   justify-content: space-around;
   align-items: center;
-  padding-bottom: 20px; /* Safe area for iOS home indicator */
+  padding-bottom: max(16px, env(safe-area-inset-bottom)); /* Safe area for iOS home indicator */
   z-index: 100;
 }
 
@@ -54,7 +54,11 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: #888;
+  border: 0;
+  background: none;
+  min-width: 44px;
+  min-height: 44px;
+  color: #555;
   font-size: 0.7rem;
   font-weight: 500;
   cursor: pointer;

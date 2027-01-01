@@ -135,11 +135,12 @@
   gap: 12px;
   align-items: center;
   border: 1px solid #d7dace;
-  padding: 14px;
-  border-radius: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
   color: #596550;
 }
 .search input {
+  min-height: 32px;
   width: 100%;
   border: 0;
   min-width: 0;
@@ -259,6 +260,7 @@
 }
 
 .documentLink {
+  min-height: 32px;
   display: flex;
   gap: 12px;
   justify-content: space-between;
@@ -295,4 +297,10 @@
   display: block;
   margin-top: 24px;
   color: #596550;
+}
+
+.nav a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
 }

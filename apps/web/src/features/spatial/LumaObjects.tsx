@@ -42,6 +42,7 @@ export function LumaObjects() {
     >
       <SpatialHeader brand="luma / objects" edition="A STUDY IN EVERYDAY SCULPTURE">
         <a
+          data-testid="luma-notes"
           href="#design-notes"
           onClick={(e) => {
             e.preventDefault();

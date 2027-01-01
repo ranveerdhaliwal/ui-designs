@@ -84,6 +84,7 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
         ].map(({ Icon, title, description }, i) => (
           <div key={i}>
             <button
+              type="button"
               data-testid="workflow-set-inspect"
               className={styles.step}
               aria-expanded={inspect === i}
@@ -138,6 +139,7 @@ export function Workflow({ dark = false }: { dark?: boolean }) {
         ))}
       </div>
       <button
+        type="button"
         data-testid="workflow-button"
         className={styles.run}
         onClick={running ? reset : step === 2 ? reset : run}

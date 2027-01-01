@@ -41,7 +41,7 @@ export function ArtworkViewer({
           />
           <output>{zoom}×</output>
         </label>
-        <button data-testid="artwork-viewer-set-zoom" onClick={() => setZoom(1)}>
+        <button type="button" data-testid="artwork-viewer-set-zoom" onClick={() => setZoom(1)}>
           Fit image
         </button>
       </figcaption>

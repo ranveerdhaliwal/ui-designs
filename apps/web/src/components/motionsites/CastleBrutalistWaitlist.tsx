@@ -229,7 +229,7 @@ export function CastleBrutalistWaitlist({
         />
         {enableCanvasDither && (
           <div className={styles.canvasContainer}>
-            <canvas ref={canvasRef} className={styles.monumentCanvas} />
+            <canvas data-testid="castle-canvas" ref={canvasRef} className={styles.monumentCanvas} />
           </div>
         )}
         {editionBadge && <div className={styles.densityBadge}>{editionBadge}</div>}

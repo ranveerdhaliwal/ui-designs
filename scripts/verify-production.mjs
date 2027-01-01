@@ -50,6 +50,10 @@ try {
   await run('scripts/verify-interactions.mjs');
   await run('scripts/verify-sound-transit.mjs');
   await run('scripts/verify-refinements.mjs');
+  await run('scripts/verify-editor.mjs');
+  await run('scripts/verify-components.mjs');
+  await run('scripts/verify-workbench.mjs');
+  await run('scripts/verify-playback.mjs');
   await run('scripts/verify-orrery.mjs');
   await run('scripts/verify-motion-exhibits.mjs');
   await run('scripts/verify-spatial.mjs');

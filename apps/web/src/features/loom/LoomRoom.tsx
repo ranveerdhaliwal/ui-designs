@@ -43,6 +43,7 @@ export function LoomRoom() {
         <figure className={styles.board}>
           <div className={styles.mount}>
             <canvas
+              data-testid="loom-cloth"
               ref={canvas}
               width={960}
               height={768}

@@ -20,7 +20,7 @@ export const Accordion: React.FC<AccordionProps> = ({
       className={`${styles.accordion} ${className}`}
       open={defaultOpen}
     >
-      <summary className={styles.summary}>
+      <summary data-testid="accordion-summary" className={styles.summary}>
         {title}
         <span className={styles.icon}>▼</span>
       </summary>

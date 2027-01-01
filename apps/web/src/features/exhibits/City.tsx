@@ -11,7 +11,7 @@ import css from './City.module.css';
 
 const districts = ['Templates', 'Effects', 'Tools', 'Components'] as const;
 const signs = ['#ff6489', '#36edff', '#ffbc42', '#b192ff'];
-const build: SceneFactory<{ view: number; weather: number; enter: (i: number) => void }> = ({
+export const build: SceneFactory<{ view: number; weather: number; enter: (i: number) => void }> = ({
   scene,
   texture,
 }) => {
@@ -173,25 +173,30 @@ const build: SceneFactory<{ view: number; weather: number; enter: (i: number) =>
     mesh(new T.PlaneGeometry(3.6, 0.68), board, root, 6 * j, -1.02, -1.24);
   walls.build(root);
   windows.build(root, false);
-  const train = group(root),
-    body = new Blocks();
-  for (let i = -1; i <= 1; i++) {
-    const x = 2.3 * i;
-    body.add('#f5dfd5', 2.18, 0.67, 0.77, x, 0.37, 0);
-    body.add('#c52648', 2.17, 0.09, 0.78, x, 0.16, 0);
-    body.add('#343357', 2.19, 0.32, 0.79, x, 0.46, 0);
-    body.add('#444966', 2.04, 0.075, 0.64, x, 0.715, 0);
-    body.add('#403858', 2.21, 0.09, 0.72, x, 0.04, 0);
-    for (let j = -2; j <= 2; j++) {
-      if (Math.abs(j) === 1) {
-        body.add('#9f9fb6', 0.32, 0.51, 0.805, x + 0.38 * j, 0.345, 0);
-        body.add('#312c43', 0.018, 0.51, 0.83, x + 0.38 * j, 0.345, 0);
+  function makeTrain() {
+    const train = group(root),
+      body = new Blocks();
+    for (let i = -1; i <= 1; i++) {
+      const x = 2.3 * i;
+      body.add('#f5dfd5', 2.18, 0.67, 0.77, x, 0.37, 0);
+      body.add('#c52648', 2.17, 0.09, 0.78, x, 0.16, 0);
+      body.add('#343357', 2.19, 0.32, 0.79, x, 0.46, 0);
+      body.add('#444966', 2.04, 0.075, 0.64, x, 0.715, 0);
+      body.add('#403858', 2.21, 0.09, 0.72, x, 0.04, 0);
+      for (let j = -2; j <= 2; j++) {
+        if (Math.abs(j) === 1) {
+          body.add('#9f9fb6', 0.32, 0.51, 0.805, x + 0.38 * j, 0.345, 0);
+          body.add('#312c43', 0.018, 0.51, 0.83, x + 0.38 * j, 0.345, 0);
+        }
+        body.add('#ffca6b', 0.275, 0.19, 0.81, x + 0.38 * j, 0.46, 0);
       }
-      body.add('#ffca6b', 0.275, 0.19, 0.81, x + 0.38 * j, 0.46, 0);
     }
+    body.build(train, false);
+    const head = ball(train, ink('#ffffa8'), 3.4, 0.39, 0.21, 0.1);
+    return { train, head };
   }
-  body.build(train, false);
-  const head = ball(train, ink('#ffffa8'), 3.4, 0.39, 0.21, 0.1);
+  const elevated = makeTrain(),
+    metro = makeTrain();
   const cars = new T.InstancedMesh(
     new T.BoxGeometry(0.27, 0.23, 0.54),
     new T.MeshStandardMaterial(),
@@ -264,8 +269,10 @@ const build: SceneFactory<{ view: number; weather: number; enter: (i: number) =>
       drops.visible = !s.weather && s.view !== 4;
       drops.position.y = -((t * 8) % 10);
       pos = 10.5 * Math.sin(t * 0.31);
-      train.position.set(pos, s.view === 4 ? -3.37 : 1.77, 0.17);
-      head.position.x = Math.cos(t * 0.31) > 0 ? 3.4 : -3.4;
+      elevated.train.position.set(pos, 1.77, 0.17);
+      elevated.head.position.x = Math.cos(t * 0.31) > 0 ? 3.4 : -3.4;
+      metro.train.position.set(-10.5 * Math.sin(t * 0.39), -3.37, 0.17);
+      metro.head.position.x = Math.cos(t * 0.39) > 0 ? -3.4 : 3.4;
       for (let i = 0; i < cars.count; i++) {
         const side = i % 2 ? 1 : -1,
           x = ((i % 7) - 3) * 4 + 0.37 * side,
@@ -325,7 +332,7 @@ export function City() {
           {demos
             .filter((d) => d.category === districts[district] && d.id !== 'after-hours')
             .map((d) => (
-              <Link to={d.path} key={d.id}>
+              <Link data-testid="city-project" to={d.path} key={d.id}>
                 {d.title} ↗
               </Link>
             ))}

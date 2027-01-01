@@ -26,10 +26,10 @@ export const MeshGradient: React.FC<MeshProps> = ({
           className={styles.meshOrb}
           style={{
             backgroundColor: color,
-            width: `${Math.random() * 40 + 60}%`,
-            height: `${Math.random() * 40 + 60}%`,
-            left: `${Math.random() * 50}%`,
-            top: `${Math.random() * 50}%`,
+            width: `${60 + ((idx * 23) % 40)}%`,
+            height: `${60 + ((idx * 23) % 40)}%`,
+            left: `${(idx * 31) % 50}%`,
+            top: `${(idx * 43 + 13) % 50}%`,
             animationDelay: `${idx * 2}s`,
           }}
         />

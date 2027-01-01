@@ -115,6 +115,7 @@ export function Soundprint() {
       <div className={styles.desk}>
         <figure className={styles.mount}>
           <canvas
+            data-testid="soundprint-canvas"
             ref={canvas}
             width={1000}
             height={700}

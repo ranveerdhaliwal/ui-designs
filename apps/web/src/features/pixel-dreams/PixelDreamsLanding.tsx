@@ -75,7 +75,11 @@ export function PixelDreamsLanding() {
             >
               <ArtworkViewer src={img.src} alt={img.title} pixelated />
               <p>{img.desc}. Explore the details of this pixel-art study.</p>
-              <a href={img.src} download={`${img.title.toLowerCase().replaceAll(' ', '-')}.png`}>
+              <a
+                data-testid="pixel-dreams-download"
+                href={img.src}
+                download={`${img.title.toLowerCase().replaceAll(' ', '-')}.png`}
+              >
                 Download artwork ↓
               </a>
             </DetailDialog>
